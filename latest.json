@@ -1,7 +1,7 @@
 {
-  "version": "0.13.0",
-  "notes": "Online-Spiele sind sicherer: eigener Schlüssel für jede Freundschaft. Dafür brauchen beide 0.13.0 und einmal einen neuen Code.",
-  "size": 184322680,
-  "sha256": "8dac381dca1c726881304460083bc6ef00725825e021455c3703a2773571d018",
+  "version": "0.14.0",
+  "notes": "Aus Bullseye wird Dartuvo: neuer Name, alle Daten bleiben. Dazu eine kurze Tour beim ersten Start, und am Handy geht jetzt auch http://dartuvo.local.",
+  "size": 184342556,
+  "sha256": "da7db7b711f9961ec447a816f3b42bd2589019e29f0dd58ab3359b2d162a25c8",
   "parts": 5
 }
