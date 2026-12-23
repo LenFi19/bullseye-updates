@@ -1,7 +1,7 @@
 {
-  "version": "0.11.0",
-  "notes": "Neue Regel-Kacheln und 16 Varianten, eigene Bedienfenster, Schiedsrichter, Kameras anlernen. Einstellungen, Screens, Training und Statistik sind neu sortiert.",
-  "size": 184327926,
-  "sha256": "cf238225b8f0350f3b81a6d350a8bf085f57f439e81d2e6d2f50c4422e2358e8",
+  "version": "0.12.0",
+  "notes": "Der Match-Verlauf zeigt alle alten Matches mit Filtern, das helle Design ist repariert, und nach jedem Update siehst du, was neu ist.",
+  "size": 184331823,
+  "sha256": "9a0dfff21528d75799afc2463ea99f6c2bd57c7c3b2af51a6785c21136038dca",
   "parts": 5
 }
