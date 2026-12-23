@@ -1,7 +1,7 @@
 {
-  "version": "0.14.0",
-  "notes": "Aus Bullseye wird Dartuvo: neuer Name, alle Daten bleiben. Dazu eine kurze Tour beim ersten Start, und am Handy geht jetzt auch http://dartuvo.local.",
-  "size": 184342556,
-  "sha256": "da7db7b711f9961ec447a816f3b42bd2589019e29f0dd58ab3359b2d162a25c8",
+  "version": "0.14.1",
+  "notes": "Das Board wird auch bei farbigen Logos am Ring gefunden, wie beim Winmau Blade 6. Außerdem lässt sich das Gitter mit zwei Knöpfen Feld für Feld drehen.",
+  "size": 184327862,
+  "sha256": "0fe48ae3917e5457a362979c1ed8ff4f3b9ced86855f7b87573ea6f19c957784",
   "parts": 5
 }
