@@ -15,13 +15,22 @@ Kostenloser Dart-Zähler für PC, TV und Handy. Kein Abo, kein Konto, keine Werb
 | Bereich | Was drinsteckt |
 |---|---|
 | **Spiele** | 30 Spiele und 16 Varianten: X01, Cricket, Around the Clock, Killer, Shanghai und mehr |
-| **Gegner** | Bots vom Neuling bis zum Profi, Karriere mit 21 Gegnern, online gegen Freunde (Ende-zu-Ende verschlüsselt) |
+| **Gegner** | Bots vom Neuling bis zum Profi, Karriere mit 21 Gegnern |
+| **Online (Beta)** | Gegen Freunde an ihrem eigenen Board, Ende-zu-Ende verschlüsselt. Noch nicht zwischen echten Haushalten erprobt |
 | **Wettkampf** | Turniere, Ligen, Clubs mit Wappen, Rangliste |
 | **Training** | Übungen, Tagesaufgabe, Coach und Statistik |
 | **Anzeigen** | 22 fertige Screens für TV und Monitor, eigene aus Kacheln |
 | **Ton** | Caller mit 39 Stimmen auf Deutsch und Englisch, freche Sprüche, alles abschaltbar |
 | **Handy** | Eingabe im Browser, ohne App |
 | **Kameras (Beta)** | 1 bis 8 USB-Kameras oder Handys erkennen Darts. Noch kaum an echten Boards erprobt |
+
+### Live-Show und Screens
+
+![Live-Show mit Kommentator](bilder/live.jpg)
+
+- **Live-Show:** ein Screen wie im Fernsehen für alle, die zuschauen. Läuft im eigenen WLAN, mit Kommentator und QR-Codes zum Mittippen
+- **Mehrere Screens:** auf jedem Monitor, TV und Tablet ein anderer, alle gleichzeitig
+- **Eigene Screens:** aus Kacheln, mit deinem Logo
 
 ### Streamen und Discord
 
@@ -30,7 +39,6 @@ Kostenloser Dart-Zähler für PC, TV und Handy. Kein Abo, kein Konto, keine Werb
 - **OBS und TikTok LIVE Studio:** durchsichtige Einblendungen als Browserquelle, mit Platz für die Webcam
 - **Twitch:** Der Chat stimmt ab, stellt Aufgaben oder tritt selbst als Gegner an, ohne Anmeldung
 - **Discord:** Ergebnisse, 180er und Turniersieger landen von selbst in deinem Kanal, auf Wunsch mit Video
-- **Live-Sendung:** ein Screen wie im Fernsehen, mit Kommentator und QR-Codes zum Abstimmen
 - **Streamer-Schutz:** blendet Netzwerkadressen und QR-Codes aus
 
 ### Was du brauchst
@@ -72,7 +80,8 @@ Free darts scorer for PC, TV and phone. No subscription, no account, no adverts.
 | Area | What is inside |
 |---|---|
 | **Games** | 30 games and 16 variants: X01, cricket, Around the Clock, killer, Shanghai and more |
-| **Opponents** | Bots from novice to pro, a career with 21 opponents, online against friends (end-to-end encrypted) |
+| **Opponents** | Bots from novice to pro, a career with 21 opponents |
+| **Online (beta)** | Against friends at their own board, end-to-end encrypted. Not yet tried between real homes |
 | **Competition** | Tournaments, leagues, clubs with a crest, ranking |
 | **Training** | Exercises, daily task, coach and statistics |
 | **Displays** | 22 ready screens for TV and monitor, your own made of tiles |
@@ -80,14 +89,21 @@ Free darts scorer for PC, TV and phone. No subscription, no account, no adverts.
 | **Phone** | Enter darts in the browser, no app needed |
 | **Cameras (beta)** | 1 to 8 USB cameras or phones detect darts. Hardly tried at real boards yet |
 
-### Streaming and Discord
+### Live show and screens
 
 ![Live show with a commentator](bilder/live.jpg)
+
+- **Live show:** a screen like on TV for everyone watching. Runs in your own Wi-Fi, with a commentator and QR codes to guess along
+- **Several screens:** a different one on every monitor, TV and tablet, all at the same time
+- **Your own screens:** made of tiles, with your logo
+
+### Streaming and Discord
+
+![Overlay for a stream](bilder/stream.jpg)
 
 - **OBS and TikTok LIVE Studio:** transparent overlays as a browser source, with room for your webcam
 - **Twitch:** the chat votes, sets tasks or plays as an opponent itself, no sign-in
 - **Discord:** results, 180s and tournament winners appear in your channel by themselves, with video if you like
-- **Live show:** a screen like on TV, with a commentator and QR codes for voting
 - **Streamer protection:** hides network addresses and QR codes
 
 ### What you need

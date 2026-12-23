@@ -50,9 +50,18 @@ figcaption { color: var(--muted); font-size: .93rem; padding-top: .5rem }
 .three { grid-template-columns: repeat(3, 1fr) }
 .live { background: #101f38 }
 .live p, .live figcaption { color: #bccbe2 }
+.live img { border-color: #2c4164 }
+.intro { font-size: 1.15rem; color: var(--muted); max-width: 62ch; margin: -.6rem 0 1.8rem }
+.big, .two, .walls { display: grid; gap: 1.2rem }
+.two { grid-template-columns: 1fr 1fr }
+.two:not(:first-child) { margin-top: 1.2rem }
+.walls { grid-template-columns: repeat(4, 1fr) }
+:is(.big, .two, .walls) img { width: 100%; display: block; border: 1px solid var(--line) }
+.live :is(.big, .two) img { border-color: #2c4164 }
 .show { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start }
 .pictures { display: grid; gap: 1.2rem }
-.pictures img { width: 100%; display: block; border: 1px solid #2c4164 }
+.pictures img { width: 100%; display: block; border: 1px solid var(--line) }
+.steps .rows p { color: var(--muted) }
 .rows { display: grid; gap: 1.3rem }
 table { border-collapse: collapse; width: min(100%, 46rem) }
 th, td { text-align: left; padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--line); vertical-align: top }
@@ -70,6 +79,7 @@ footer { padding: 2.2rem 0 3rem; color: var(--muted); font-size: .95rem }
   .hero, .list, .show { grid-template-columns: 1fr } .hero { gap: 2rem; padding-top: 1rem }
   .free div { grid-template-columns: 1fr 1fr } .shots { grid-template-columns: 1fr } .shots .left { grid-column: auto; grid-template-columns: 1fr }
   .shots .phone { max-width: 15rem }
+  .two { grid-template-columns: 1fr } .walls { grid-template-columns: 1fr 1fr }
 }
 </style>
 </head>
@@ -117,7 +127,8 @@ footer { padding: 2.2rem 0 3rem; color: var(--muted); font-size: .95rem }
       <article><h3><span lang="de">30 Spiele und 16 Varianten</span><span lang="en">30 games and 16 variants</span></h3><p><span lang="de">X01, Cricket, Around the Clock, Killer, Shanghai und mehr.</span><span lang="en">X01, cricket, Around the Clock, killer, Shanghai and more.</span></p></article>
       <article><h3><span lang="de">Training und Karriere</span><span lang="en">Training and career</span></h3><p><span lang="de">Übungen, eine Tagesaufgabe, ein Coach und 21 Gegner, die immer besser werden.</span><span lang="en">Exercises, a daily task, a coach and 21 opponents who keep getting better.</span></p></article>
       <article><h3><span lang="de">Turniere und Clubs</span><span lang="en">Tournaments and clubs</span></h3><p><span lang="de">Ligen, Gruppen und K.-o.-Runden. Clubs mit eigenem Wappen und Rangliste.</span><span lang="en">Leagues, groups and knockout rounds. Clubs with a crest and a ranking.</span></p></article>
-      <article><h3><span lang="de">Bots und Freunde</span><span lang="en">Bots and friends</span></h3><p><span lang="de">Bots vom Neuling bis zum Profi. Oder online gegen Freunde an ihrem eigenen Board, Ende-zu-Ende verschlüsselt.</span><span lang="en">Bots from novice to pro. Or online against friends at their own board, end-to-end encrypted.</span></p></article>
+      <article><h3><span lang="de">Bots</span><span lang="en">Bots</span></h3><p><span lang="de">Gegner vom Neuling bis zum Profi, mit eigenem Average und eigener Tagesform.</span><span lang="en">Opponents from novice to pro, with their own average and form on the day.</span></p></article>
+      <article><h3><span lang="de">Online gegen Freunde (Beta)</span><span lang="en">Online against friends (beta)</span></h3><p><span lang="de">Jeder wirft an seinem eigenen Board, Ende-zu-Ende verschlüsselt. Noch nicht zwischen echten Haushalten erprobt.</span><span lang="en">Everyone throws at their own board, end-to-end encrypted. Not yet tried between real homes.</span></p></article>
       <article><h3><span lang="de">Statistik</span><span lang="en">Statistics</span></h3><p><span lang="de">Average, Trefferbild, Rangliste und Spielzeit für jeden Spieler.</span><span lang="en">Average, hit map, ranking and playing time for every player.</span></p></article>
       <article><h3><span lang="de">Caller und Animationen</span><span lang="en">Caller and animations</span></h3><p><span lang="de">39 Stimmen auf Deutsch und Englisch, freche Sprüche und Animationen. Alles lässt sich abschalten.</span><span lang="en">39 voices in German and English, cheeky lines and animations. All of it can be switched off.</span></p></article>
       <article><h3><span lang="de">Viele Bildschirme</span><span lang="en">Many screens</span></h3><p><span lang="de">22 fertige Anzeigen für TV und Monitor, dazu eigene aus Kacheln, auch mit deinem Logo.</span><span lang="en">22 ready displays for TV and monitor, plus your own made of tiles, with your logo if you like.</span></p></article>
@@ -128,17 +139,49 @@ footer { padding: 2.2rem 0 3rem; color: var(--muted); font-size: .95rem }
 </div>
 
 <div class="live"><div class="wrap"><section>
+  <h2><span lang="de">Die Live-Show für alle, die zuschauen</span><span lang="en">The live show for everyone watching</span></h2>
+  <p class="intro"><span lang="de">Ein Screen wie im Fernsehen, für den TV im Wohnzimmer oder in der Kneipe. Er läuft in deinem eigenen WLAN, ganz ohne Stream.</span><span lang="en">A screen like on TV, for the living room or the pub. It runs in your own Wi-Fi, no stream needed.</span></p>
+  <div class="big"><figure><img src="bilder/live.jpg" width="1600" height="900" loading="lazy" alt="Live-Show mit Kommentator, Board, Punkten und QR-Code"><figcaption><span lang="de">Kommentator Bruno Bull ruft die 180 aus</span><span lang="en">Commentator Bruno Bull calls the 180 (shown in German)</span></figcaption></figure></div>
+  <div class="two">
+    <figure><img src="bilder/live-tipp.jpg" width="1280" height="720" loading="lazy" alt="Live-Show mit einer Abstimmung"><figcaption><span lang="de">Zuschauer scannen den Code und tippen am Handy mit</span><span lang="en">Viewers scan the code and guess along on their phone</span></figcaption></figure>
+    <figure><img src="bilder/live-vergleich.jpg" width="1280" height="720" loading="lazy" alt="Live-Show mit dem Vergleich beider Spieler"><figcaption><span lang="de">In den Pausen wechselt die Regie zu Statistik und Vergleich</span><span lang="en">During breaks it cuts to statistics and comparisons</span></figcaption></figure>
+  </div>
+  <p class="small"><span lang="de">Wer streamt, kann die Live-Show auch dort zeigen.</span><span lang="en">If you stream, you can show the live show there too.</span></p>
+</section></div></div>
+
+<div class="wrap"><section>
+  <h2><span lang="de">Ein Screen für jeden Monitor</span><span lang="en">A screen for every monitor</span></h2>
+  <p class="intro"><span lang="de">Öffne so viele Screens, wie du willst: einen am Board, einen für die Zuschauer, einen auf dem Tablet. Jeder zeigt etwas anderes, alle zählen gleichzeitig mit.</span><span lang="en">Open as many screens as you like: one at the board, one for the audience, one on the tablet. Each shows something different, and all of them keep score together.</span></p>
+  <div class="walls">
+    <figure><img src="bilder/arena.jpg" width="960" height="540" loading="lazy" alt="Punkte als leuchtende Ringe"><figcaption><span lang="de">Arena</span><span lang="en">Arena</span></figcaption></figure>
+    <figure><img src="bilder/rennen.jpg" width="960" height="540" loading="lazy" alt="Zwei Autos fahren zur Zielflagge"><figcaption><span lang="de">Rennen</span><span lang="en">Race</span></figcaption></figure>
+    <figure><img src="bilder/zeitung.jpg" width="960" height="540" loading="lazy" alt="Das Match als Titelseite einer Zeitung"><figcaption><span lang="de">Zeitung</span><span lang="en">Newspaper</span></figcaption></figure>
+    <figure><img src="bilder/led.jpg" width="960" height="540" loading="lazy" alt="Punkte aus Leuchtpunkten"><figcaption><span lang="de">LED-Wand</span><span lang="en">LED wall</span></figcaption></figure>
+    <figure><img src="bilder/cockpit.jpg" width="960" height="540" loading="lazy" alt="Tacho mit Nadel"><figcaption><span lang="de">Cockpit</span><span lang="en">Cockpit</span></figcaption></figure>
+    <figure><img src="bilder/bahnhof.jpg" width="960" height="540" loading="lazy" alt="Klapptafel wie am Bahnhof"><figcaption><span lang="de">Bahnhof</span><span lang="en">Station</span></figcaption></figure>
+    <figure><img src="bilder/kreide.jpg" width="960" height="540" loading="lazy" alt="Punkte auf einer Kreidetafel"><figcaption><span lang="de">Kreidetafel</span><span lang="en">Chalkboard</span></figcaption></figure>
+    <figure><img src="bilder/farbe.jpg" width="960" height="540" loading="lazy" alt="Riesige Zahlen auf Farbflächen"><figcaption><span lang="de">Farbe</span><span lang="en">Colour</span></figcaption></figure>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <h2><span lang="de">Alles genau so, wie du es willst</span><span lang="en">Everything exactly the way you like it</span></h2>
+  <div class="two">
+    <figure><img src="bilder/editor.jpg" width="1600" height="900" loading="lazy" alt="Editor für eigene Screens mit Kacheln"><figcaption><span lang="de">Eigene Screens: Kacheln ziehen, vergrößern, dein Logo dazu</span><span lang="en">Your own screens: drag tiles, resize them, add your logo</span></figcaption></figure>
+    <figure><img src="bilder/animationen.jpg" width="1600" height="900" loading="lazy" alt="Liste aller Animationen mit Schaltern"><figcaption><span lang="de">Jede Animation einzeln ansehen, ändern oder abschalten</span><span lang="en">Watch, change or switch off every single animation</span></figcaption></figure>
+  </div>
+</section></div>
+
+<div class="steps"><div class="wrap"><section>
   <h2><span lang="de">Für Streams und Discord</span><span lang="en">For streams and Discord</span></h2>
   <div class="show">
     <div class="pictures">
       <figure><img src="bilder/stream.jpg" width="1280" height="720" loading="lazy" alt="Einblendung für einen Stream"><figcaption><span lang="de">Einblendung, die grüne Fläche ist für deine Webcam</span><span lang="en">Overlay, the green area is for your webcam</span></figcaption></figure>
-      <figure><img src="bilder/live.jpg" width="1280" height="720" loading="lazy" alt="Live-Sendung mit Kommentator"><figcaption><span lang="de">Live-Sendung mit Kommentator Bruno Bull</span><span lang="en">Live show with commentator Bruno Bull</span></figcaption></figure>
     </div>
     <div class="rows">
       <article><h3><span lang="de">OBS und TikTok LIVE Studio</span><span lang="en">OBS and TikTok LIVE Studio</span></h3><p><span lang="de">Durchsichtige Einblendungen mit Punkten, Board und Platz für deine Webcam. Einfach als Browserquelle einfügen.</span><span lang="en">Transparent overlays with scores, board and room for your webcam. Just add them as a browser source.</span></p></article>
       <article><h3><span lang="de">Der Twitch-Chat spielt mit</span><span lang="en">The Twitch chat joins in</span></h3><p><span lang="de">Er stimmt ab, wer gewinnt, stellt Aufgaben oder tritt selbst als Gegner an. Ohne Anmeldung, nur der Kanalname genügt.</span><span lang="en">It votes on who wins, sets tasks or plays as an opponent itself. No sign-in, the channel name is enough.</span></p></article>
       <article><h3><span lang="de">Discord</span><span lang="en">Discord</span></h3><p><span lang="de">Ergebnisse, 180er, Turniersieger und auf Wunsch Videos landen von selbst in deinem Kanal. Ein Bot ist nicht nötig.</span><span lang="en">Results, 180s, tournament winners and, if you like, videos appear in your channel by themselves. No bot needed.</span></p></article>
-      <article><h3><span lang="de">Live-Sendung</span><span lang="en">Live show</span></h3><p><span lang="de">Ein Screen wie im Fernsehen: mit Kommentator, News-Band und QR-Codes, über die Zuschauer abstimmen.</span><span lang="en">A screen like on TV: with a commentator, a news ticker and QR codes for viewers to vote.</span></p></article>
       <article><h3><span lang="de">Deine Adresse bleibt geheim</span><span lang="en">Your address stays secret</span></h3><p><span lang="de">Der Streamer-Schutz blendet Netzwerkadressen und QR-Codes auf allen Seiten aus.</span><span lang="en">Streamer protection hides network addresses and QR codes on every page.</span></p></article>
     </div>
   </div>
