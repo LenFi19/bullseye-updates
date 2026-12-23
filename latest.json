@@ -1,7 +1,7 @@
 {
-  "version": "0.12.0",
-  "notes": "Der Match-Verlauf zeigt alle alten Matches mit Filtern, das helle Design ist repariert, und nach jedem Update siehst du, was neu ist.",
-  "size": 184331823,
-  "sha256": "9a0dfff21528d75799afc2463ea99f6c2bd57c7c3b2af51a6785c21136038dca",
+  "version": "0.13.0",
+  "notes": "Online-Spiele sind sicherer: eigener Schlüssel für jede Freundschaft. Dafür brauchen beide 0.13.0 und einmal einen neuen Code.",
+  "size": 184322680,
+  "sha256": "8dac381dca1c726881304460083bc6ef00725825e021455c3703a2773571d018",
   "parts": 5
 }
