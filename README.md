@@ -1,29 +1,123 @@
-# Bullseye
+<img src="icon.svg" width="88" alt="Dartuvo">
 
-Hier liegen die fertigen Installer des Dart-Zählers Bullseye für Windows 10 und 11 (64 Bit).
+# Dartuvo
 
-**Download mit einem Klick:** https://lenfi19.github.io/bullseye-updates/
+**[Deutsch](#deutsch) · [English](#english)**
 
-**Bullseye ist schon installiert (ab 0.11.0):** Neue Versionen kommen über das Programm, unter **Einstellungen → System → Nach Updates suchen**. Von Hand muss hier niemand etwas laden.
+![Dartuvo auf dem TV / on the TV](bilder/tv.jpg)
 
-**Zum ersten Mal installieren:** Der Installer ist in Teile zerlegt, weil GitHub große Dateien ablehnt.
+## Deutsch
 
-1. Oben links statt `main` den Zweig mit der neuesten Version wählen, zum Beispiel `v0.11.0`.
-2. Alle Teile `Bullseye-Setup.exe.01`, `.02` und so weiter in denselben leeren Ordner laden.
-3. In diesem Ordner die Eingabeaufforderung öffnen und die Teile zusammensetzen:
-   `copy /b Bullseye-Setup.exe.* Bullseye-Setup.exe`
-4. `Bullseye-Setup.exe` starten.
+Kostenloser Dart-Zähler für PC, TV und Handy. Kein Abo, kein Konto, keine Werbung. Alles läuft bei dir zu Hause.
 
-`latest.json` nennt die neueste Version, die Zahl der Teile und die Prüfsumme (SHA-256) des ganzen Installers. Das Programm prüft sie vor jeder Installation.
+### [⬇ Für Windows laden](https://lenfi19.github.io/bullseye-updates/)
+
+| Bereich | Was drinsteckt |
+|---|---|
+| **Spiele** | 30 Spiele und 16 Varianten: X01, Cricket, Around the Clock, Killer, Shanghai und mehr |
+| **Gegner** | Bots vom Neuling bis zum Profi, Karriere mit 21 Gegnern, online gegen Freunde (Ende-zu-Ende verschlüsselt) |
+| **Wettkampf** | Turniere, Ligen, Clubs mit Wappen, Rangliste |
+| **Training** | Übungen, Tagesaufgabe, Coach und Statistik |
+| **Anzeigen** | 22 fertige Screens für TV und Monitor, eigene aus Kacheln |
+| **Ton** | Caller mit 39 Stimmen auf Deutsch und Englisch, freche Sprüche, alles abschaltbar |
+| **Handy** | Eingabe im Browser, ohne App |
+| **Kameras (Beta)** | 1 bis 8 USB-Kameras oder Handys erkennen Darts. Noch kaum an echten Boards erprobt |
+
+### Streamen und Discord
+
+![Einblendung für einen Stream](bilder/stream.jpg)
+
+- **OBS und TikTok LIVE Studio:** durchsichtige Einblendungen als Browserquelle, mit Platz für die Webcam
+- **Twitch:** Der Chat stimmt ab, stellt Aufgaben oder tritt selbst als Gegner an, ohne Anmeldung
+- **Discord:** Ergebnisse, 180er und Turniersieger landen von selbst in deinem Kanal, auf Wunsch mit Video
+- **Live-Sendung:** ein Screen wie im Fernsehen, mit Kommentator und QR-Codes zum Abstimmen
+- **Streamer-Schutz:** blendet Netzwerkadressen und QR-Codes aus
+
+### Was du brauchst
+
+| | Ohne Kameras | Mit 3 Kameras |
+|---|---|---|
+| System | Windows 10 oder 11, 64 Bit | Windows 10 oder 11, 64 Bit |
+| Arbeitsspeicher | 4 GB | 8 GB |
+| Prozessor | aus den letzten 10 Jahren | 4 Kerne |
+| Freier Platz | 1 GB | 2 GB |
+
+### Installieren
+
+1. Auf der [Download-Seite](https://lenfi19.github.io/bullseye-updates/) „Für Windows laden“ anklicken.
+2. Datei starten. Windows warnt, weil der Installer noch nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.
+3. Beim ersten Start zeigt eine kurze Tour das Wichtigste.
+
+**Schon installiert?** Updates kommen im Programm, unter **Einstellungen → System**. Das gilt auch, wenn es bei dir noch Bullseye heißt: So hieß Dartuvo bis Version 0.13, alle Daten bleiben.
+
+<details><summary>Von Hand laden</summary>
+
+GitHub lehnt große Dateien ab, deshalb ist der Installer in Teile zerlegt.
+
+1. Oben links statt `main` den Zweig mit der neuesten Version wählen, zum Beispiel `v0.14.0`.
+2. Alle Teile (`.01`, `.02` und so weiter) in denselben leeren Ordner laden. Sie tragen noch den alten Namen, damit ältere Versionen sie finden.
+3. Dort die Eingabeaufforderung öffnen: `copy /b Bullseye-Setup.exe.* Dartuvo-Setup.exe`
+
+Die Prüfsumme (SHA-256) der fertigen Datei steht in `latest.json`.
+</details>
 
 ---
 
-These are the installers of the darts scorer Bullseye for Windows 10 and 11 (64 bit).
+## English
 
-**Download with one click:** https://lenfi19.github.io/bullseye-updates/
+Free darts scorer for PC, TV and phone. No subscription, no account, no adverts. Everything runs at your home.
 
-**Already installed (0.11.0 or newer):** new versions come through the program, under **Settings → System → Check for updates**.
+### [⬇ Download for Windows](https://lenfi19.github.io/bullseye-updates/)
 
-**Installing for the first time:** choose the branch of the newest version at the top left, download all parts into one empty folder, open a command prompt there, join them with `copy /b Bullseye-Setup.exe.* Bullseye-Setup.exe` and start the result.
+| Area | What is inside |
+|---|---|
+| **Games** | 30 games and 16 variants: X01, cricket, Around the Clock, killer, Shanghai and more |
+| **Opponents** | Bots from novice to pro, a career with 21 opponents, online against friends (end-to-end encrypted) |
+| **Competition** | Tournaments, leagues, clubs with a crest, ranking |
+| **Training** | Exercises, daily task, coach and statistics |
+| **Displays** | 22 ready screens for TV and monitor, your own made of tiles |
+| **Sound** | Caller with 39 voices in German and English, cheeky lines, all of it can be switched off |
+| **Phone** | Enter darts in the browser, no app needed |
+| **Cameras (beta)** | 1 to 8 USB cameras or phones detect darts. Hardly tried at real boards yet |
 
-`latest.json` names the newest version, the number of parts and the checksum (SHA-256) of the whole installer. The program checks it before every installation.
+### Streaming and Discord
+
+![Live show with a commentator](bilder/live.jpg)
+
+- **OBS and TikTok LIVE Studio:** transparent overlays as a browser source, with room for your webcam
+- **Twitch:** the chat votes, sets tasks or plays as an opponent itself, no sign-in
+- **Discord:** results, 180s and tournament winners appear in your channel by themselves, with video if you like
+- **Live show:** a screen like on TV, with a commentator and QR codes for voting
+- **Streamer protection:** hides network addresses and QR codes
+
+### What you need
+
+| | Without cameras | With 3 cameras |
+|---|---|---|
+| System | Windows 10 or 11, 64 bit | Windows 10 or 11, 64 bit |
+| Memory | 4 GB | 8 GB |
+| Processor | from the last 10 years | 4 cores |
+| Free space | 1 GB | 2 GB |
+
+### Install
+
+1. Click “Download for Windows” on the [download page](https://lenfi19.github.io/bullseye-updates/).
+2. Start the file. Windows warns because the installer is not signed yet: “More info”, then “Run anyway”.
+3. At the first start a short tour shows the essentials.
+
+**Already installed?** Updates arrive inside the program, under **Settings → System**. That is also true if yours is still called Bullseye: that was the name of Dartuvo up to version 0.13, all data stays.
+
+<details><summary>Download by hand</summary>
+
+GitHub refuses large files, so the installer is cut into parts.
+
+1. At the top left choose the branch of the newest version instead of `main`, for example `v0.14.0`.
+2. Load all parts (`.01`, `.02` and so on) into the same empty folder. They still carry the old name so that older versions find them.
+3. Open a command prompt there: `copy /b Bullseye-Setup.exe.* Dartuvo-Setup.exe`
+
+The checksum (SHA-256) of the finished file is in `latest.json`.
+</details>
+
+---
+
+Made by [LenFi](https://www.lenfi.uk). Twitch, TikTok, Discord, OBS, Spotify and WLED belong to their owners. Dartuvo is not affiliated with them.

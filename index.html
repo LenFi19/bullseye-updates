@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bullseye – kostenloser Dart-Zähler für den PC</title>
+<title>Dartuvo – kostenloser Dart-Zähler für den PC</title>
 <meta name="description" content="Dart-Zähler für PC, TV und Handy. Kostenlos, ohne Abo und ohne Konto. Läuft komplett bei dir zu Hause.">
-<meta property="og:title" content="Bullseye – kostenloser Dart-Zähler">
+<meta property="og:title" content="Dartuvo – kostenloser Dart-Zähler">
 <meta property="og:description" content="Für PC, TV und Handy. Ohne Abo, ohne Konto.">
 <meta property="og:image" content="https://lenfi19.github.io/bullseye-updates/bilder/tv.jpg">
 <link rel="icon" href="icon.svg">
@@ -47,6 +47,17 @@ figcaption { color: var(--muted); font-size: .93rem; padding-top: .5rem }
 .shots .left :first-child:is(figure) { grid-column: 1 / -1 }
 .list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 3rem }
 .list p { color: var(--muted) }
+.three { grid-template-columns: repeat(3, 1fr) }
+.live { background: #101f38 }
+.live p, .live figcaption { color: #bccbe2 }
+.show { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start }
+.pictures { display: grid; gap: 1.2rem }
+.pictures img { width: 100%; display: block; border: 1px solid #2c4164 }
+.rows { display: grid; gap: 1.3rem }
+table { border-collapse: collapse; width: min(100%, 46rem) }
+th, td { text-align: left; padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--line); vertical-align: top }
+thead th { font: 700 1.3rem Barlow, sans-serif }
+tbody th { color: var(--muted); font-weight: 400 }
 .steps { background: var(--panel); border-block: 1px solid var(--line) }
 ol { padding-left: 1.3rem; display: grid; gap: .8rem; max-width: 70ch }
 code { background: #111214; padding: .1rem .4rem; overflow-wrap: anywhere }
@@ -56,7 +67,7 @@ summary { cursor: pointer }
 details p { margin-top: .7rem; color: var(--muted) }
 footer { padding: 2.2rem 0 3rem; color: var(--muted); font-size: .95rem }
 @media (max-width: 820px) {
-  .hero, .list { grid-template-columns: 1fr } .hero { gap: 2rem; padding-top: 1rem }
+  .hero, .list, .show { grid-template-columns: 1fr } .hero { gap: 2rem; padding-top: 1rem }
   .free div { grid-template-columns: 1fr 1fr } .shots { grid-template-columns: 1fr } .shots .left { grid-column: auto; grid-template-columns: 1fr }
   .shots .phone { max-width: 15rem }
 }
@@ -64,11 +75,11 @@ footer { padding: 2.2rem 0 3rem; color: var(--muted); font-size: .95rem }
 </head>
 <body>
 <div class="wrap">
-  <header><img src="icon.svg" alt="" width="40" height="40">Bullseye<button id="language" type="button"><span lang="de">English</span><span lang="en">Deutsch</span></button></header>
+  <header><img src="icon.svg" alt="" width="40" height="40">Dartuvo<button id="language" type="button"><span lang="de">English</span><span lang="en">Deutsch</span></button></header>
   <main>
   <div class="hero">
     <div>
-      <h1><span lang="de">Der Dart-Zähler, der nichts kostet.</span><span lang="en">The darts scorer that costs nothing.</span></h1>
+      <h1><span lang="de">Der <span style="white-space:nowrap">Dart-Zähler</span>, der nichts kostet.</span><span lang="en">The darts scorer that costs nothing.</span></h1>
       <p class="lead"><span lang="de">Die kostenlose Alternative zu Dart-Diensten mit Abo. Für PC, TV und Handy, ganz ohne Konto.</span><span lang="en">The free alternative to darts services with a subscription. For PC, TV and phone, without an account.</span></p>
       <button class="get" id="get" type="button"><span lang="de">Für Windows laden</span><span lang="en">Download for Windows</span></button>
       <progress id="bar" max="1" value="0" hidden></progress>
@@ -102,30 +113,66 @@ footer { padding: 2.2rem 0 3rem; color: var(--muted); font-size: .95rem }
 
   <section style="padding-top:0">
     <h2><span lang="de">Was drinsteckt</span><span lang="en">What is inside</span></h2>
-    <div class="list">
-      <article><h3><span lang="de">30 Spiele und 16 Varianten</span><span lang="en">30 games and 16 variants</span></h3><p><span lang="de">X01, Cricket, Around the Clock, Killer, Shanghai und mehr. Dazu Training, Karriere und Turniere.</span><span lang="en">X01, cricket, Around the Clock, killer, Shanghai and more, plus training, a career and tournaments.</span></p></article>
-      <article><h3><span lang="de">Gegner, wenn keiner da ist</span><span lang="en">Opponents when nobody is there</span></h3><p><span lang="de">Bots vom Neuling bis zum Profi, oder Freunde an ihrem eigenen Board. Online-Spiele sind Ende-zu-Ende verschlüsselt.</span><span lang="en">Bots from novice to pro, or friends at their own board. Online games are end-to-end encrypted.</span></p></article>
-      <article><h3><span lang="de">Caller und Animationen</span><span lang="en">Caller and animations</span></h3><p><span lang="de">Verschiedene Stimmen auf Deutsch und Englisch, Sprüche und Animationen. Alles lässt sich abschalten.</span><span lang="en">Several voices in German and English, jokes and animations. All of it can be switched off.</span></p></article>
-      <article><h3><span lang="de">Kameras erkennen Darts (Beta)</span><span lang="en">Cameras detect darts (beta)</span></h3><p><span lang="de">Mit 1 bis 8 USB-Kameras. Das ist noch neu und kaum an echten Boards erprobt. Ohne Kameras tippst du die Darts ein.</span><span lang="en">With 1 to 8 USB cameras. This is still new and hardly tried at real boards. Without cameras you tap the darts in.</span></p></article>
+    <div class="list three">
+      <article><h3><span lang="de">30 Spiele und 16 Varianten</span><span lang="en">30 games and 16 variants</span></h3><p><span lang="de">X01, Cricket, Around the Clock, Killer, Shanghai und mehr.</span><span lang="en">X01, cricket, Around the Clock, killer, Shanghai and more.</span></p></article>
+      <article><h3><span lang="de">Training und Karriere</span><span lang="en">Training and career</span></h3><p><span lang="de">Übungen, eine Tagesaufgabe, ein Coach und 21 Gegner, die immer besser werden.</span><span lang="en">Exercises, a daily task, a coach and 21 opponents who keep getting better.</span></p></article>
+      <article><h3><span lang="de">Turniere und Clubs</span><span lang="en">Tournaments and clubs</span></h3><p><span lang="de">Ligen, Gruppen und K.-o.-Runden. Clubs mit eigenem Wappen und Rangliste.</span><span lang="en">Leagues, groups and knockout rounds. Clubs with a crest and a ranking.</span></p></article>
+      <article><h3><span lang="de">Bots und Freunde</span><span lang="en">Bots and friends</span></h3><p><span lang="de">Bots vom Neuling bis zum Profi. Oder online gegen Freunde an ihrem eigenen Board, Ende-zu-Ende verschlüsselt.</span><span lang="en">Bots from novice to pro. Or online against friends at their own board, end-to-end encrypted.</span></p></article>
+      <article><h3><span lang="de">Statistik</span><span lang="en">Statistics</span></h3><p><span lang="de">Average, Trefferbild, Rangliste und Spielzeit für jeden Spieler.</span><span lang="en">Average, hit map, ranking and playing time for every player.</span></p></article>
+      <article><h3><span lang="de">Caller und Animationen</span><span lang="en">Caller and animations</span></h3><p><span lang="de">39 Stimmen auf Deutsch und Englisch, freche Sprüche und Animationen. Alles lässt sich abschalten.</span><span lang="en">39 voices in German and English, cheeky lines and animations. All of it can be switched off.</span></p></article>
+      <article><h3><span lang="de">Viele Bildschirme</span><span lang="en">Many screens</span></h3><p><span lang="de">22 fertige Anzeigen für TV und Monitor, dazu eigene aus Kacheln, auch mit deinem Logo.</span><span lang="en">22 ready displays for TV and monitor, plus your own made of tiles, with your logo if you like.</span></p></article>
+      <article><h3><span lang="de">Kameras erkennen Darts (Beta)</span><span lang="en">Cameras detect darts (beta)</span></h3><p><span lang="de">Mit 1 bis 8 USB-Kameras oder Handys. Noch neu und kaum an echten Boards erprobt. Ohne Kameras tippst du die Darts ein.</span><span lang="en">With 1 to 8 USB cameras or phones. Still new and hardly tried at real boards. Without cameras you tap the darts in.</span></p></article>
+      <article><h3><span lang="de">Musik und Licht</span><span lang="en">Music and light</span></h3><p><span lang="de">Zeigt und steuert Spotify, und ein LED-Ring mit WLED feiert mit.</span><span lang="en">Shows and controls Spotify, and an LED ring with WLED joins the party.</span></p></article>
     </div>
   </section>
 </div>
 
+<div class="live"><div class="wrap"><section>
+  <h2><span lang="de">Für Streams und Discord</span><span lang="en">For streams and Discord</span></h2>
+  <div class="show">
+    <div class="pictures">
+      <figure><img src="bilder/stream.jpg" width="1280" height="720" loading="lazy" alt="Einblendung für einen Stream"><figcaption><span lang="de">Einblendung, die grüne Fläche ist für deine Webcam</span><span lang="en">Overlay, the green area is for your webcam</span></figcaption></figure>
+      <figure><img src="bilder/live.jpg" width="1280" height="720" loading="lazy" alt="Live-Sendung mit Kommentator"><figcaption><span lang="de">Live-Sendung mit Kommentator Bruno Bull</span><span lang="en">Live show with commentator Bruno Bull</span></figcaption></figure>
+    </div>
+    <div class="rows">
+      <article><h3><span lang="de">OBS und TikTok LIVE Studio</span><span lang="en">OBS and TikTok LIVE Studio</span></h3><p><span lang="de">Durchsichtige Einblendungen mit Punkten, Board und Platz für deine Webcam. Einfach als Browserquelle einfügen.</span><span lang="en">Transparent overlays with scores, board and room for your webcam. Just add them as a browser source.</span></p></article>
+      <article><h3><span lang="de">Der Twitch-Chat spielt mit</span><span lang="en">The Twitch chat joins in</span></h3><p><span lang="de">Er stimmt ab, wer gewinnt, stellt Aufgaben oder tritt selbst als Gegner an. Ohne Anmeldung, nur der Kanalname genügt.</span><span lang="en">It votes on who wins, sets tasks or plays as an opponent itself. No sign-in, the channel name is enough.</span></p></article>
+      <article><h3><span lang="de">Discord</span><span lang="en">Discord</span></h3><p><span lang="de">Ergebnisse, 180er, Turniersieger und auf Wunsch Videos landen von selbst in deinem Kanal. Ein Bot ist nicht nötig.</span><span lang="en">Results, 180s, tournament winners and, if you like, videos appear in your channel by themselves. No bot needed.</span></p></article>
+      <article><h3><span lang="de">Live-Sendung</span><span lang="en">Live show</span></h3><p><span lang="de">Ein Screen wie im Fernsehen: mit Kommentator, News-Band und QR-Codes, über die Zuschauer abstimmen.</span><span lang="en">A screen like on TV: with a commentator, a news ticker and QR codes for viewers to vote.</span></p></article>
+      <article><h3><span lang="de">Deine Adresse bleibt geheim</span><span lang="en">Your address stays secret</span></h3><p><span lang="de">Der Streamer-Schutz blendet Netzwerkadressen und QR-Codes auf allen Seiten aus.</span><span lang="en">Streamer protection hides network addresses and QR codes on every page.</span></p></article>
+    </div>
+  </div>
+</section></div></div>
+
+<div class="wrap"><section>
+  <h2><span lang="de">Was du brauchst</span><span lang="en">What you need</span></h2>
+  <table>
+    <thead><tr><td></td><th scope="col"><span lang="de">Ohne Kameras</span><span lang="en">Without cameras</span></th><th scope="col"><span lang="de">Mit 3 Kameras</span><span lang="en">With 3 cameras</span></th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Windows</th><td>10 / 11, 64 Bit</td><td>10 / 11, 64 Bit</td></tr>
+      <tr><th scope="row"><span lang="de">Arbeitsspeicher</span><span lang="en">Memory</span></th><td>4 GB</td><td>8 GB</td></tr>
+      <tr><th scope="row"><span lang="de">Prozessor</span><span lang="en">Processor</span></th><td><span lang="de">aus den letzten 10 Jahren</span><span lang="en">from the last 10 years</span></td><td><span lang="de">4 Kerne</span><span lang="en">4 cores</span></td></tr>
+      <tr><th scope="row"><span lang="de">Freier Platz</span><span lang="en">Free space</span></th><td>1 GB</td><td>2 GB</td></tr>
+    </tbody>
+  </table>
+  <p class="small"><span lang="de">Handy, Tablet und Smart-TV brauchen nur einen Browser und dasselbe WLAN. Linux, Mac und Raspberry Pi sind geplant.</span><span lang="en">Phone, tablet and smart TV only need a browser and the same Wi-Fi. Linux, Mac and Raspberry Pi are planned.</span></p>
+</section></div>
+
 <div class="steps"><div class="wrap"><section>
   <h2><span lang="de">Installieren</span><span lang="en">Install</span></h2>
   <ol>
-    <li><span lang="de">Oben auf „Für Windows laden“ klicken und warten, bis der Browser <code>Bullseye-Setup.exe</code> speichert.</span><span lang="en">Click “Download for Windows” above and wait until the browser saves <code>Bullseye-Setup.exe</code>.</span></li>
+    <li><span lang="de">Oben auf „Für Windows laden“ klicken und warten, bis der Browser <code>Dartuvo-Setup.exe</code> speichert.</span><span lang="en">Click “Download for Windows” above and wait until the browser saves <code>Dartuvo-Setup.exe</code>.</span></li>
     <li><span lang="de">Datei starten. Windows warnt vor einer unbekannten App, weil der Installer noch nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.</span><span lang="en">Start the file. Windows warns about an unknown app because the installer is not signed yet: “More info”, then “Run anyway”.</span></li>
-    <li><span lang="de">Spieler anlegen und losspielen. Updates kommen später im Programm.</span><span lang="en">Add players and start. Updates arrive inside the program later on.</span></li>
+    <li><span lang="de">Beim ersten Start zeigt eine kurze Tour das Wichtigste. Updates kommen später im Programm.</span><span lang="en">At the first start a short tour shows the essentials. Updates arrive inside the program later on.</span></li>
   </ol>
   <details><summary><span lang="de">Der Download klappt nicht?</span><span lang="en">The download does not work?</span></summary>
     <p><span lang="de">Lade alle Teile aus dem <a class="parts" href="https://github.com/LenFi19/bullseye-updates">Ordner der neuesten Version</a> in einen leeren Ordner, öffne dort die Eingabeaufforderung und setze sie zusammen:</span><span lang="en">Load all parts from the <a class="parts" href="https://github.com/LenFi19/bullseye-updates">folder of the newest version</a> into an empty folder, open a command prompt there and join them:</span></p>
-    <p><code>copy /b Bullseye-Setup.exe.* Bullseye-Setup.exe</code></p>
+    <p><code>copy /b Bullseye-Setup.exe.* Dartuvo-Setup.exe</code></p>
     <p><span lang="de">Prüfsumme (SHA-256) der fertigen Datei:</span><span lang="en">Checksum (SHA-256) of the finished file:</span> <code id="sum">–</code></p>
   </details>
 </section></div></div>
 
-<footer class="wrap">Made by <a href="https://www.lenfi.uk" rel="noopener">LenFi</a></footer>
+<footer class="wrap"><p>Made by <a href="https://www.lenfi.uk" rel="noopener">LenFi</a></p><p><span lang="de">Twitch, TikTok, Discord, OBS, Spotify und WLED gehören ihren Inhabern. Dartuvo ist mit ihnen nicht verbunden.</span><span lang="en">Twitch, TikTok, Discord, OBS, Spotify and WLED belong to their owners. Dartuvo is not affiliated with them.</span></p></footer>
 
 <script>
 const RAW = 'https://raw.githubusercontent.com/LenFi19/bullseye-updates/';
@@ -167,7 +214,7 @@ find('get').onclick = async () => {
     if (loaded !== release.size || sum !== release.sha256) throw new Error('damaged');
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([all], { type: 'application/octet-stream' }));
-    link.download = 'Bullseye-Setup.exe';
+    link.download = 'Dartuvo-Setup.exe';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
     say('Fertig und geprüft. Die Datei liegt bei deinen Downloads.', 'Done and checked. The file is in your downloads.');
