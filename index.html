@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bullseye – kostenloser Dart-Zähler für den PC</title>
+<meta name="description" content="Dart-Zähler für PC, TV und Handy. Kostenlos, ohne Abo und ohne Konto. Läuft komplett bei dir zu Hause.">
+<meta property="og:title" content="Bullseye – kostenloser Dart-Zähler">
+<meta property="og:description" content="Für PC, TV und Handy. Ohne Abo, ohne Konto.">
+<meta property="og:image" content="https://lenfi19.github.io/bullseye-updates/bilder/tv.jpg">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face { font-family: Barlow; font-weight: 500; src: url(barlow-condensed-latin-500-normal.woff2) format('woff2'); font-display: swap }
+@font-face { font-family: Barlow; font-weight: 700; src: url(barlow-condensed-latin-700-normal.woff2) format('woff2'); font-display: swap }
+* { box-sizing: border-box; margin: 0 }
+[hidden] { display: none !important }
+img { height: auto }
+:root { --bg: #17181a; --panel: #222427; --line: #3b3e44; --text: #ececee; --muted: #abafb7; --red: #cf3529; --green: #1f7a50; --cream: #f1e8d2; color-scheme: dark }
+html[lang=de] [lang=en], html[lang=en] [lang=de]:not(html) { display: none !important }
+body { background: var(--bg); color: var(--text); font: 17px/1.55 'Segoe UI', system-ui, sans-serif }
+.wrap { width: min(1120px, 100% - 2.5rem); margin: auto }
+h1, h2, h3 { font-family: Barlow, 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; text-wrap: balance }
+h1 { font-size: clamp(2.8rem, 7vw, 5rem) }
+h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin-bottom: 1.4rem }
+h3 { font-size: 1.45rem; margin-bottom: .3rem }
+a { color: inherit }
+:focus-visible { outline: 3px solid #6fa8ff; outline-offset: 2px }
+header { display: flex; align-items: center; gap: .7rem; padding: 1.1rem 0; font: 700 1.6rem Barlow, sans-serif }
+header button { margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 3px; color: inherit; font: 15px 'Segoe UI', system-ui, sans-serif; padding: .45rem .9rem; cursor: pointer }
+.hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: center; padding: 2.5rem 0 4rem }
+.hero p.lead { font-size: 1.2rem; color: var(--muted); margin: 1.1rem 0 1.8rem; max-width: 34ch }
+.hero img { width: 100%; border: 1px solid var(--line); display: block }
+.get { background: var(--red); color: #fff; border: 0; border-radius: 3px; font: 700 1.55rem Barlow, sans-serif; padding: .8rem 1.7rem; cursor: pointer }
+.get:hover:not(:disabled) { background: #df4437 }
+.get:disabled { cursor: default; opacity: .75 }
+progress { display: block; width: min(100%, 22rem); margin-top: 1rem; accent-color: var(--red) }
+.small { color: var(--muted); font-size: .93rem; margin-top: .8rem }
+.status { min-height: 1.6em; margin-top: .7rem }
+.free { background: var(--green); padding: 3rem 0 }
+.free div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem }
+.free p { color: #e3f0e8 }
+section { padding: 4rem 0 }
+.shots { display: grid; grid-template-columns: 1fr 1fr 19rem; gap: 1.2rem; align-items: start }
+.shots img { width: 100%; display: block; border: 1px solid var(--line) }
+figcaption { color: var(--muted); font-size: .93rem; padding-top: .5rem }
+.shots .left { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem }
+.shots .left :first-child:is(figure) { grid-column: 1 / -1 }
+.list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 3rem }
+.list p { color: var(--muted) }
+.steps { background: var(--panel); border-block: 1px solid var(--line) }
+ol { padding-left: 1.3rem; display: grid; gap: .8rem; max-width: 70ch }
+code { background: #111214; padding: .1rem .4rem; overflow-wrap: anywhere }
+ol code { white-space: nowrap }
+details { margin-top: 1.6rem; max-width: 70ch }
+summary { cursor: pointer }
+details p { margin-top: .7rem; color: var(--muted) }
+footer { padding: 2.2rem 0 3rem; color: var(--muted); font-size: .95rem }
+@media (max-width: 820px) {
+  .hero, .list { grid-template-columns: 1fr } .hero { gap: 2rem; padding-top: 1rem }
+  .free div { grid-template-columns: 1fr 1fr } .shots { grid-template-columns: 1fr } .shots .left { grid-column: auto; grid-template-columns: 1fr }
+  .shots .phone { max-width: 15rem }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="icon.svg" alt="" width="40" height="40">Bullseye<button id="language" type="button"><span lang="de">English</span><span lang="en">Deutsch</span></button></header>
+  <main>
+  <div class="hero">
+    <div>
+      <h1><span lang="de">Der Dart-Zähler, der nichts kostet.</span><span lang="en">The darts scorer that costs nothing.</span></h1>
+      <p class="lead"><span lang="de">Die kostenlose Alternative zu Dart-Diensten mit Abo. Für PC, TV und Handy, ganz ohne Konto.</span><span lang="en">The free alternative to darts services with a subscription. For PC, TV and phone, without an account.</span></p>
+      <button class="get" id="get" type="button"><span lang="de">Für Windows laden</span><span lang="en">Download for Windows</span></button>
+      <progress id="bar" max="1" value="0" hidden></progress>
+      <p class="status" id="status" role="status"></p>
+      <p class="small"><span lang="de">Windows 10 oder 11, 64 Bit.</span><span lang="en">Windows 10 or 11, 64 bit.</span> <span id="version"></span></p>
+    </div>
+    <img src="bilder/tv.jpg" width="1280" height="720" alt="Anzeige auf dem Fernseher mit Punkten, Statistik und Dartscheibe">
+  </div>
+  </main>
+</div>
+
+<div class="free"><div class="wrap">
+  <article><h3><span lang="de">0 Euro</span><span lang="en">0 euros</span></h3><p><span lang="de">Kein Abo und keine Funktion, die erst nach dem Bezahlen aufgeht.</span><span lang="en">No subscription, and no feature that only opens after paying.</span></p></article>
+  <article><h3><span lang="de">Kein Konto</span><span lang="en">No account</span></h3><p><span lang="de">Installieren, Namen eintippen, werfen.</span><span lang="en">Install, type a name, throw.</span></p></article>
+  <article><h3><span lang="de">Bei dir zu Hause</span><span lang="en">At your home</span></h3><p><span lang="de">Spieler, Matches und Kamerabilder liegen auf deinem PC. Gezählt wird auch ohne Internet.</span><span lang="en">Players, matches and camera pictures stay on your PC. It also scores without the internet.</span></p></article>
+  <article><h3><span lang="de">Keine Werbung</span><span lang="en">No adverts</span></h3><p><span lang="de">Auf dem Bildschirm steht dein Spiel.</span><span lang="en">The screen shows your game.</span></p></article>
+</div></div>
+
+<div class="wrap">
+  <section>
+    <h2><span lang="de">So sieht es aus</span><span lang="en">What it looks like</span></h2>
+    <div class="shots">
+      <div class="left">
+        <figure><img src="bilder/anzeige.jpg" width="1280" height="720" loading="lazy" alt="Große Punktzahlen für zwei Spieler"><figcaption><span lang="de">Große Zahlen für den Fernseher</span><span lang="en">Large numbers for the TV</span></figcaption></figure>
+        <figure><img src="bilder/neon.jpg" width="1280" height="720" loading="lazy" alt="Punktzahl im Neon-Design"><figcaption><span lang="de">Viele Designs, und eigene aus Kacheln</span><span lang="en">Many designs, and your own made of tiles</span></figcaption></figure>
+        <figure><img src="bilder/neu.jpg" width="1280" height="720" loading="lazy" alt="Ein neues Spiel einstellen"><figcaption><span lang="de">Regeln antippen und los</span><span lang="en">Tap the rules and go</span></figcaption></figure>
+      </div>
+      <figure class="phone"><img src="bilder/handy.jpg" loading="lazy" alt="Eingabe der Darts am Handy"><figcaption><span lang="de">Eingabe am Handy, ohne App</span><span lang="en">Enter darts on the phone, no app needed</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <h2><span lang="de">Was drinsteckt</span><span lang="en">What is inside</span></h2>
+    <div class="list">
+      <article><h3><span lang="de">30 Spiele und 16 Varianten</span><span lang="en">30 games and 16 variants</span></h3><p><span lang="de">X01, Cricket, Around the Clock, Killer, Shanghai und mehr. Dazu Training, Karriere und Turniere.</span><span lang="en">X01, cricket, Around the Clock, killer, Shanghai and more, plus training, a career and tournaments.</span></p></article>
+      <article><h3><span lang="de">Gegner, wenn keiner da ist</span><span lang="en">Opponents when nobody is there</span></h3><p><span lang="de">Bots vom Neuling bis zum Profi, oder Freunde an ihrem eigenen Board. Online-Spiele sind Ende-zu-Ende verschlüsselt.</span><span lang="en">Bots from novice to pro, or friends at their own board. Online games are end-to-end encrypted.</span></p></article>
+      <article><h3><span lang="de">Caller und Animationen</span><span lang="en">Caller and animations</span></h3><p><span lang="de">Verschiedene Stimmen auf Deutsch und Englisch, Sprüche und Animationen. Alles lässt sich abschalten.</span><span lang="en">Several voices in German and English, jokes and animations. All of it can be switched off.</span></p></article>
+      <article><h3><span lang="de">Kameras erkennen Darts (Beta)</span><span lang="en">Cameras detect darts (beta)</span></h3><p><span lang="de">Mit 1 bis 8 USB-Kameras. Das ist noch neu und kaum an echten Boards erprobt. Ohne Kameras tippst du die Darts ein.</span><span lang="en">With 1 to 8 USB cameras. This is still new and hardly tried at real boards. Without cameras you tap the darts in.</span></p></article>
+    </div>
+  </section>
+</div>
+
+<div class="steps"><div class="wrap"><section>
+  <h2><span lang="de">Installieren</span><span lang="en">Install</span></h2>
+  <ol>
+    <li><span lang="de">Oben auf „Für Windows laden“ klicken und warten, bis der Browser <code>Bullseye-Setup.exe</code> speichert.</span><span lang="en">Click “Download for Windows” above and wait until the browser saves <code>Bullseye-Setup.exe</code>.</span></li>
+    <li><span lang="de">Datei starten. Windows warnt vor einer unbekannten App, weil der Installer noch nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.</span><span lang="en">Start the file. Windows warns about an unknown app because the installer is not signed yet: “More info”, then “Run anyway”.</span></li>
+    <li><span lang="de">Spieler anlegen und losspielen. Updates kommen später im Programm.</span><span lang="en">Add players and start. Updates arrive inside the program later on.</span></li>
+  </ol>
+  <details><summary><span lang="de">Der Download klappt nicht?</span><span lang="en">The download does not work?</span></summary>
+    <p><span lang="de">Lade alle Teile aus dem <a class="parts" href="https://github.com/LenFi19/bullseye-updates">Ordner der neuesten Version</a> in einen leeren Ordner, öffne dort die Eingabeaufforderung und setze sie zusammen:</span><span lang="en">Load all parts from the <a class="parts" href="https://github.com/LenFi19/bullseye-updates">folder of the newest version</a> into an empty folder, open a command prompt there and join them:</span></p>
+    <p><code>copy /b Bullseye-Setup.exe.* Bullseye-Setup.exe</code></p>
+    <p><span lang="de">Prüfsumme (SHA-256) der fertigen Datei:</span><span lang="en">Checksum (SHA-256) of the finished file:</span> <code id="sum">–</code></p>
+  </details>
+</section></div></div>
+
+<footer class="wrap">Made by <a href="https://www.lenfi.uk" rel="noopener">LenFi</a></footer>
+
+<script>
+const RAW = 'https://raw.githubusercontent.com/LenFi19/bullseye-updates/';
+const find = (id) => document.getElementById(id);
+const say = (de, en) => { find('status').innerHTML = ''; for (const [lang, text] of [['de', de], ['en', en]]) { const one = document.createElement('span'); one.lang = lang; one.textContent = text; find('status').append(one); } };
+const speak = (lang) => { document.documentElement.lang = lang; };
+speak(navigator.language.startsWith('de') ? 'de' : 'en');
+find('language').onclick = () => speak(document.documentElement.lang === 'de' ? 'en' : 'de');
+
+const newest = () => fetch(RAW + 'main/latest.json', { cache: 'no-cache' }).then((answer) => { if (!answer.ok) throw new Error('no version'); return answer.json(); });
+newest().then((release) => {
+  find('version').textContent = `Version ${release.version}, ${Math.round(release.size / 1e6)} MB`;
+  find('sum').textContent = release.sha256;
+  for (const link of document.querySelectorAll('.parts')) link.href = `https://github.com/LenFi19/bullseye-updates/tree/v${release.version}`;
+}, () => {});
+
+find('get').onclick = async () => {
+  const button = find('get'), bar = find('bar');
+  button.disabled = true; bar.hidden = false; bar.value = 0;
+  try {
+    const release = await newest();
+    const all = new Uint8Array(release.size);
+    let loaded = 0;
+    for (let part = 1; part <= release.parts; part++) {
+      const answer = await fetch(`${RAW}v${release.version}/Bullseye-Setup.exe.${String(part).padStart(2, '0')}`);
+      if (!answer.ok) throw new Error('part is missing');
+      const reader = answer.body.getReader();
+      for (let step = await reader.read(); !step.done; step = await reader.read()) {
+        all.set(step.value, loaded);
+        loaded += step.value.length;
+        bar.value = loaded / release.size;
+        const percent = Math.round(bar.value * 100);
+        say(`Wird geladen, ${percent} %`, `Loading, ${percent} %`);
+      }
+    }
+    say('Wird geprüft …', 'Checking …');
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', all));
+    const sum = [...digest].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+    if (loaded !== release.size || sum !== release.sha256) throw new Error('damaged');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([all], { type: 'application/octet-stream' }));
+    link.download = 'Bullseye-Setup.exe';
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+    say('Fertig und geprüft. Die Datei liegt bei deinen Downloads.', 'Done and checked. The file is in your downloads.');
+  } catch {
+    say('Der Download hat nicht geklappt. Prüf dein Internet und versuch es noch einmal.', 'The download did not work. Check your internet and try again.');
+  }
+  bar.hidden = true; button.disabled = false;
+};
+</script>
+</body>
+</html>

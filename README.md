@@ -2,6 +2,8 @@
 
 Hier liegen die fertigen Installer des Dart-Zählers Bullseye für Windows 10 und 11 (64 Bit).
 
+**Download mit einem Klick:** https://lenfi19.github.io/bullseye-updates/
+
 **Bullseye ist schon installiert (ab 0.11.0):** Neue Versionen kommen über das Programm, unter **Einstellungen → System → Nach Updates suchen**. Von Hand muss hier niemand etwas laden.
 
 **Zum ersten Mal installieren:** Der Installer ist in Teile zerlegt, weil GitHub große Dateien ablehnt.
@@ -17,6 +19,8 @@ Hier liegen die fertigen Installer des Dart-Zählers Bullseye für Windows 10 un
 ---
 
 These are the installers of the darts scorer Bullseye for Windows 10 and 11 (64 bit).
+
+**Download with one click:** https://lenfi19.github.io/bullseye-updates/
 
 **Already installed (0.11.0 or newer):** new versions come through the program, under **Settings → System → Check for updates**.
 
