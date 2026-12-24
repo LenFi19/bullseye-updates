@@ -1,7 +1,7 @@
 {
-  "version": "0.14.2",
-  "notes": "Darts werden deutlich besser erkannt, auch schräge und der dritte. Der Nächste ist erst dran, wenn das Board wirklich leer ist. Erkennung testen gibt es jetzt als Sitzung, die du als Datei speichern kannst.",
-  "size": 184363606,
-  "sha256": "2cf87d7e7ba362af6279c76e5bc5e7102826c297979e338fa43cb9e875978854",
+  "version": "0.14.3",
+  "notes": "Treffer werden sicherer erkannt, auch wenn eine Kamera die Spitze übersieht. Du siehst, wie gut jede Kamera hilft. Dartuvo meldet neue Versionen, und geht ein Update schief, bleibt die alte erhalten.",
+  "size": 185502941,
+  "sha256": "7d2a16de905604c1b1f04e4948cde625170b2fc6b2b299a239b3c317d7266f17",
   "parts": 5
 }
