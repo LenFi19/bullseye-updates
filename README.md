@@ -48,13 +48,19 @@ Kostenloser Dart-Zähler für PC, TV und Handy. Kein Abo, kein Konto, keine Werb
 | System | Windows 10 oder 11, 64 Bit | Windows 10 oder 11, 64 Bit |
 | Arbeitsspeicher | 4 GB | 8 GB |
 | Prozessor | aus den letzten 10 Jahren | 4 Kerne |
-| Freier Platz | 1 GB | 2 GB |
+| Freier Platz | 2 GB | 4 GB |
 
 ### Installieren
 
 1. Auf der [Download-Seite](https://lenfi19.github.io/bullseye-updates/) „Für Windows laden“ anklicken.
 2. Datei starten. Windows warnt, weil der Installer noch nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.
 3. Beim ersten Start zeigt eine kurze Tour das Wichtigste.
+
+**Lieber mit der Eingabeaufforderung (CMD)?** Diese Zeile lädt Dartuvo, prüft die Datei und startet den Installer:
+
+```bat
+curl -fsSL https://lenfi19.github.io/bullseye-updates/install.cmd -o "%TEMP%\dartuvo.cmd" && "%TEMP%\dartuvo.cmd"
+```
 
 **Schon installiert?** Updates kommen im Programm, unter **Einstellungen → System**. Das gilt auch, wenn es bei dir noch Bullseye heißt: So hieß Dartuvo bis Version 0.13, alle Daten bleiben.
 
@@ -114,13 +120,19 @@ Free darts scorer for PC, TV and phone. No subscription, no account, no adverts.
 | System | Windows 10 or 11, 64 bit | Windows 10 or 11, 64 bit |
 | Memory | 4 GB | 8 GB |
 | Processor | from the last 10 years | 4 cores |
-| Free space | 1 GB | 2 GB |
+| Free space | 2 GB | 4 GB |
 
 ### Install
 
 1. Click “Download for Windows” on the [download page](https://lenfi19.github.io/bullseye-updates/).
 2. Start the file. Windows warns because the installer is not signed yet: “More info”, then “Run anyway”.
 3. At the first start a short tour shows the essentials.
+
+**Prefer the command prompt (CMD)?** This line loads Dartuvo, checks the file and starts the installer:
+
+```bat
+curl -fsSL https://lenfi19.github.io/bullseye-updates/install.cmd -o "%TEMP%\dartuvo.cmd" && "%TEMP%\dartuvo.cmd"
+```
 
 **Already installed?** Updates arrive inside the program, under **Settings → System**. That is also true if yours is still called Bullseye: that was the name of Dartuvo up to version 0.13, all data stays.
 

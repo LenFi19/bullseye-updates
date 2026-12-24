@@ -196,7 +196,7 @@ footer { padding: 2.2rem 0 3rem; color: var(--muted); font-size: .95rem }
       <tr><th scope="row">Windows</th><td>10 / 11, 64 Bit</td><td>10 / 11, 64 Bit</td></tr>
       <tr><th scope="row"><span lang="de">Arbeitsspeicher</span><span lang="en">Memory</span></th><td>4 GB</td><td>8 GB</td></tr>
       <tr><th scope="row"><span lang="de">Prozessor</span><span lang="en">Processor</span></th><td><span lang="de">aus den letzten 10 Jahren</span><span lang="en">from the last 10 years</span></td><td><span lang="de">4 Kerne</span><span lang="en">4 cores</span></td></tr>
-      <tr><th scope="row"><span lang="de">Freier Platz</span><span lang="en">Free space</span></th><td>1 GB</td><td>2 GB</td></tr>
+      <tr><th scope="row"><span lang="de">Freier Platz</span><span lang="en">Free space</span></th><td>2 GB</td><td>4 GB</td></tr>
     </tbody>
   </table>
   <p class="small"><span lang="de">Handy, Tablet und Smart-TV brauchen nur einen Browser und dasselbe WLAN. Linux, Mac und Raspberry Pi sind geplant.</span><span lang="en">Phone, tablet and smart TV only need a browser and the same Wi-Fi. Linux, Mac and Raspberry Pi are planned.</span></p>
@@ -209,6 +209,10 @@ footer { padding: 2.2rem 0 3rem; color: var(--muted); font-size: .95rem }
     <li><span lang="de">Datei starten. Windows warnt vor einer unbekannten App, weil der Installer noch nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.</span><span lang="en">Start the file. Windows warns about an unknown app because the installer is not signed yet: “More info”, then “Run anyway”.</span></li>
     <li><span lang="de">Beim ersten Start zeigt eine kurze Tour das Wichtigste. Updates kommen später im Programm.</span><span lang="en">At the first start a short tour shows the essentials. Updates arrive inside the program later on.</span></li>
   </ol>
+  <details><summary><span lang="de">Mit der Eingabeaufforderung (CMD) installieren</span><span lang="en">Install from the command prompt (CMD)</span></summary>
+    <p><span lang="de">Diese Zeile lädt Dartuvo, prüft die Datei und startet den Installer:</span><span lang="en">This line loads Dartuvo, checks the file and starts the installer:</span></p>
+    <p><code>curl -fsSL https://lenfi19.github.io/bullseye-updates/install.cmd -o &quot;%TEMP%\dartuvo.cmd&quot; &amp;&amp; &quot;%TEMP%\dartuvo.cmd&quot;</code></p>
+  </details>
   <details><summary><span lang="de">Der Download klappt nicht?</span><span lang="en">The download does not work?</span></summary>
     <p><span lang="de">Lade alle Teile aus dem <a class="parts" href="https://github.com/LenFi19/bullseye-updates">Ordner der neuesten Version</a> in einen leeren Ordner, öffne dort die Eingabeaufforderung und setze sie zusammen:</span><span lang="en">Load all parts from the <a class="parts" href="https://github.com/LenFi19/bullseye-updates">folder of the newest version</a> into an empty folder, open a command prompt there and join them:</span></p>
     <p><code>copy /b Bullseye-Setup.exe.* Dartuvo-Setup.exe</code></p>
