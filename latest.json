@@ -1,7 +1,7 @@
 {
-  "version": "0.14.3",
-  "notes": "Treffer werden sicherer erkannt, auch wenn eine Kamera die Spitze übersieht. Du siehst, wie gut jede Kamera hilft. Dartuvo meldet neue Versionen, und geht ein Update schief, bleibt die alte erhalten.",
-  "size": 185502941,
-  "sha256": "7d2a16de905604c1b1f04e4948cde625170b2fc6b2b299a239b3c317d7266f17",
+  "version": "0.14.4",
+  "notes": "In der Live-Sendung erzählt jetzt Bruno Bull. Fragen zu Darts bleiben offen, bis du antwortest, und jeder Screen hat Knöpfe für Ton und Vollbild. Die Kameras stimmen fairer ab, lernen genauer und lassen sich sichern.",
+  "size": 191679137,
+  "sha256": "1344eefb251ea6810613a63afc94069d315a6988a055db44ac72c4e39fe09b4e",
   "parts": 5
 }

@@ -4,8 +4,8 @@ rem Everything after the name of this file goes to the installer: /S installs wi
 setlocal
 if not defined DARTUVO_SOURCE set "DARTUVO_SOURCE=https://raw.githubusercontent.com/LenFi19/bullseye-updates"
 rem Filled in by publish_update.py.
-set "VERSION=0.14.3"
-set "SUM=7d2a16de905604c1b1f04e4948cde625170b2fc6b2b299a239b3c317d7266f17"
+set "VERSION=0.14.4"
+set "SUM=1344eefb251ea6810613a63afc94069d315a6988a055db44ac72c4e39fe09b4e"
 set "PARTS=5"
 set "FOLDER=%TEMP%\Dartuvo-%RANDOM%%RANDOM%"
 mkdir "%FOLDER%"
