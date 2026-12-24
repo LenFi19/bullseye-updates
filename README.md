@@ -88,6 +88,7 @@ Free darts scorer for PC, TV and phone. No subscription, no account, no adverts.
 | **Sound** | Caller with 39 voices in German and English, cheeky lines, all of it can be switched off |
 | **Phone** | Enter darts in the browser, no app needed |
 | **Cameras (beta)** | 1 to 8 USB cameras or phones detect darts. Hardly tried at real boards yet |
+| **Learns with every game** | Your answers teach the cameras where exactly the darts are. Only what passes a check is used |
 
 ### Live show and screens
 
