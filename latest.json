@@ -1,7 +1,7 @@
 {
-  "version": "0.14.4",
-  "notes": "In der Live-Sendung erzählt jetzt Bruno Bull. Fragen zu Darts bleiben offen, bis du antwortest, und jeder Screen hat Knöpfe für Ton und Vollbild. Die Kameras stimmen fairer ab, lernen genauer und lassen sich sichern.",
-  "size": 191679137,
-  "sha256": "1344eefb251ea6810613a63afc94069d315a6988a055db44ac72c4e39fe09b4e",
+  "version": "0.15.0",
+  "notes": "Kameras richtest du jetzt Schritt für Schritt ein und ziehst jede Linie des Gitters von ganz nah auf den Draht. Verrutscht das Board, findet Dartuvo das Gitter wieder. Dazu neun Designs, kürzeres Warten auf den Nächsten und Updates, die sich auf Wunsch selbst laden.",
+  "size": 192882236,
+  "sha256": "f05d0e78e17660e378c29b655e9d833532e5784d43d0ced82618adb5f43fd61a",
   "parts": 5
 }
