@@ -1,7 +1,7 @@
 {
-  "version": "0.15.0",
-  "notes": "Kameras richtest du jetzt Schritt für Schritt ein und ziehst jede Linie des Gitters von ganz nah auf den Draht. Verrutscht das Board, findet Dartuvo das Gitter wieder. Dazu neun Designs, kürzeres Warten auf den Nächsten und Updates, die sich auf Wunsch selbst laden.",
-  "size": 192882236,
-  "sha256": "f05d0e78e17660e378c29b655e9d833532e5784d43d0ced82618adb5f43fd61a",
+  "version": "0.15.1",
+  "notes": "Kameras zählen nie mehr doppelt, erkennen silberne Barrels und lernen gründlicher aus deinen Antworten. Dazu ein feines Board mit dem Lernstand und Ansagen ohne Lücken.",
+  "size": 192936094,
+  "sha256": "4f4d86fbb4323244014eb15e2bb0ba9c8192aa4ca5e84356be4b32339720f491",
   "parts": 5
 }
