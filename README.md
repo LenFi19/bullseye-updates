@@ -4,7 +4,7 @@
 
 **[Deutsch](#deutsch) · [English](#english)**
 
-![Dartuvo auf dem TV / on the TV](bilder/tv.jpg)
+![Dartuvo auf dem TV / on the TV](bilder/de/screen-1.webp)
 
 ## Deutsch
 
@@ -26,7 +26,7 @@ Kostenloser Dart-Zähler für PC, TV und Handy. Kein Abo, kein Konto, keine Werb
 
 ### Live-Show und Screens
 
-![Live-Show mit Kommentator](bilder/live.jpg)
+![Live-Show mit Kommentator](bilder/de/live.webp)
 
 - **Live-Show:** ein Screen wie im Fernsehen für alle, die zuschauen. Läuft im eigenen WLAN, mit Kommentator und QR-Codes zum Mittippen
 - **Mehrere Screens:** auf jedem Monitor, TV und Tablet ein anderer, alle gleichzeitig
@@ -34,7 +34,7 @@ Kostenloser Dart-Zähler für PC, TV und Handy. Kein Abo, kein Konto, keine Werb
 
 ### Streamen und Discord
 
-![Einblendung für einen Stream](bilder/stream.jpg)
+![Einblendung für einen Stream](bilder/de/stream.webp)
 
 - **OBS und TikTok LIVE Studio:** durchsichtige Einblendungen als Browserquelle, mit Platz für die Webcam
 - **Twitch:** Der Chat stimmt ab, stellt Aufgaben oder tritt selbst als Gegner an, ohne Anmeldung
@@ -68,7 +68,7 @@ curl -fsSL https://lenfi19.github.io/bullseye-updates/install.cmd -o "%TEMP%\dar
 
 GitHub lehnt große Dateien ab, deshalb ist der Installer in Teile zerlegt.
 
-1. Oben links statt `main` den Zweig mit der neuesten Version wählen, zum Beispiel `v0.14.0`.
+1. Oben links statt `main` den Zweig mit der neuesten Version wählen, zum Beispiel `v0.15.1`.
 2. Alle Teile (`.01`, `.02` und so weiter) in denselben leeren Ordner laden. Sie tragen noch den alten Namen, damit ältere Versionen sie finden.
 3. Dort die Eingabeaufforderung öffnen: `copy /b Bullseye-Setup.exe.* Dartuvo-Setup.exe`
 
@@ -98,7 +98,7 @@ Free darts scorer for PC, TV and phone. No subscription, no account, no adverts.
 
 ### Live show and screens
 
-![Live show with a commentator](bilder/live.jpg)
+![Live show with a commentator](bilder/en/live.webp)
 
 - **Live show:** a screen like on TV for everyone watching. Runs in your own Wi-Fi, with a commentator and QR codes to guess along
 - **Several screens:** a different one on every monitor, TV and tablet, all at the same time
@@ -106,7 +106,7 @@ Free darts scorer for PC, TV and phone. No subscription, no account, no adverts.
 
 ### Streaming and Discord
 
-![Overlay for a stream](bilder/stream.jpg)
+![Overlay for a stream](bilder/en/stream.webp)
 
 - **OBS and TikTok LIVE Studio:** transparent overlays as a browser source, with room for your webcam
 - **Twitch:** the chat votes, sets tasks or plays as an opponent itself, no sign-in
@@ -140,7 +140,7 @@ curl -fsSL https://lenfi19.github.io/bullseye-updates/install.cmd -o "%TEMP%\dar
 
 GitHub refuses large files, so the installer is cut into parts.
 
-1. At the top left choose the branch of the newest version instead of `main`, for example `v0.14.0`.
+1. At the top left choose the branch of the newest version instead of `main`, for example `v0.15.1`.
 2. Load all parts (`.01`, `.02` and so on) into the same empty folder. They still carry the old name so that older versions find them.
 3. Open a command prompt there: `copy /b Bullseye-Setup.exe.* Dartuvo-Setup.exe`
 

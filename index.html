@@ -3,265 +3,674 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dartuvo – kostenloser Dart-Zähler für den PC</title>
-<meta name="description" content="Dart-Zähler für PC, TV und Handy. Kostenlos, ohne Abo und ohne Konto. Läuft komplett bei dir zu Hause.">
+<title>Dartuvo – kostenloser Dart-Zähler für PC, TV und Handy</title>
+<meta name="description" content="Dart-Zähler für PC, TV und Handy mit 30 Spielen, Bots, Turnieren, Live-Show und Kamera-Erkennung (Beta). Kostenlos, ohne Abo und ohne Konto.">
 <meta property="og:title" content="Dartuvo – kostenloser Dart-Zähler">
-<meta property="og:description" content="Für PC, TV und Handy. Ohne Abo, ohne Konto.">
-<meta property="og:image" content="https://lenfi19.github.io/bullseye-updates/bilder/tv.jpg">
+<meta property="og:description" content="30 Spiele, 22 Anzeigen, Live-Show und Kamera-Erkennung. Ohne Abo, ohne Konto.">
+<meta property="og:image" content="https://lenfi19.github.io/bullseye-updates/bilder/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0a1024">
 <link rel="icon" href="icon.svg">
+<link rel="preload" href="saira-extra-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face { font-family: Barlow; font-weight: 500; src: url(barlow-condensed-latin-500-normal.woff2) format('woff2'); font-display: swap }
-@font-face { font-family: Barlow; font-weight: 700; src: url(barlow-condensed-latin-700-normal.woff2) format('woff2'); font-display: swap }
-* { box-sizing: border-box; margin: 0 }
+@font-face { font-family: Head; font-weight: 700; src: url(saira-extra-condensed-latin-700-normal.woff2) format('woff2'); font-display: swap }
+@font-face { font-family: Head; font-weight: 800; src: url(saira-extra-condensed-latin-800-normal.woff2) format('woff2'); font-display: swap }
+@font-face { font-family: Body; font-weight: 400; src: url(saira-semi-condensed-latin-400-normal.woff2) format('woff2'); font-display: swap }
+@font-face { font-family: Body; font-weight: 600; src: url(saira-semi-condensed-latin-600-normal.woff2) format('woff2'); font-display: swap }
+:root { --night: #0a1024; --deep: #060a18; --panel: #141f42; --line: #2d3d72; --text: #fff; --soft: #b4c0e4; --lime: #dcff3c; --sisal: #f3e8cf; --red: #d8352a; --green: #17935f; color-scheme: dark }
+* { box-sizing: border-box; margin: 0; min-width: 0 }
 [hidden] { display: none !important }
-img { height: auto }
-:root { --bg: #17181a; --panel: #222427; --line: #3b3e44; --text: #ececee; --muted: #abafb7; --red: #cf3529; --green: #1f7a50; --cream: #f1e8d2; color-scheme: dark }
+html { scroll-behavior: smooth; scroll-padding-top: 76px }
 html[lang=de] [lang=en], html[lang=en] [lang=de]:not(html) { display: none !important }
-body { background: var(--bg); color: var(--text); font: 17px/1.55 'Segoe UI', system-ui, sans-serif }
-.wrap { width: min(1120px, 100% - 2.5rem); margin: auto }
-h1, h2, h3 { font-family: Barlow, 'Arial Narrow', sans-serif; font-weight: 700; line-height: 1.05; text-wrap: balance }
-h1 { font-size: clamp(2.8rem, 7vw, 5rem) }
-h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); margin-bottom: 1.4rem }
-h3 { font-size: 1.45rem; margin-bottom: .3rem }
+body { background: var(--night); color: var(--text); font: 17px/1.55 Body, 'Segoe UI', system-ui, sans-serif; overflow-x: clip }
+img { display: block; max-width: 100%; height: auto }
 a { color: inherit }
-:focus-visible { outline: 3px solid #6fa8ff; outline-offset: 2px }
-header { display: flex; align-items: center; gap: .7rem; padding: 1.1rem 0; font: 700 1.6rem Barlow, sans-serif }
-header button { margin-left: auto; background: none; border: 1px solid var(--line); border-radius: 3px; color: inherit; font: 15px 'Segoe UI', system-ui, sans-serif; padding: .45rem .9rem; cursor: pointer }
-.hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 3rem; align-items: center; padding: 2.5rem 0 4rem }
-.hero p.lead { font-size: 1.2rem; color: var(--muted); margin: 1.1rem 0 1.8rem; max-width: 34ch }
-.hero img { width: 100%; border: 1px solid var(--line); display: block }
-.get { background: var(--red); color: #fff; border: 0; border-radius: 3px; font: 700 1.55rem Barlow, sans-serif; padding: .8rem 1.7rem; cursor: pointer }
-.get:hover:not(:disabled) { background: #df4437 }
-.get:disabled { cursor: default; opacity: .75 }
-progress { display: block; width: min(100%, 22rem); margin-top: 1rem; accent-color: var(--red) }
-.small { color: var(--muted); font-size: .93rem; margin-top: .8rem }
-.status { min-height: 1.6em; margin-top: .7rem }
-.free { background: var(--green); padding: 3rem 0 }
-.free div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem }
-.free p { color: #e3f0e8 }
-section { padding: 4rem 0 }
-.shots { display: grid; grid-template-columns: 1fr 1fr 19rem; gap: 1.2rem; align-items: start }
-.shots img { width: 100%; display: block; border: 1px solid var(--line) }
-figcaption { color: var(--muted); font-size: .93rem; padding-top: .5rem }
-.shots .left { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem }
-.shots .left :first-child:is(figure) { grid-column: 1 / -1 }
-.list { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem 3rem }
-.list p { color: var(--muted) }
-.three { grid-template-columns: repeat(3, 1fr) }
-.live { background: #101f38 }
-.live p, .live figcaption { color: #bccbe2 }
-.live img { border-color: #2c4164 }
-.intro { font-size: 1.15rem; color: var(--muted); max-width: 62ch; margin: -.6rem 0 1.8rem }
-.big, .two, .walls { display: grid; gap: 1.2rem }
-.two { grid-template-columns: 1fr 1fr }
-.two:not(:first-child) { margin-top: 1.2rem }
-.walls { grid-template-columns: repeat(4, 1fr) }
-:is(.big, .two, .walls) img { width: 100%; display: block; border: 1px solid var(--line) }
-.live :is(.big, .two) img { border-color: #2c4164 }
-.show { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3rem; align-items: start }
-.pictures { display: grid; gap: 1.2rem }
-.pictures img { width: 100%; display: block; border: 1px solid var(--line) }
-.steps .rows p { color: var(--muted) }
-.rows { display: grid; gap: 1.3rem }
-table { border-collapse: collapse; width: min(100%, 46rem) }
-th, td { text-align: left; padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--line); vertical-align: top }
-thead th { font: 700 1.3rem Barlow, sans-serif }
-tbody th { color: var(--muted); font-weight: 400 }
-.steps { background: var(--panel); border-block: 1px solid var(--line) }
-ol { padding-left: 1.3rem; display: grid; gap: .8rem; max-width: 70ch }
-code { background: #111214; padding: .1rem .4rem; overflow-wrap: anywhere }
-ol code { white-space: nowrap }
-details { margin-top: 1.6rem; max-width: 70ch }
-summary { cursor: pointer }
-details p { margin-top: .7rem; color: var(--muted) }
-footer { padding: 2.2rem 0 3rem; color: var(--muted); font-size: .95rem }
-@media (max-width: 820px) {
-  .hero, .list, .show { grid-template-columns: 1fr } .hero { gap: 2rem; padding-top: 1rem }
-  .free div { grid-template-columns: 1fr 1fr } .shots { grid-template-columns: 1fr } .shots .left { grid-column: auto; grid-template-columns: 1fr }
-  .shots .phone { max-width: 15rem }
-  .two { grid-template-columns: 1fr } .walls { grid-template-columns: 1fr 1fr }
+ul, ol { padding: 0; list-style: none }
+button, summary { font: inherit; color: inherit; cursor: pointer }
+:focus-visible { outline: 3px solid #7fb0ff; outline-offset: 3px }
+.wrap { width: min(1240px, 100% - max(10vw, 32px)); margin-inline: auto }
+.band { padding-block: clamp(3.5rem, 7vw, 6.5rem) }
+h1, h2, h3, .num { font-family: Head, 'Arial Narrow', sans-serif; font-weight: 800; line-height: 1; text-wrap: balance }
+h1 { font-size: clamp(3.4rem, 7.1vw, 6.3rem); line-height: .9 }
+h2 { font-size: clamp(2.6rem, 5.4vw, 4.4rem); line-height: .94 }
+h3 { font-size: 1.7rem; font-weight: 700 }
+.intro { font-size: 1.15rem; color: var(--soft); max-width: 60ch; margin-top: 1rem }
+.head { margin-bottom: clamp(1.8rem, 3.5vw, 3rem) }
+.note { color: var(--soft); font-size: .92rem }
+.beta { display: inline-block; font: 700 .42em/1 Head, sans-serif; background: var(--lime); color: var(--night); padding: .28em .5em .2em; vertical-align: .5em; clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%); padding-right: .8em }
+.shot { width: 100%; background: var(--deep) }
+
+/* Header */
+header { position: sticky; top: 0; z-index: 9; background: #0a1024f2; border-bottom: 1px solid var(--line) }
+header .wrap { display: flex; align-items: center; gap: 1.4rem; height: 62px }
+.logo { display: flex; align-items: center; gap: .6rem; font: 800 1.8rem/1 Head, sans-serif; text-decoration: none }
+nav { display: flex; gap: 1.2rem; margin-left: auto }
+nav a { text-decoration: none; color: var(--soft); padding: .6rem 0 }
+nav a:hover { color: #fff }
+#language { background: none; border: 1px solid var(--line); padding: 0 .8rem; min-height: 40px }
+#language:hover { background: var(--panel) }
+.go { background: var(--lime); color: var(--night); border: 0; font: 800 1.35rem/1 Head, sans-serif; text-decoration: none; padding: .62rem 1.3rem .55rem 1rem; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%) }
+.go:hover:not(:disabled) { background: #fff }
+.go:disabled { opacity: .7; cursor: default }
+.go.big { font-size: 1.9rem; padding: 1.05rem 2.4rem .95rem 1.6rem }
+
+/* First screen: a board under floodlights */
+.hero { position: relative; overflow: hidden; background: radial-gradient(ellipse 46% 74% at 8% -14%, #5f86ff80, transparent), radial-gradient(ellipse 50% 80% at 92% -14%, #5f86ff80, transparent), var(--night) }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(1rem, 3vw, 3rem); align-items: center; min-height: min(760px, 100vh - 62px); padding-block: 2.2rem }
+.hero .lead { font-size: 1.25rem; color: var(--soft); margin: 1.4rem 0 1.8rem; max-width: 36ch }
+.hero .note { margin-top: .9rem }
+.play { position: relative; width: min(100% + 6vw, 100vh - 130px); min-width: min(100%, 480px); justify-self: end; margin-right: -6vw }
+#board { display: block; width: 100%; cursor: crosshair; touch-action: manipulation; filter: drop-shadow(0 26px 40px #000a) }
+#board text { font: 700 27px Head, sans-serif; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none }
+#aim { fill: none; stroke: var(--lime); stroke-width: 3; opacity: 0; pointer-events: none }
+#board:focus { outline: none }
+#board.keys #aim { opacity: 1 }
+.dart { pointer-events: none; animation: stick .18s ease-out }
+@keyframes stick { from { transform: translate(40px, 60px); opacity: 0 } }
+.panel { position: absolute; left: 0; bottom: 4%; width: min(290px, 62%); background: #0a1024f0; border: 1px solid var(--line) }
+.panel h2 { font-size: 1.35rem; background: var(--lime); color: var(--night); padding: .4rem .8rem .3rem; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%) }
+.panel .num { font-size: 5.6rem; font-style: italic; padding: .5rem .9rem .1rem; line-height: .85 }
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: .3rem .8rem }
+.slots b { font: 800 1.45rem/1 Head, sans-serif; font-style: italic; text-align: center; background: var(--deep); padding: .5rem 0 .4rem; min-height: 2.35rem; transform: skewX(-7deg) }
+.slots b:not(:empty) { background: var(--lime); color: var(--night) }
+.say { padding: .35rem .8rem; min-height: 2.3em; font-size: .95rem; line-height: 1.3; color: var(--soft) }
+.keys { display: flex; border-top: 1px solid var(--line) }
+.keys button { flex: 1; background: none; border: 0; min-height: 44px; font-size: .95rem }
+.keys button + button { border-left: 1px solid var(--line) }
+.keys button:hover, .keys [aria-pressed=true] { background: var(--panel) }
+
+/* Loading */
+.bar { display: block; width: min(100%, 24rem); height: 10px; margin-top: 1rem; accent-color: var(--lime) }
+.status { margin-top: .6rem }
+.status:empty { display: none }
+
+/* What it costs */
+.free { background: var(--lime); color: var(--night) }
+.free .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; padding-block: 2.4rem }
+.free .num { font-size: 2.9rem }
+.free p { margin-top: .3rem; line-height: 1.4 }
+
+/* How it works together */
+.stage { position: relative; padding: 0 9% 5% 0 }
+.tv { background: #04060d; padding: 1.1%; box-shadow: 0 24px 60px #000a; border-radius: 6px }
+.stage .phone { position: absolute; right: 0; bottom: 0; width: 19%; background: #04060d; padding: .8%; border-radius: 18px; box-shadow: 0 16px 40px #000c }
+.stage .phone img { border-radius: 12px }
+.path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem; margin-top: 2.6rem }
+.path p { color: var(--soft); margin-top: .4rem }
+code { background: var(--deep); padding: .12rem .4rem; font: .92em ui-monospace, Consolas, monospace; overflow-wrap: anywhere }
+
+/* Games, on the colour of the light fields */
+.light { background: var(--sisal); color: #17140d }
+.light .intro, .light .note { color: #544c3a }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 1.6rem }
+.tabs button { background: none; border: 2px solid currentColor; min-height: 46px; padding: .2rem 1.1rem; font: 700 1.35rem/1 Head, sans-serif }
+.tabs [aria-pressed=true] { background: #17140d; color: var(--sisal); border-color: #17140d }
+#games { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 2.6rem }
+#games li { padding: .85rem 0; border-top: 2px solid #17140d22 }
+#games b { font: 800 1.5rem/1.05 Head, sans-serif; display: block }
+#games span { color: #544c3a; line-height: 1.4; display: block; margin-top: .15rem }
+
+/* Live show */
+.live { background: linear-gradient(#16367f, #0d2050) }
+.live .intro, .live figcaption { color: #cdd9f7 }
+figcaption { color: var(--soft); font-size: .95rem; padding-top: .55rem }
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.3rem; margin-top: 1.3rem }
+
+/* Pictures to choose from */
+.choose { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 2rem; align-items: start }
+.choose ul { display: grid; grid-template-columns: 1fr 1fr; gap: 5px }
+.choose li button { width: 100%; text-align: left; background: var(--panel); border: 0; min-height: 44px; padding: .3rem .8rem; font: 700 1.25rem/1 Head, sans-serif }
+.choose li button:hover { background: #22315f }
+.choose li [aria-pressed=true] { background: var(--lime); color: var(--night) }
+.choose figcaption { min-height: 3.6em }
+.tabs.dark { margin-bottom: 1.2rem }
+.tabs.dark button { border-color: var(--line) }
+.tabs.dark [aria-pressed=true] { background: #fff; color: var(--night); border-color: #fff }
+
+/* Text beside pictures */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.4rem, 4vw, 3.4rem); align-items: center }
+.pair + .pair { margin-top: clamp(2rem, 4vw, 3.4rem) }
+.pair.wide { grid-template-columns: 1.35fr 1fr }
+.pair.wide.flip { grid-template-columns: 1fr 1.35fr }
+.rows { display: grid; gap: 1.5rem }
+.rows p { color: var(--soft); margin-top: .25rem }
+.quad { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6rem 2rem }
+.quad h3 { margin-top: 1rem }
+.quad p { color: var(--soft) }
+.quad img { aspect-ratio: 16/10; object-fit: cover; object-position: top left }
+.dim { background: var(--deep) }
+table { border-collapse: collapse; width: 100% }
+th, td { text-align: left; padding: .7rem 1.2rem .7rem 0; border-bottom: 1px solid var(--line); vertical-align: top }
+thead th { font: 700 1.5rem/1 Head, sans-serif }
+tbody th { font-weight: 400; color: var(--soft) }
+
+/* Voices */
+.voices { background: var(--red) }
+.voices .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem; align-items: center }
+.voices p { margin-top: 1rem; max-width: 46ch }
+.voices ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+.voices li button { width: 100%; background: #0a1024; border: 0; display: flex; align-items: center; gap: .9rem; min-height: 72px; padding: .5rem 1rem; font: 700 1.5rem/1 Head, sans-serif; text-align: left }
+.voices li button:hover { background: #1a2753 }
+.voices li button::before { content: ''; flex: none; border: 11px solid transparent; border-left: 17px solid var(--lime); border-right: 0 }
+.voices li button.on::before { border: 0; width: 17px; height: 19px; background: linear-gradient(90deg, var(--lime) 35%, transparent 35% 65%, var(--lime) 65%) }
+
+/* Questions and install */
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3.4rem; align-items: start }
+details { border-top: 2px solid #17140d22 }
+summary { padding: .95rem 2rem .85rem 0; font: 700 1.45rem/1.1 Head, sans-serif; position: relative; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary::after { content: '+'; position: absolute; right: .3rem; top: .75rem; font-size: 1.8rem; line-height: 1 }
+[open] > summary::after { content: '–' }
+details p { padding-bottom: 1rem; max-width: 62ch }
+details p + p { margin-top: -.4rem }
+.light code { background: #17140d14 }
+.install { display: grid; grid-template-columns: 1.1fr 1fr; gap: 3.4rem; align-items: start }
+.steps { display: grid; gap: 1.4rem; counter-reset: s }
+.steps li { display: grid; grid-template-columns: 3.4rem 1fr; counter-increment: s }
+.steps li::before { content: counter(s); font: italic 800 3.6rem/.85 Head, sans-serif; color: var(--lime) }
+.steps p { color: var(--soft) }
+.install details { border-color: var(--line) }
+.install details p { color: var(--soft) }
+.box { background: var(--panel); padding: clamp(1.4rem, 3vw, 2.2rem) }
+.box table { margin-top: 1rem }
+footer { background: var(--deep); padding-block: 2.6rem 3.2rem; color: var(--soft) }
+footer .wrap { display: grid; gap: .8rem }
+
+@media (max-width: 1080px) { nav { display: none } #language { margin-left: auto } }
+@media (max-width: 860px) {
+  .hero .wrap, .choose, .pair, .pair.wide, .pair.wide.flip, .voices .wrap, .install, .two { grid-template-columns: minmax(0, 1fr) }
+  .hero .wrap { min-height: 0; padding-block: 1.8rem 2.2rem }
+  .play { margin-right: 0; width: 100% }
+  .panel { position: static; width: 100%; margin-top: .8rem; display: grid; grid-template-columns: 8.5rem 1fr }
+  .panel h2 { grid-column: 1 / -1 } .panel .num { font-size: 4.4rem; grid-row: span 2; align-self: center } .keys { grid-column: 1 / -1 } .slots { padding-top: .8rem }
+  .free .wrap, .path { grid-template-columns: 1fr 1fr } .path { gap: 1.6rem }
+  #games { grid-template-columns: 1fr 1fr }
+  .trio { grid-template-columns: 1fr }
+  .pair.flip > :first-child { order: 2 }
 }
+@media (max-width: 560px) {
+  .go:not(.big) { font-size: 1.15rem } .logo { font-size: 1.5rem }
+  header .wrap { gap: .7rem }
+  .path, #games, .quad { grid-template-columns: 1fr }
+  .free .wrap { gap: 1.4rem 1rem } .free .num { font-size: 2.1rem }
+  .stage { padding-right: 0 } .stage .phone { width: 25%; right: -6px; border-radius: 12px } .stage .phone img { border-radius: 8px }
+  table { font-size: 15px } th, td { padding-right: .7rem }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto } .dart { animation: none } }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header><img src="icon.svg" alt="" width="40" height="40">Dartuvo<button id="language" type="button"><span lang="de">English</span><span lang="en">Deutsch</span></button></header>
-  <main>
-  <div class="hero">
-    <div>
-      <h1><span lang="de">Der <span style="white-space:nowrap">Dart-Zähler</span>, der nichts kostet.</span><span lang="en">The darts scorer that costs nothing.</span></h1>
-      <p class="lead"><span lang="de">Die kostenlose Alternative zu Dart-Diensten mit Abo. Für PC, TV und Handy, ganz ohne Konto.</span><span lang="en">The free alternative to darts services with a subscription. For PC, TV and phone, without an account.</span></p>
-      <button class="get" id="get" type="button"><span lang="de">Für Windows laden</span><span lang="en">Download for Windows</span></button>
-      <progress id="bar" max="1" value="0" hidden></progress>
-      <p class="status" id="status" role="status"></p>
-      <p class="small"><span lang="de">Windows 10 oder 11, 64 Bit.</span><span lang="en">Windows 10 or 11, 64 bit.</span> <span id="version"></span></p>
-    </div>
-    <img src="bilder/tv.jpg" width="1280" height="720" alt="Anzeige auf dem Fernseher mit Punkten, Statistik und Dartscheibe">
-  </div>
-  </main>
-</div>
+<header><div class="wrap">
+  <a class="logo" href="#top"><img src="icon.svg" alt="" width="36" height="36">Dartuvo</a>
+  <nav aria-label="Bereiche" data-en-aria-label="Sections">
+    <a href="#spiele"><span lang="de">Spiele</span><span lang="en">Games</span></a>
+    <a href="#live"><span lang="de">Live-Show</span><span lang="en">Live show</span></a>
+    <a href="#screens"><span lang="de">Screens</span><span lang="en">Screens</span></a>
+    <a href="#kameras"><span lang="de">Kameras</span><span lang="en">Cameras</span></a>
+    <a href="#streams"><span lang="de">Streams</span><span lang="en">Streams</span></a>
+    <a href="#fragen"><span lang="de">Fragen</span><span lang="en">Questions</span></a>
+  </nav>
+  <button id="language" type="button"><span lang="de">English</span><span lang="en">Deutsch</span></button>
+  <a class="go" href="#installieren"><span lang="de">Laden</span><span lang="en">Download</span></a>
+</div></header>
 
-<div class="free"><div class="wrap">
-  <article><h3><span lang="de">0 Euro</span><span lang="en">0 euros</span></h3><p><span lang="de">Kein Abo und keine Funktion, die erst nach dem Bezahlen aufgeht.</span><span lang="en">No subscription, and no feature that only opens after paying.</span></p></article>
-  <article><h3><span lang="de">Kein Konto</span><span lang="en">No account</span></h3><p><span lang="de">Installieren, Namen eintippen, werfen.</span><span lang="en">Install, type a name, throw.</span></p></article>
-  <article><h3><span lang="de">Bei dir zu Hause</span><span lang="en">At your home</span></h3><p><span lang="de">Spieler, Matches und Kamerabilder liegen auf deinem PC. Gezählt wird auch ohne Internet.</span><span lang="en">Players, matches and camera pictures stay on your PC. It also scores without the internet.</span></p></article>
-  <article><h3><span lang="de">Keine Werbung</span><span lang="en">No adverts</span></h3><p><span lang="de">Auf dem Bildschirm steht dein Spiel.</span><span lang="en">The screen shows your game.</span></p></article>
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1><span lang="de">Der Dart‑Zähler, der nichts kostet.</span><span lang="en">The darts scorer that costs nothing.</span></h1>
+    <p class="lead"><span lang="de">Für PC, TV und Handy. Ohne Abo, ohne Konto, und alles bleibt bei dir zu Hause.</span><span lang="en">For PC, TV and phone. No subscription, no account, and everything stays at your home.</span></p>
+    <button class="go big get" type="button"><span lang="de">Für Windows laden</span><span lang="en">Download for Windows</span></button>
+    <progress class="bar" max="1" value="0" hidden aria-label="Download" data-en-aria-label="Download"></progress>
+    <p class="status" role="status"></p>
+    <p class="note"><span lang="de">Windows 10 oder 11, 64 Bit.</span><span lang="en">Windows 10 or 11, 64 bit.</span> <span class="version"></span></p>
+  </div>
+  <div class="play">
+    <svg id="board" viewBox="-232 -232 464 464" tabindex="0" role="application" aria-label="Dartscheibe zum Ausprobieren. Pfeiltasten zielen, Enter wirft." data-en-aria-label="Dartboard to try out. Arrow keys aim, Enter throws."></svg>
+    <div class="panel">
+      <h2><span lang="de">Tipp auf die Scheibe</span><span lang="en">Tap the board</span></h2>
+      <div class="num" id="left">501</div>
+      <div class="slots" id="slots"><b></b><b></b><b></b></div>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="keys"><button type="button" id="undo"><span lang="de">Zurück</span><span lang="en">Undo</span></button><button type="button" id="again"><span lang="de">Neu</span><span lang="en">New</span></button><button type="button" id="caller" aria-pressed="false"><span lang="de">Caller an</span><span lang="en">Caller on</span></button></div>
+    </div>
+  </div>
 </div></div>
 
-<div class="wrap">
-  <section>
-    <h2><span lang="de">So sieht es aus</span><span lang="en">What it looks like</span></h2>
-    <div class="shots">
-      <div class="left">
-        <figure><img src="bilder/anzeige.jpg" width="1280" height="720" loading="lazy" alt="Große Punktzahlen für zwei Spieler"><figcaption><span lang="de">Große Zahlen für den Fernseher</span><span lang="en">Large numbers for the TV</span></figcaption></figure>
-        <figure><img src="bilder/neon.jpg" width="1280" height="720" loading="lazy" alt="Punktzahl im Neon-Design"><figcaption><span lang="de">Viele Designs, und eigene aus Kacheln</span><span lang="en">Many designs, and your own made of tiles</span></figcaption></figure>
-        <figure><img src="bilder/neu.jpg" width="1280" height="720" loading="lazy" alt="Ein neues Spiel einstellen"><figcaption><span lang="de">Regeln antippen und los</span><span lang="en">Tap the rules and go</span></figcaption></figure>
-      </div>
-      <figure class="phone"><img src="bilder/handy.jpg" loading="lazy" alt="Eingabe der Darts am Handy"><figcaption><span lang="de">Eingabe am Handy, ohne App</span><span lang="en">Enter darts on the phone, no app needed</span></figcaption></figure>
-    </div>
-  </section>
+<div class="free"><div class="wrap">
+  <div><div class="num"><span lang="de">0 Euro</span><span lang="en">0 euros</span></div><p><span lang="de">Keine Funktion öffnet sich erst nach dem Bezahlen.</span><span lang="en">No feature only opens after paying.</span></p></div>
+  <div><div class="num"><span lang="de">Kein Konto</span><span lang="en">No account</span></div><p><span lang="de">Installieren, Namen eintippen, werfen.</span><span lang="en">Install, type a name, throw.</span></p></div>
+  <div><div class="num"><span lang="de">Keine Cloud</span><span lang="en">No cloud</span></div><p><span lang="de">Spieler, Matches und Kamerabilder liegen auf deinem PC.</span><span lang="en">Players, matches and camera pictures stay on your PC.</span></p></div>
+  <div><div class="num"><span lang="de">Keine Werbung</span><span lang="en">No adverts</span></div><p><span lang="de">Auf dem Bildschirm steht dein Spiel.</span><span lang="en">The screen shows your game.</span></p></div>
+</div></div>
 
-  <section style="padding-top:0">
-    <h2><span lang="de">Was drinsteckt</span><span lang="en">What is inside</span></h2>
-    <div class="list three">
-      <article><h3><span lang="de">30 Spiele und 16 Varianten</span><span lang="en">30 games and 16 variants</span></h3><p><span lang="de">X01, Cricket, Around the Clock, Killer, Shanghai und mehr.</span><span lang="en">X01, cricket, Around the Clock, killer, Shanghai and more.</span></p></article>
-      <article><h3><span lang="de">Training und Karriere</span><span lang="en">Training and career</span></h3><p><span lang="de">Übungen, eine Tagesaufgabe, ein Coach und 21 Gegner, die immer besser werden.</span><span lang="en">Exercises, a daily task, a coach and 21 opponents who keep getting better.</span></p></article>
-      <article><h3><span lang="de">Turniere und Clubs</span><span lang="en">Tournaments and clubs</span></h3><p><span lang="de">Ligen, Gruppen und K.-o.-Runden. Clubs mit eigenem Wappen und Rangliste.</span><span lang="en">Leagues, groups and knockout rounds. Clubs with a crest and a ranking.</span></p></article>
-      <article><h3><span lang="de">Bots</span><span lang="en">Bots</span></h3><p><span lang="de">Gegner vom Neuling bis zum Profi, mit eigenem Average und eigener Tagesform.</span><span lang="en">Opponents from novice to pro, with their own average and form on the day.</span></p></article>
-      <article><h3><span lang="de">Online gegen Freunde (Beta)</span><span lang="en">Online against friends (beta)</span></h3><p><span lang="de">Jeder wirft an seinem eigenen Board, Ende-zu-Ende verschlüsselt. Noch nicht zwischen echten Haushalten erprobt.</span><span lang="en">Everyone throws at their own board, end-to-end encrypted. Not yet tried between real homes.</span></p></article>
-      <article><h3><span lang="de">Statistik</span><span lang="en">Statistics</span></h3><p><span lang="de">Average, Trefferbild, Rangliste und Spielzeit für jeden Spieler.</span><span lang="en">Average, hit map, ranking and playing time for every player.</span></p></article>
-      <article><h3><span lang="de">Caller und Animationen</span><span lang="en">Caller and animations</span></h3><p><span lang="de">39 Stimmen auf Deutsch und Englisch, freche Sprüche und Animationen. Alles lässt sich abschalten.</span><span lang="en">39 voices in German and English, cheeky lines and animations. All of it can be switched off.</span></p></article>
-      <article><h3><span lang="de">Viele Bildschirme</span><span lang="en">Many screens</span></h3><p><span lang="de">22 fertige Anzeigen für TV und Monitor, dazu eigene aus Kacheln, auch mit deinem Logo.</span><span lang="en">22 ready displays for TV and monitor, plus your own made of tiles, with your logo if you like.</span></p></article>
-      <article><h3><span lang="de">Kameras erkennen Darts (Beta)</span><span lang="en">Cameras detect darts (beta)</span></h3><p><span lang="de">Mit 1 bis 8 USB-Kameras oder Handys. Noch neu und kaum an echten Boards erprobt. Ohne Kameras tippst du die Darts ein.</span><span lang="en">With 1 to 8 USB cameras or phones. Still new and hardly tried at real boards. Without cameras you tap the darts in.</span></p></article>
-      <article><h3><span lang="de">Lernt mit jedem Spiel dazu</span><span lang="en">Learns with every game</span></h3><p><span lang="de">Die Kameras lernen aus deinen Antworten, wo die Darts genau stecken. Übernommen wird nur, was sich in einer Prüfung bewährt.</span><span lang="en">Your answers teach the cameras where exactly the darts are. Only what passes a check is used.</span></p></article>
-      <article><h3><span lang="de">Musik und Licht</span><span lang="en">Music and light</span></h3><p><span lang="de">Zeigt und steuert Spotify, und ein LED-Ring mit WLED feiert mit.</span><span lang="en">Shows and controls Spotify, and an LED ring with WLED joins the party.</span></p></article>
-    </div>
-  </section>
-</div>
-
-<div class="live"><div class="wrap"><section>
-  <h2><span lang="de">Die Live-Show für alle, die zuschauen</span><span lang="en">The live show for everyone watching</span></h2>
-  <p class="intro"><span lang="de">Ein Screen wie im Fernsehen, für den TV im Wohnzimmer oder in der Kneipe. Er läuft in deinem eigenen WLAN, ganz ohne Stream.</span><span lang="en">A screen like on TV, for the living room or the pub. It runs in your own Wi-Fi, no stream needed.</span></p>
-  <div class="big"><figure><img src="bilder/live.jpg" width="1600" height="900" loading="lazy" alt="Live-Show mit Kommentator, Board, Punkten und QR-Code"><figcaption><span lang="de">Kommentator Bruno Bull ruft die 180 aus</span><span lang="en">Commentator Bruno Bull calls the 180 (shown in German)</span></figcaption></figure></div>
-  <div class="two">
-    <figure><img src="bilder/live-tipp.jpg" width="1280" height="720" loading="lazy" alt="Live-Show mit einer Abstimmung"><figcaption><span lang="de">Zuschauer scannen den Code und tippen am Handy mit</span><span lang="en">Viewers scan the code and guess along on their phone</span></figcaption></figure>
-    <figure><img src="bilder/live-vergleich.jpg" width="1280" height="720" loading="lazy" alt="Live-Show mit dem Vergleich beider Spieler"><figcaption><span lang="de">In den Pausen wechselt die Regie zu Statistik und Vergleich</span><span lang="en">During breaks it cuts to statistics and comparisons</span></figcaption></figure>
+<section class="band"><div class="wrap">
+  <div class="head"><h2><span lang="de">Ein PC am Board, der Rest im Browser</span><span lang="en">One PC at the board, the rest in a browser</span></h2>
+  <p class="intro"><span lang="de">Dartuvo läuft auf einem Windows-PC. Fernseher, Tablets und Handys im selben WLAN zeigen den Stand oder nehmen die Darts entgegen, ohne App.</span><span lang="en">Dartuvo runs on one Windows PC. TVs, tablets and phones in the same Wi-Fi show the score or take the darts, no app needed.</span></p></div>
+  <div class="stage">
+    <div class="tv"><img data-b="screen-1" class="shot" width="1280" height="720" loading="lazy" alt="Punktestand auf dem Fernseher" data-en-alt="Score on the TV"></div>
+    <div class="phone"><img data-b="handy" width="620" height="1262" loading="lazy" alt="Eingabe der Darts am Handy" data-en-alt="Entering darts on the phone"></div>
   </div>
-  <p class="small"><span lang="de">Wer streamt, kann die Live-Show auch dort zeigen.</span><span lang="en">If you stream, you can show the live show there too.</span></p>
-</section></div></div>
-
-<div class="wrap"><section>
-  <h2><span lang="de">Ein Screen für jeden Monitor</span><span lang="en">A screen for every monitor</span></h2>
-  <p class="intro"><span lang="de">Öffne so viele Screens, wie du willst: einen am Board, einen für die Zuschauer, einen auf dem Tablet. Jeder zeigt etwas anderes, alle zählen gleichzeitig mit.</span><span lang="en">Open as many screens as you like: one at the board, one for the audience, one on the tablet. Each shows something different, and all of them keep score together.</span></p>
-  <div class="walls">
-    <figure><img src="bilder/arena.jpg" width="960" height="540" loading="lazy" alt="Punkte als leuchtende Ringe"><figcaption><span lang="de">Arena</span><span lang="en">Arena</span></figcaption></figure>
-    <figure><img src="bilder/rennen.jpg" width="960" height="540" loading="lazy" alt="Zwei Autos fahren zur Zielflagge"><figcaption><span lang="de">Rennen</span><span lang="en">Race</span></figcaption></figure>
-    <figure><img src="bilder/zeitung.jpg" width="960" height="540" loading="lazy" alt="Das Match als Titelseite einer Zeitung"><figcaption><span lang="de">Zeitung</span><span lang="en">Newspaper</span></figcaption></figure>
-    <figure><img src="bilder/led.jpg" width="960" height="540" loading="lazy" alt="Punkte aus Leuchtpunkten"><figcaption><span lang="de">LED-Wand</span><span lang="en">LED wall</span></figcaption></figure>
-    <figure><img src="bilder/cockpit.jpg" width="960" height="540" loading="lazy" alt="Tacho mit Nadel"><figcaption><span lang="de">Cockpit</span><span lang="en">Cockpit</span></figcaption></figure>
-    <figure><img src="bilder/bahnhof.jpg" width="960" height="540" loading="lazy" alt="Klapptafel wie am Bahnhof"><figcaption><span lang="de">Bahnhof</span><span lang="en">Station</span></figcaption></figure>
-    <figure><img src="bilder/kreide.jpg" width="960" height="540" loading="lazy" alt="Punkte auf einer Kreidetafel"><figcaption><span lang="de">Kreidetafel</span><span lang="en">Chalkboard</span></figcaption></figure>
-    <figure><img src="bilder/farbe.jpg" width="960" height="540" loading="lazy" alt="Riesige Zahlen auf Farbflächen"><figcaption><span lang="de">Farbe</span><span lang="en">Colour</span></figcaption></figure>
+  <div class="path">
+    <div><h3><span lang="de">PC starten</span><span lang="en">Start the PC</span></h3><p><span lang="de">Dartuvo startet auf Wunsch mit Windows, öffnet alle Fenster auf den richtigen Monitoren und hält den PC wach.</span><span lang="en">If you like, Dartuvo starts with Windows, opens every window on the right monitor and keeps the PC awake.</span></p></div>
+    <div><h3><span lang="de">TV dazunehmen</span><span lang="en">Add the TV</span></h3><p><span lang="de">Angeschlossen als zweiter Monitor, oder im Browser des Fernsehers unter <code>http://dart.local</code>.</span><span lang="en">Connected as a second monitor, or in the TV’s browser at <code>http://dart.local</code>.</span></p></div>
+    <div><h3><span lang="de">Handy verbinden</span><span lang="en">Connect the phone</span></h3><p><span lang="de">QR-Code scannen, dann tippst du die Darts ein oder korrigierst sie.</span><span lang="en">Scan the QR code, then enter or correct the darts.</span></p></div>
   </div>
-</section>
+</div></section>
 
-<section style="padding-top:0">
-  <h2><span lang="de">Alles genau so, wie du es willst</span><span lang="en">Everything exactly the way you like it</span></h2>
-  <div class="two">
-    <figure><img src="bilder/editor.jpg" width="1600" height="900" loading="lazy" alt="Editor für eigene Screens mit Kacheln"><figcaption><span lang="de">Eigene Screens: Kacheln ziehen, vergrößern, dein Logo dazu</span><span lang="en">Your own screens: drag tiles, resize them, add your logo</span></figcaption></figure>
-    <figure><img src="bilder/animationen.jpg" width="1600" height="900" loading="lazy" alt="Liste aller Animationen mit Schaltern"><figcaption><span lang="de">Jede Animation einzeln ansehen, ändern oder abschalten</span><span lang="en">Watch, change or switch off every single animation</span></figcaption></figure>
+<section class="band light" id="spiele"><div class="wrap">
+  <div class="head"><h2><span lang="de">30 Spiele, 16 Varianten</span><span lang="en">30 games, 16 variants</span></h2>
+  <p class="intro"><span lang="de">Allein, in der Runde oder in Teams, gegen Freunde oder gegen Bots in neun Stärken, von 15 bis 100 Punkten pro Aufnahme.</span><span lang="en">Alone, in a group or in teams, against friends or bots of nine strengths, from 15 to 100 points per visit.</span></p></div>
+  <div class="tabs" id="groups"></div>
+  <ul id="games"></ul>
+</div></section>
+
+<section class="band live" id="live"><div class="wrap">
+  <div class="head"><h2><span lang="de">Die Live-Show für alle, die zuschauen</span><span lang="en">The live show for everyone watching</span></h2>
+  <p class="intro"><span lang="de">Ein Screen wie im Fernsehen, für das Wohnzimmer oder die Kneipe. Bruno Bull kommentiert auf Deutsch oder Englisch, die Regie schaltet um, und die Zuschauer stimmen am Handy ab. Alles im eigenen WLAN, ganz ohne Stream.</span><span lang="en">A screen like on TV, for the living room or the pub. Bruno Bull comments in English or German, the director changes the picture, and viewers vote on their phones. All in your own Wi-Fi, no stream needed.</span></p></div>
+  <img data-b="live" class="shot" width="1280" height="720" loading="lazy" alt="Live-Show mit Kommentator, Board, Punkten und QR-Code" data-en-alt="Live show with commentator, board, scores and QR code">
+  <div class="trio">
+    <figure><img data-b="live-tipp" class="shot" width="1280" height="720" loading="lazy" alt="Abstimmung mit QR-Code" data-en-alt="Vote with a QR code"><figcaption><span lang="de">Zuschauer scannen den Code und tippen auf den Sieger</span><span lang="en">Viewers scan the code and bet on the winner</span></figcaption></figure>
+    <figure><img data-b="live-vergleich" class="shot" width="1280" height="720" loading="lazy" alt="Vergleich beider Spieler" data-en-alt="Comparison of both players"><figcaption><span lang="de">Zwischen den Aufnahmen kommen Werte und Vergleiche</span><span lang="en">Numbers and comparisons between the visits</span></figcaption></figure>
+    <figure><img data-b="live-zoom" class="shot" width="1280" height="720" loading="lazy" alt="Nahaufnahme des Feldes" data-en-alt="Close-up of the field"><figcaption><span lang="de">Nach dem Treffer geht das Bild ganz nah ran</span><span lang="en">After a hit the picture moves in close</span></figcaption></figure>
   </div>
-</section></div>
+</div></section>
 
-<div class="steps"><div class="wrap"><section>
-  <h2><span lang="de">Für Streams und Discord</span><span lang="en">For streams and Discord</span></h2>
-  <div class="show">
-    <div class="pictures">
-      <figure><img src="bilder/stream.jpg" width="1280" height="720" loading="lazy" alt="Einblendung für einen Stream"><figcaption><span lang="de">Einblendung, die grüne Fläche ist für deine Webcam</span><span lang="en">Overlay, the green area is for your webcam</span></figcaption></figure>
-    </div>
+<section class="band" id="screens"><div class="wrap">
+  <div class="head"><h2><span lang="de">Ein anderer Look für jeden Monitor</span><span lang="en">Another look for every monitor</span></h2>
+  <p class="intro"><span lang="de">Öffne so viele Screens, wie du willst. Jeder zeigt etwas anderes, alle zählen gleichzeitig mit. Klick dich durch, überall läuft dasselbe Match.</span><span lang="en">Open as many screens as you like. Each shows something else, and all of them keep score together. Click through them, they all show the same match.</span></p></div>
+  <div class="tabs dark" id="kinds"></div>
+  <div class="choose">
+    <figure><img id="look" class="shot" width="1280" height="720" alt=""><figcaption id="about"></figcaption></figure>
+    <ul id="looks"></ul>
+  </div>
+  <div class="pair wide" style="margin-top:clamp(2.5rem,5vw,4.5rem)">
+    <img data-b="editor" class="shot" width="1280" height="720" loading="lazy" alt="Baukasten für eigene Screens" data-en-alt="Editor for your own screens">
     <div class="rows">
-      <article><h3><span lang="de">OBS und TikTok LIVE Studio</span><span lang="en">OBS and TikTok LIVE Studio</span></h3><p><span lang="de">Durchsichtige Einblendungen mit Punkten, Board und Platz für deine Webcam. Einfach als Browserquelle einfügen.</span><span lang="en">Transparent overlays with scores, board and room for your webcam. Just add them as a browser source.</span></p></article>
-      <article><h3><span lang="de">Der Twitch-Chat spielt mit</span><span lang="en">The Twitch chat joins in</span></h3><p><span lang="de">Er stimmt ab, wer gewinnt, stellt Aufgaben oder tritt selbst als Gegner an. Ohne Anmeldung, nur der Kanalname genügt.</span><span lang="en">It votes on who wins, sets tasks or plays as an opponent itself. No sign-in, the channel name is enough.</span></p></article>
-      <article><h3><span lang="de">Discord</span><span lang="en">Discord</span></h3><p><span lang="de">Ergebnisse, 180er, Turniersieger und auf Wunsch Videos landen von selbst in deinem Kanal. Ein Bot ist nicht nötig.</span><span lang="en">Results, 180s, tournament winners and, if you like, videos appear in your channel by themselves. No bot needed.</span></p></article>
-      <article><h3><span lang="de">Deine Adresse bleibt geheim</span><span lang="en">Your address stays secret</span></h3><p><span lang="de">Der Streamer-Schutz blendet Netzwerkadressen und QR-Codes auf allen Seiten aus.</span><span lang="en">Streamer protection hides network addresses and QR codes on every page.</span></p></article>
+      <div><h3><span lang="de">Bau dir deinen eigenen</span><span lang="en">Build your own</span></h3><p><span lang="de">Kacheln auf die Fläche ziehen, größer machen, fertig. Quer oder hochkant, mit Punkten, Board, Statistik, Kamera, Musik oder deinem Logo.</span><span lang="en">Drag tiles onto the screen, resize them, done. Wide or upright, with scores, board, statistics, camera, music or your logo.</span></p></div>
+      <div><h3><span lang="de">Auch die Bedienung</span><span lang="en">The controls too</span></h3><p><span lang="de">Stell dir ein eigenes Bedienfenster zusammen, nur mit den Feldern und Knöpfen, die du brauchst.</span><span lang="en">Put together your own control window with just the fields and buttons you need.</span></p></div>
+      <div><h3><span lang="de">Verein, Kneipe, Sponsoren</span><span lang="en">Club, pub, sponsors</span></h3><p><span lang="de">Eigener Name, eigenes Logo und bis zu 12 Sponsoren erscheinen in Anzeigen, Live-Show und Streams.</span><span lang="en">Your name, your logo and up to 12 sponsors appear on displays, in the live show and in streams.</span></p></div>
     </div>
   </div>
-</section></div></div>
+</div></section>
 
-<div class="wrap"><section>
-  <h2><span lang="de">Was du brauchst</span><span lang="en">What you need</span></h2>
-  <table>
-    <thead><tr><td></td><th scope="col"><span lang="de">Ohne Kameras</span><span lang="en">Without cameras</span></th><th scope="col"><span lang="de">Mit 3 Kameras</span><span lang="en">With 3 cameras</span></th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Windows</th><td>10 / 11, 64 Bit</td><td>10 / 11, 64 Bit</td></tr>
-      <tr><th scope="row"><span lang="de">Arbeitsspeicher</span><span lang="en">Memory</span></th><td>4 GB</td><td>8 GB</td></tr>
-      <tr><th scope="row"><span lang="de">Prozessor</span><span lang="en">Processor</span></th><td><span lang="de">aus den letzten 10 Jahren</span><span lang="en">from the last 10 years</span></td><td><span lang="de">4 Kerne</span><span lang="en">4 cores</span></td></tr>
-      <tr><th scope="row"><span lang="de">Freier Platz</span><span lang="en">Free space</span></th><td>2 GB</td><td>4 GB</td></tr>
-    </tbody>
-  </table>
-  <p class="small"><span lang="de">Handy, Tablet und Smart-TV brauchen nur einen Browser und dasselbe WLAN. Linux, Mac und Raspberry Pi sind geplant.</span><span lang="en">Phone, tablet and smart TV only need a browser and the same Wi-Fi. Linux, Mac and Raspberry Pi are planned.</span></p>
-</section></div>
+<section class="band dim" id="kameras"><div class="wrap">
+  <div class="head"><h2><span lang="de">Kameras zählen für dich mit</span><span lang="en">Cameras keep score for you</span> <span class="beta">Beta</span></h2>
+  <p class="intro"><span lang="de">Eine bis acht USB-Kameras oder Handys schauen auf das Board und tragen die Darts selbst ein. Drei Kameras sind ein guter Wert. Ohne Kameras tippst du die Darts ein, sonst fehlt nichts.</span><span lang="en">One to eight USB cameras or phones watch the board and enter the darts themselves. Three cameras are a good number. Without cameras you tap the darts in and miss nothing else.</span></p></div>
+  <div class="pair wide">
+    <figure><img data-b="kamera-gitter" class="shot" width="1280" height="690" loading="lazy" alt="Gitter der Felder über dem Kamerabild" data-en-alt="Grid of the fields over the camera picture"><figcaption><span lang="de">Das Gitter der Felder liegt auf dem Kamerabild (hier eine simulierte Kamera)</span><span lang="en">The grid of the fields lies on the camera picture (a simulated camera here)</span></figcaption></figure>
+    <div class="rows">
+      <div><h3><span lang="de">Einrichten, Schritt für Schritt</span><span lang="en">Set up, step by step</span></h3><p><span lang="de">Dartuvo sucht Board und Zahlen selbst. Danach ziehst du das Gitter fein auf die Drähte, bis zu 16-fach vergrößert.</span><span lang="en">Dartuvo finds the board and the numbers itself. Then you pull the grid onto the wires, magnified up to 16 times.</span></p></div>
+      <div><h3><span lang="de">Alle Kameras entscheiden zusammen</span><span lang="en">All cameras decide together</span></h3><p><span lang="de">Jede meldet, wo sie die Spitze sieht und wie sicher sie ist. Daraus entsteht eine gemeinsame Stelle.</span><span lang="en">Each reports where it sees the tip and how sure it is. Together they give one place.</span></p></div>
+      <div><h3><span lang="de">Im Zweifel fragt es</span><span lang="en">If in doubt, it asks</span></h3><p><span lang="de">Steckt ein Dart knapp am Draht, zeigt Dartuvo ihn ganz nah und bietet die Nachbarfelder an.</span><span lang="en">If a dart is close to the wire, Dartuvo shows it up close and offers the neighbouring fields.</span></p></div>
+    </div>
+  </div>
+  <div class="pair wide flip">
+    <div class="rows">
+      <div><h3><span lang="de">Es lernt mit jedem Spiel</span><span lang="en">It learns with every game</span></h3><p><span lang="de">Aus deinen Antworten lernt jede Kamera, wo die Darts genau stecken. Übernommen wird nur, was an anderen Darts nachweislich besser passt.</span><span lang="en">Your answers teach every camera where exactly the darts are. Only what demonstrably fits better on other darts is used.</span></p></div>
+      <div><h3><span lang="de">Verrutscht? Findet sich wieder</span><span lang="en">Moved? It finds its way back</span></h3><p><span lang="de">Dartuvo merkt sich Marken auf deinem Board und legt das Gitter von selbst wieder darauf.</span><span lang="en">Dartuvo remembers marks on your board and puts the grid back on them by itself.</span></p></div>
+      <div><h3><span lang="de">Der Nächste kommt von selbst dran</span><span lang="en">The next player is up by itself</span></h3><p><span lang="de">Sind alle Darts geworfen und wieder gezogen, schaltet das Spiel weiter.</span><span lang="en">Once all darts are thrown and pulled, the game moves on.</span></p></div>
+    </div>
+    <figure><img data-b="kamera-test" class="shot" width="1280" height="1030" loading="lazy" alt="Erkennung testen: Triple 20 erkannt" data-en-alt="Testing the detection: treble 20 detected"><figcaption><span lang="de">Unter „Erkennung testen“ siehst du für jeden Dart, was jede Kamera meint</span><span lang="en">“Test the detection” shows what every camera thinks of each dart</span></figcaption></figure>
+  </div>
+  <div class="two" style="margin-top:clamp(2.5rem,5vw,4rem)">
+    <div><h3><span lang="de">Was du dafür brauchst</span><span lang="en">What you need for it</span></h3>
+      <table><tbody>
+        <tr><th scope="row"><span lang="de">Kameras</span><span lang="en">Cameras</span></th><td><span lang="de">3 USB-Kameras, zum Beispiel mit OV9732, rund 100 Grad Blickwinkel</span><span lang="en">3 USB cameras, for example with OV9732, a field of view of about 100 degrees</span></td></tr>
+        <tr><th scope="row"><span lang="de">Halter</span><span lang="en">Mount</span></th><td><span lang="de">Ein Ring um das Board, gekauft oder aus dem 3D-Drucker</span><span lang="en">A ring around the board, bought or 3D printed</span></td></tr>
+        <tr><th scope="row"><span lang="de">Licht</span><span lang="en">Light</span></th><td><span lang="de">Ein weißer LED-Streifen im Ring. Mit WLED feiert er 180er mit</span><span lang="en">A white LED strip in the ring. With WLED it celebrates 180s</span></td></tr>
+        <tr><th scope="row">PC</th><td><span lang="de">4 Kerne und 8 GB Arbeitsspeicher</span><span lang="en">4 cores and 8 GB of memory</span></td></tr>
+      </tbody></table></div>
+    <div style="margin-top:1.4rem"><h3><span lang="de">Der ehrliche Stand</span><span lang="en">The honest state</span></h3>
+      <p class="intro" style="font-size:1.05rem"><span lang="de">Die Erkennung ist Beta. Sie wird gerade an einem echten Board verbessert und liegt noch nicht bei jedem Dart richtig. Eine Korrektur ist ein Tipp aufs richtige Feld, und jede hilft beim Lernen. Einkaufsliste, Druckdateien und Montage stehen im Programm unter „Kameras und Licht“.</span><span lang="en">The detection is beta. It is being improved at a real board right now and does not get every dart right yet. A correction is one tap on the right field, and every one helps it learn. Shopping list, print files and mounting are in the program under “Cameras and light”.</span></p></div>
+  </div>
+</div></section>
 
-<div class="steps"><div class="wrap"><section>
-  <h2><span lang="de">Installieren</span><span lang="en">Install</span></h2>
-  <ol>
-    <li><span lang="de">Oben auf „Für Windows laden“ klicken und warten, bis der Browser <code>Dartuvo-Setup.exe</code> speichert.</span><span lang="en">Click “Download for Windows” above and wait until the browser saves <code>Dartuvo-Setup.exe</code>.</span></li>
-    <li><span lang="de">Datei starten. Windows warnt vor einer unbekannten App, weil der Installer noch nicht signiert ist: „Weitere Informationen“, dann „Trotzdem ausführen“.</span><span lang="en">Start the file. Windows warns about an unknown app because the installer is not signed yet: “More info”, then “Run anyway”.</span></li>
-    <li><span lang="de">Beim ersten Start zeigt eine kurze Tour das Wichtigste. Updates kommen später im Programm.</span><span lang="en">At the first start a short tour shows the essentials. Updates arrive inside the program later on.</span></li>
-  </ol>
-  <details><summary><span lang="de">Mit der Eingabeaufforderung (CMD) installieren</span><span lang="en">Install from the command prompt (CMD)</span></summary>
-    <p><span lang="de">Diese Zeile lädt Dartuvo, prüft die Datei und startet den Installer:</span><span lang="en">This line loads Dartuvo, checks the file and starts the installer:</span></p>
-    <p><code>curl -fsSL https://lenfi19.github.io/bullseye-updates/install.cmd -o &quot;%TEMP%\dartuvo.cmd&quot; &amp;&amp; &quot;%TEMP%\dartuvo.cmd&quot;</code></p>
-  </details>
-  <details><summary><span lang="de">Der Download klappt nicht?</span><span lang="en">The download does not work?</span></summary>
-    <p><span lang="de">Lade alle Teile aus dem <a class="parts" href="https://github.com/LenFi19/bullseye-updates">Ordner der neuesten Version</a> in einen leeren Ordner, öffne dort die Eingabeaufforderung und setze sie zusammen:</span><span lang="en">Load all parts from the <a class="parts" href="https://github.com/LenFi19/bullseye-updates">folder of the newest version</a> into an empty folder, open a command prompt there and join them:</span></p>
-    <p><code>copy /b Bullseye-Setup.exe.* Dartuvo-Setup.exe</code></p>
-    <p><span lang="de">Prüfsumme (SHA-256) der fertigen Datei:</span><span lang="en">Checksum (SHA-256) of the finished file:</span> <code id="sum">–</code></p>
-  </details>
-</section></div></div>
+<section class="voices band"><div class="wrap">
+  <div><h2><span lang="de">39 Stimmen rufen deine Punkte</span><span lang="en">39 voices call your points</span></h2>
+  <p><span lang="de">Ernst wie im Fernsehen, genervt, angetrunken oder frech. Je besser du bist, desto härter die Sprüche, wenn du das willst. Viele Vornamen spricht der Caller auch aus.</span><span lang="en">Serious like on TV, annoyed, tipsy or cheeky. The better you are, the harder the lines, if you want that. The caller knows many first names too.</span></p>
+  <p><span lang="de">Die Stimmen sind künstlich und auf deinem PC gespeichert. Sie brauchen kein Internet.</span><span lang="en">The voices are artificial and stored on your PC. They need no internet.</span></p></div>
+  <ul id="voices"></ul>
+</div></section>
 
-<footer class="wrap"><p>Made by <a href="https://www.lenfi.uk" rel="noopener">LenFi</a></p><p><span lang="de">Twitch, TikTok, Discord, OBS, Spotify und WLED gehören ihren Inhabern. Dartuvo ist mit ihnen nicht verbunden.</span><span lang="en">Twitch, TikTok, Discord, OBS, Spotify and WLED belong to their owners. Dartuvo is not affiliated with them.</span></p></footer>
+<section class="band"><div class="wrap">
+  <div class="head"><h2><span lang="de">Besser werden, Meister werden</span><span lang="en">Get better, become champion</span></h2></div>
+  <div class="quad">
+    <article><img data-b="statistik" class="shot" width="1280" height="818" loading="lazy" alt="Statistik mit Trefferbild" data-en-alt="Statistics with a hit map"><h3><span lang="de">Statistik für jeden</span><span lang="en">Statistics for everyone</span></h3><p><span lang="de">Average, Trefferbild, Doppelquote, Zielgenauigkeit und Spielzeit. Ein Coach sagt, was du als Nächstes üben solltest.</span><span lang="en">Average, hit map, doubles, accuracy and playing time. A coach tells you what to practise next.</span></p></article>
+    <article><img data-b="karriere" class="shot" width="1280" height="818" loading="lazy" alt="Karriere mit dem ersten Gegner" data-en-alt="Career with the first opponent"><h3><span lang="de">Karriere</span><span lang="en">Career</span></h3><p><span lang="de">21 Gegner, von der Kneipe bis zur Weltmeisterschaft. Dazu jeden Tag eine neue kurze Aufgabe.</span><span lang="en">21 opponents, from the pub to the world championship. Plus a new short task every day.</span></p></article>
+    <article><img data-b="turnier" class="shot" width="1280" height="818" loading="lazy" alt="Turnierbaum" data-en-alt="Tournament bracket"><h3><span lang="de">Turniere und Ligen</span><span lang="en">Tournaments and leagues</span></h3><p><span lang="de">K. o., Gruppen oder jeder gegen jeden, mit bis zu 32 Teilnehmern. Auf Wunsch bestätigt ein Schiedsrichter jede Aufnahme.</span><span lang="en">Knockout, groups or everyone against everyone, with up to 32 entries. If you like, a referee confirms every visit.</span></p></article>
+    <article><img data-b="clubs" class="shot" width="1280" height="818" loading="lazy" alt="Club mit Wappen und Rangliste" data-en-alt="Club with crest and ranking"><h3><span lang="de">Clubs</span><span lang="en">Clubs</span></h3><p><span lang="de">Mannschaften mit eigenem Wappen, Club gegen Club und eine gemeinsame Rangliste.</span><span lang="en">Teams with their own crest, club against club and a shared ranking.</span></p></article>
+  </div>
+</div></section>
+
+<section class="band dim" id="streams"><div class="wrap">
+  <div class="head"><h2><span lang="de">Für Streams, Discord und Freunde</span><span lang="en">For streams, Discord and friends</span></h2></div>
+  <div class="pair wide">
+    <figure><img data-b="stream" class="shot" width="1280" height="720" loading="lazy" alt="Einblendung mit Board und Punkten" data-en-alt="Overlay with board and scores"><figcaption><span lang="de">Einblendung für OBS, die freie Fläche ist durchsichtig, dort sitzt deine Webcam</span><span lang="en">Overlay for OBS, the free area is transparent and holds your webcam</span></figcaption></figure>
+    <div class="rows">
+      <div><h3>OBS <span lang="de">und</span><span lang="en">and</span> TikTok LIVE Studio</h3><p><span lang="de">Vier fertige Einblendungen, quer und hochkant, dazu eigene aus Kacheln. Adresse kopieren, als Browserquelle einfügen.</span><span lang="en">Four ready overlays, wide and upright, plus your own made of tiles. Copy the address, add it as a browser source.</span></p></div>
+      <div><h3><span lang="de">Der Twitch-Chat spielt mit</span><span lang="en">The Twitch chat joins in</span></h3><p><span lang="de">Er tippt auf den Sieger, stellt Aufgaben oder tritt selbst an und stimmt über jeden Dart ab. Der Kanalname genügt.</span><span lang="en">It bets on the winner, sets tasks or plays itself and votes on every dart. The channel name is enough.</span></p></div>
+      <div><h3>Discord</h3><p><span lang="de">Ergebnisse, 180er und Turniersieger landen von selbst in deinem Kanal, auf Wunsch mit Video.</span><span lang="en">Results, 180s and tournament winners appear in your channel by themselves, with a video if you like.</span></p></div>
+      <div><h3><span lang="de">Online gegen Freunde</span><span lang="en">Online against friends</span> <span class="beta" style="font-size:.7em;vertical-align:.12em">Beta</span></h3><p><span lang="de">Jeder wirft an seinem eigenen Board, verbunden mit einem Code und Ende-zu-Ende verschlüsselt. Noch nicht zwischen echten Haushalten erprobt.</span><span lang="en">Everyone throws at their own board, connected by a code and end-to-end encrypted. Not yet tried between real homes.</span></p></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band light" id="fragen"><div class="wrap">
+  <div class="head"><h2><span lang="de">Fragen und Antworten</span><span lang="en">Questions and answers</span></h2></div>
+  <div class="two">
+    <div>
+      <details open><summary><span lang="de">Kostet Dartuvo wirklich nichts?</span><span lang="en">Does Dartuvo really cost nothing?</span></summary><p><span lang="de">Ja. Es gibt kein Abo, keine Testphase und keine gesperrten Funktionen.</span><span lang="en">Yes. There is no subscription, no trial period and no locked feature.</span></p></details>
+      <details><summary><span lang="de">Brauche ich Kameras?</span><span lang="en">Do I need cameras?</span></summary><p><span lang="de">Nein. Du tippst die Darts am PC, Handy, Tablet oder auf einem Touch-Monitor am Board ein. Kameras kannst du jederzeit nachrüsten.</span><span lang="en">No. Enter the darts on the PC, phone, tablet or a touch monitor at the board. You can add cameras at any time.</span></p></details>
+      <details><summary><span lang="de">Warum warnt Windows beim Installieren?</span><span lang="en">Why does Windows warn during the installation?</span></summary><p><span lang="de">Der Installer ist noch nicht signiert, deshalb kennt Windows ihn nicht. Die Prüfsumme steht unten bei „Der Download klappt nicht?“, damit kannst du die Datei selbst prüfen. Der Knopf auf dieser Seite prüft sie automatisch.</span><span lang="en">The installer is not signed yet, so Windows does not know it. The checksum is below under “The download does not work?”, with it you can check the file yourself. The button on this page checks it automatically.</span></p></details>
+      <details><summary><span lang="de">Wofür braucht es Internet?</span><span lang="en">What does it need the internet for?</span></summary><p><span lang="de">Zum Zählen gar nicht. Internet brauchen nur Updates, Spiele mit Freunden an einem anderen Board, Spotify, Twitch, Discord und einmalig das Sprachpaket der Sprachsteuerung.</span><span lang="en">Not for scoring. Only updates, games with friends at another board, Spotify, Twitch, Discord and, once, the language pack for voice control need it.</span></p></details>
+    </div>
+    <div>
+      <details><summary><span lang="de">Wo liegen meine Daten?</span><span lang="en">Where is my data?</span></summary><p><span lang="de">Auf deinem PC. Du kannst Spieler, Statistiken und alles, was die Kameras gelernt haben, als Datei sichern und auf einen anderen PC mitnehmen.</span><span lang="en">On your PC. You can save players, statistics and everything the cameras have learned as a file and take it to another PC.</span></p></details>
+      <details><summary><span lang="de">Wie kommen Updates?</span><span lang="en">How do updates arrive?</span></summary><p><span lang="de">Im Programm. Auf Wunsch sucht Dartuvo einmal am Tag und lädt sie schon herunter, installiert wird erst, wenn du es sagst. Deine Daten bleiben erhalten.</span><span lang="en">Inside the program. If you like, Dartuvo checks once a day and loads them, but only installs when you say so. Your data stays.</span></p></details>
+      <details><summary><span lang="de">Gibt es das für Linux, Mac oder Raspberry Pi?</span><span lang="en">Is there a version for Linux, Mac or Raspberry Pi?</span></summary><p><span lang="de">Noch nicht, geplant sind alle drei. Als Anzeige oder Fernbedienung gehen diese Geräte schon heute, dafür reicht ihr Browser.</span><span lang="en">Not yet, all three are planned. As a display or remote control these devices already work today, a browser is enough.</span></p></details>
+      <details><summary><span lang="de">Kann ich Musik und Licht einbinden?</span><span lang="en">Can I add music and light?</span></summary><p><span lang="de">Ja. Dartuvo zeigt und steuert Spotify und macht die Musik leiser, wenn der Caller spricht. Ein LED-Ring mit WLED leuchtet passend zum Spiel.</span><span lang="en">Yes. Dartuvo shows and controls Spotify and turns the music down when the caller speaks. An LED ring with WLED follows the game.</span></p></details>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="installieren"><div class="wrap install">
+  <div>
+    <h2><span lang="de">In drei Schritten am Board</span><span lang="en">At the board in three steps</span></h2>
+    <ol class="steps" style="margin-top:2rem">
+      <li><div><h3><span lang="de">Laden</span><span lang="en">Download</span></h3><p><span lang="de">Auf den Knopf klicken und warten, bis der Browser <code>Dartuvo-Setup.exe</code> speichert. Hält er sie für ungewöhnlich: „Behalten“.</span><span lang="en">Click the button and wait until the browser saves <code>Dartuvo-Setup.exe</code>. If it finds the file unusual: “Keep”.</span></p></div></li>
+      <li><div><h3><span lang="de">Installieren</span><span lang="en">Install</span></h3><p><span lang="de">Datei starten. Warnt Windows vor einer unbekannten App: „Weitere Informationen“, dann „Trotzdem ausführen“.</span><span lang="en">Start the file. If Windows warns about an unknown app: “More info”, then “Run anyway”.</span></p></div></li>
+      <li><div><h3><span lang="de">Werfen</span><span lang="en">Throw</span></h3><p><span lang="de">Eine kurze Tour zeigt das Wichtigste, dann tippst du den ersten Namen ein.</span><span lang="en">A short tour shows the essentials, then you type in the first name.</span></p></div></li>
+    </ol>
+    <div style="margin-top:2.2rem">
+      <details><summary><span lang="de">Mit der Eingabeaufforderung (CMD) installieren</span><span lang="en">Install from the command prompt (CMD)</span></summary>
+        <p><span lang="de">Diese Zeile lädt Dartuvo, prüft die Datei und startet den Installer:</span><span lang="en">This line loads Dartuvo, checks the file and starts the installer:</span></p>
+        <p><code>curl -fsSL https://lenfi19.github.io/bullseye-updates/install.cmd -o &quot;%TEMP%\dartuvo.cmd&quot; &amp;&amp; &quot;%TEMP%\dartuvo.cmd&quot;</code></p></details>
+      <details><summary><span lang="de">Der Download klappt nicht?</span><span lang="en">The download does not work?</span></summary>
+        <p><span lang="de">Lade alle Teile aus dem <a class="parts" href="https://github.com/LenFi19/bullseye-updates">Ordner der neuesten Version</a> in einen leeren Ordner, öffne dort die Eingabeaufforderung und setze sie zusammen:</span><span lang="en">Load all parts from the <a class="parts" href="https://github.com/LenFi19/bullseye-updates">folder of the newest version</a> into an empty folder, open a command prompt there and join them:</span></p>
+        <p><code>copy /b Bullseye-Setup.exe.* Dartuvo-Setup.exe</code></p>
+        <p><span lang="de">Prüfsumme (SHA-256) der fertigen Datei:</span><span lang="en">Checksum (SHA-256) of the finished file:</span> <code id="sum">–</code></p></details>
+    </div>
+  </div>
+  <div class="box">
+    <button class="go big get" type="button"><span lang="de">Für Windows laden</span><span lang="en">Download for Windows</span></button>
+    <progress class="bar" max="1" value="0" hidden aria-label="Download" data-en-aria-label="Download"></progress>
+    <p class="status" role="status"></p>
+    <p class="note" style="margin-top:.9rem"><span class="version"></span></p>
+    <table>
+      <thead><tr><td></td><th scope="col"><span lang="de">Ohne Kameras</span><span lang="en">Without cameras</span></th><th scope="col"><span lang="de">Mit 3 Kameras</span><span lang="en">With 3 cameras</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Windows</th><td>10 / 11, 64 Bit</td><td>10 / 11, 64 Bit</td></tr>
+        <tr><th scope="row"><span lang="de">Arbeitsspeicher</span><span lang="en">Memory</span></th><td>4 GB</td><td>8 GB</td></tr>
+        <tr><th scope="row"><span lang="de">Prozessor</span><span lang="en">Processor</span></th><td><span lang="de">aus den letzten 10 Jahren</span><span lang="en">from the last 10 years</span></td><td><span lang="de">4 Kerne</span><span lang="en">4 cores</span></td></tr>
+        <tr><th scope="row"><span lang="de">Freier Platz</span><span lang="en">Free space</span></th><td>2 GB</td><td>4 GB</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Made by <a href="https://www.lenfi.uk" rel="noopener">LenFi</a></p>
+  <p class="note"><span lang="de">Twitch, TikTok, Discord, OBS, Spotify, WLED und Windows gehören ihren Inhabern. Dartuvo ist mit ihnen nicht verbunden. Namen und Ergebnisse auf den Bildern sind Beispiele.</span><span lang="en">Twitch, TikTok, Discord, OBS, Spotify, WLED and Windows belong to their owners. Dartuvo is not affiliated with them. Names and results in the pictures are examples.</span></p>
+</div></footer>
 
 <script>
-const RAW = 'https://raw.githubusercontent.com/LenFi19/bullseye-updates/';
+const GAMES = [{"name":["Klassiker","Classics"],"games":[[["X01","X01"],["Von 501 oder einer anderen Zahl genau auf null, meist mit einem Double zum Schluss","From 501 or another number exactly to zero, usually with a double at the end"]],[["Cricket","Cricket"],["15 bis 20 und Bull je dreimal treffen, bevor es die anderen tun","Hit 15 to 20 and bull three times each before the others do"]],[["Around the Clock","Around the Clock"],["1 bis 20 der Reihe nach, dann die 25 und zum Schluss das Bullseye","1 to 20 in order, then the 25 and finally the bullseye"]],[["High Score","High Score"],["Nach allen Runden die meisten Punkte","Most points after all rounds"]],[["Shanghai","Shanghai"],["In Runde 1 zählt nur die 1, in Runde 2 die 2. Single, Double und Triple gewinnen sofort","Only the 1 counts in round 1, the 2 in round 2. Single, double and triple win at once"]],[["Halve It","Halve It"],["Jede Runde ein Ziel. Wer es verfehlt, verliert die Hälfte","One target every round. Whoever misses loses half their points"]]]},{"name":["Party","Party"],"games":[[["Killer","Killer"],["Erst das eigene Double treffen, dann den anderen die Leben nehmen","Hit your own double first, then take the lives of the others"]],[["Last Man Standing","Last Man Standing"],["Die Aufnahme des Vorgängers überbieten, sonst ist ein Leben weg","Beat the visit before yours or lose a life"]],[["Gotcha","Gotcha"],["Genau auf 301 hochspielen. Triffst du den Stand eines Gegners, fällt er auf null","Climb to exactly 301. Hit the score of an opponent and they drop to zero"]],[["Baseball","Baseball"],["In Inning 1 zählt die 1, in Inning 2 die 2","The 1 counts in inning 1, the 2 in inning 2"]],[["Golf","Golf"],["Loch 1 ist die 1. Triple braucht einen Schlag, daneben fünf. Wenig gewinnt","Hole 1 is the 1. A triple takes one stroke, a miss five. Lowest wins"]],[["Fives","Fives"],["Nur Aufnahmen, die durch fünf teilbar sind, zählen","Only visits that can be divided by five count"]],[["Fußball","Football"],["Bull holt den Ball, jedes Double ist dann ein Tor","Bull wins the ball, then every double is a goal"]],[["Tic-Tac-Toe","Tic-Tac-Toe"],["Drei Felder in einer Reihe gewinnen","Three fields in a row win"]],[["Sudden Death","Sudden Death"],["In jeder Runde fliegt die schlechteste Aufnahme raus","The worst visit of every round is out"]],[["English Cricket","English Cricket"],["Einer schlägt und punktet, der andere wirft auf Bull. Dann wird getauscht","One bats and scores, the other throws at bull. Then they swap"]],[["Leiterspiel","Snakes and Ladders"],["Je zehn Punkte ein Feld weiter, mit Leitern und Schlangen","One square for every ten points, with ladders and snakes"]],[["Schiffe versenken","Battleships"],["Drei versteckte Schiffe auf benachbarten Zahlen. Bull ist das Sonar","Three hidden ships on neighbouring numbers. Bull is the sonar"]],[["Bingo","Bingo"],["Jeder hat eine Karte mit 16 Zahlen, vier in einer Reihe gewinnen","Everybody has a card with 16 numbers, four in a row win"]],[["Scam","Scam"],["Einer schließt Zahlen, der andere punktet auf den offenen","One closes numbers, the other scores on the open ones"]],[["Chaos","Chaos"],["Jede Runde ändert eine von 14 Karten die Regeln für alle","Every round one of 14 cards changes the rules for everyone"]]]},{"name":["Varianten","Variants"],"games":[[["101 Sprint","101 sprint"],["Kurz und schnell","Short and fast"]],[["170 Checkout","170 checkout"],["Mit dem höchsten Finish anfangen","Start at the highest finish"]],[["301 Double In","301 double in"],["Erst ein Double öffnet das Spiel","Only a double opens the game"]],[["501 ohne Double","501 without a double"],["Jedes Feld darf beenden","Any field may finish"]],[["501 in 10 Runden","501 in 10 rounds"],["Mit festem Ende","With a fixed end"]],[["1001 Marathon","1001 marathon"],["Für lange Abende","For long evenings"]],[["Cut Throat Cricket","Cut throat cricket"],["Punkte bekommen die anderen","The others get the points"]],[["Tactics","Tactics"],["Cricket von 10 bis 20","Cricket from 10 to 20"]],[["Zufalls-Cricket","Random cricket"],["Mit ausgelosten Feldern","With fields drawn by lot"]],[["Doppel-Runde","Doubles round"],["Einmal rundherum, nur Doubles","Once around, doubles only"]],[["Triple-Runde","Triples round"],["Einmal rundherum, nur Triples","Once around, trebles only"]],[["Rückwärts-Runde","Backwards round"],["Von der 20 zurück zur 1","From 20 back to 1"]],[["Drache","Dragon"],["Triple 10 bis Triple 20","Treble 10 to treble 20"]],[["Bermuda-Dreieck","Bermuda triangle"],["Wer verfehlt, verliert die Hälfte","Miss and lose half"]],[["Shanghai bis 20","Shanghai up to 20"],["Alle Zahlen statt sieben","All numbers instead of seven"]],[["Golf, 18 Löcher","Golf, 18 holes"],["Der ganze Platz","The full course"]]]},{"name":["Training","Practice"],"games":[[["Zonen-Training","Zone practice"],["Erst ein Viertel der Scheibe treffen, dann werden die Ziele kleiner, bis zur Triple 20","First hit a quarter of the board, then the targets get smaller, down to triple 20"]],[["Bob's 27","Bob's 27"],["Doubles der Reihe nach. Runden ohne Treffer kosten","Doubles in order. Rounds without a hit cost points"]],[["Checkout-Training","Checkout practice"],["Jede Runde ein neuer Rest und drei Darts","A new score and three darts every round"]],[["Zielfeld","Target"],["Immer auf dasselbe Feld, mit deiner Trefferquote","Always the same field, with your hit rate"]],[["Zufallsziele","Random targets"],["Jeder Dart bekommt ein neues Ziel","A new target for every dart"]],[["121-Leiter","121 ladder"],["121 in neun Darts checken, dann 122 und so weiter","Check out 121 in nine darts, then 122 and so on"]],[["Catch 40","Catch 40"],["Alle Reste von 61 bis 100 mit je sechs Darts","All scores from 61 to 100 with six darts each"]],[["Cricket-Training","Cricket practice"],["Eine Aufnahme auf jedes Cricket-Feld","One visit at every cricket field"]],[["JDC Challenge","JDC Challenge"],["Der Test der Jugend-Tour","The test of the youth tour"]]]}];
+const LOOKS = [{"name":["22 Anzeigen, hier 17 davon","22 displays, 17 of them here"],"looks":[["screen-1",["Klassisch","Classic"],["Große Zahlen mit Verlauf und Statistik","Large numbers with history and statistics"]],["screen-2",["TV","TV"],["Vergleich und Punktetafel wie im Fernsehen","Comparison and scoreboard like on TV"]],["screen-3",["Board","Board"],["Großes Board mit allen Treffern","Large board with every hit"]],["screen-4",["Neon","Neon"],["Nur der Spieler, der gerade wirft","Only the player who is throwing"]],["screen-11",["Arena","Arena"],["Ringe zeigen, wie weit es noch ist","Rings show how far there is to go"]],["screen-17",["Rennen","Race"],["Jeder fährt in seiner Spur zur Zielflagge","Everyone drives to the flag in their own lane"]],["screen-18",["Zeitung","Newspaper"],["Das Match als Titelseite","The match as a front page"]],["screen-16",["Bahnhof","Station"],["Klapptafel, die bei jedem Dart umblättert","A flap board that turns with every dart"]],["screen-15",["LED-Wand","LED wall"],["Leuchtpunkte wie in der Sporthalle","Dots of light like in a sports hall"]],["screen-19",["Cockpit","Cockpit"],["Tacho mit Nadel für die Aufnahme","A dial with a needle for the visit"]],["screen-10",["Kreidetafel","Chalkboard"],["Wie früher in der Kneipe","Like in the pub in the old days"]],["screen-20",["Farbe","Colour"],["Farbflächen und riesige Zahlen für helle Räume","Areas of colour and huge numbers for bright rooms"]],["screen-8",["Duell","Duel"],["Zwei Spieler, so groß es geht","Two players, as large as possible"]],["screen-9",["Zahlen","Numbers"],["Nur die Punktestände, für kleine Monitore","Only the scores, for small monitors"]],["screen-14",["Verlauf","History"],["Jede Aufnahme des Legs neben dem Board","Every visit of the leg next to the board"]],["screen-5",["Touch-Board","Touch board"],["Darts direkt auf der Scheibe eintippen","Enter darts right on the board"]],["screen-13",["Turnier","Tournament"],["Turnierbaum mit QR-Code zum Mitspielen","The bracket, with a QR code to join"]]]},{"name":["9 Designs","9 designs"],"looks":[["design-floodlight",["Flutlicht","Floodlight"],["Nachtblau mit grellem Gelb, wie beim Turnier","Night blue with bright yellow, like at a tournament"]],["design-pub",["Eckkneipe","Corner pub"],["Dunkles Holz, Flaschengrün und Messing","Dark wood, bottle green and brass"]],["design-chalk",["Kreidetafel","Chalkboard"],["Schiefer im Holzrahmen","Slate in a wooden frame"]],["design-scoreboard",["Anzeigetafel","Scoreboard"],["Leuchtpunkte wie in der alten Sporthalle","Dots of light like in an old sports hall"]],["design-paper",["Sportblatt","Sports paper"],["Schwarze Ziffern auf Zeitungspapier","Black figures on newsprint"]],["design-living",["Wohnzimmer","Living room"],["Hell, rund und freundlich","Bright, round and friendly"]],["design-workshop",["Werkstatt","Workshop"],["Ruhiges Grau","Calm grey"]],["design-light",["Hell","Light"],["Helle Seiten, dunkle Anzeigen","Light pages, dark displays"]],["design-contrast",["Kontrast","Contrast"],["Schwarz und Weiß, für alte Monitore","Black and white, for old monitors"]]]}];
+const VOICES = [[["thorsten","Thorsten"],["thorsten-annoyed","Thorsten, genervt"],["kerstin","Kerstin"],["almann","Der Almann"],["cori","Cori, britisch"],["john-sarcastic","John, sarkastisch"]],[["cori","Cori, British"],["norman","Norman, deep"],["kristin","Kristin, friendly"],["john-sarcastic","John, sarcastic"],["thorsten","Thorsten, German"],["thorsten-annoyed","Thorsten, annoyed"]]];
 const find = (id) => document.getElementById(id);
-const say = (de, en) => { find('status').innerHTML = ''; for (const [lang, text] of [['de', de], ['en', en]]) { const one = document.createElement('span'); one.lang = lang; one.textContent = text; find('status').append(one); } };
-const speak = (lang) => { document.documentElement.lang = lang; };
-speak(navigator.language.startsWith('de') ? 'de' : 'en');
-find('language').onclick = () => speak(document.documentElement.lang === 'de' ? 'en' : 'de');
+const all = (query) => [...document.querySelectorAll(query)];
+const lang = () => document.documentElement.lang;
+/** The text in the language of the page. */
+const t = (pair) => pair[lang() === 'de' ? 0 : 1];
+const button = (text, isOn, action) => {
+  const one = document.createElement('button');
+  one.type = 'button';
+  one.textContent = text;
+  one.setAttribute('aria-pressed', isOn);
+  one.onclick = action;
+  return one;
+};
+const item = (...children) => { const one = document.createElement('li'); one.append(...children); return one; };
 
+// -- games --------------------------------------------------------------------------------------
+let group = 0;
+function drawGames() {
+  find('groups').replaceChildren(...GAMES.map(({ name }, index) => button(t(name), index === group, () => { group = index; drawGames(); })));
+  find('games').replaceChildren(...GAMES[group].games.map(([title, text]) => {
+    const name = document.createElement('b'), about = document.createElement('span');
+    name.textContent = t(title);
+    about.textContent = t(text);
+    return item(name, about);
+  }));
+}
+
+// -- screens and designs ------------------------------------------------------------------------
+let kind = 0;
+const chosen = LOOKS.map(() => 0);
+function drawLooks() {
+  const { looks } = LOOKS[kind];
+  const [file, name, text] = looks[chosen[kind]];
+  find('kinds').replaceChildren(...LOOKS.map(({ name }, index) => button(t(name), index === kind, () => { kind = index; drawLooks(); })));
+  find('look').src = `bilder/${lang()}/${file}.webp`;
+  find('look').alt = t(name);
+  find('about').textContent = `${t(name)}: ${t(text)}`;
+  find('looks').replaceChildren(...looks.map(([, name], index) => item(button(t(name), index === chosen[kind], () => { chosen[kind] = index; drawLooks(); }))));
+}
+
+// -- voices -------------------------------------------------------------------------------------
+const player = new Audio();
+function drawVoices() {
+  find('voices').replaceChildren(...t(VOICES).map(([file, name]) => {
+    const one = button(name, false, () => {
+      const isOn = one.classList.contains('on');
+      player.pause();
+      all('#voices .on').forEach((other) => other.classList.remove('on'));
+      if (isOn) return;
+      one.classList.add('on');
+      player.src = `ton/${file}.mp3`;
+      player.onended = () => one.classList.remove('on');
+      player.play().catch(player.onended);
+    });
+    one.removeAttribute('aria-pressed');
+    return item(one);
+  }));
+}
+
+// -- the board to try out -----------------------------------------------------------------------
+const FIELDS = [20, 1, 18, 4, 13, 6, 10, 15, 2, 17, 3, 19, 7, 16, 8, 11, 14, 9, 12, 5];
+const board = find('board');
+const point = (angle, radius) => `${(Math.sin(angle) * radius).toFixed(2)} ${(-Math.cos(angle) * radius).toFixed(2)}`;
+function drawBoard() {
+  const step = Math.PI / 10;
+  const piece = (index, inner, outer, color) => {
+    const from = (index - .5) * step, to = (index + .5) * step;
+    return `<path fill="${color}" d="M${point(from, inner)}A${inner} ${inner} 0 0 1 ${point(to, inner)}L${point(to, outer)}A${outer} ${outer} 0 0 0 ${point(from, outer)}Z"/>`;
+  };
+  let inside = '<defs><radialGradient id="g" cx=".32" cy=".2" r=".95"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".55" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs><circle r="229" fill="#2a3a6c"/><circle r="226" fill="#0c0d10"/>';
+  FIELDS.forEach((number, index) => {
+    const isDark = index % 2 === 0, ring = isDark ? '#d8352a' : '#17935f', field = isDark ? '#1b1c1f' : '#f3e8cf';
+    inside += piece(index, 16, 99, field) + piece(index, 99, 107, ring) + piece(index, 107, 162, field) + piece(index, 162, 170, ring);
+  });
+  const wires = FIELDS.map((_, index) => `M${point((index + .5) * step, 16)}L${point((index + .5) * step, 172)}`).join('');
+  inside += `<circle r="16" fill="#17935f"/><circle r="6.4" fill="#d8352a"/><g fill="none" stroke="#c9ced8" stroke-width=".9">${[6.4, 16, 99, 107, 162, 170].map((r) => `<circle r="${r}"/>`).join('')}<path d="${wires}"/></g>`;
+  inside += FIELDS.map((number, index) => { const [x, y] = point(index * step, 199).split(' '); return `<text x="${x}" y="${y}">${number}</text>`; }).join('');
+  board.innerHTML = `${inside}<circle r="226" fill="url(#g)" pointer-events="none"/><g id="darts"></g><circle id="aim" r="9"/>`;
+}
+function fieldAt(x, y) {
+  const radius = Math.hypot(x, y);
+  if (radius <= 6.4) return { name: 'Bull', points: 50, isDouble: true };
+  if (radius <= 16) return { name: '25', points: 25 };
+  if (radius > 170) return { name: 'Miss', points: 0 };
+  const number = FIELDS[Math.round(((Math.atan2(x, -y) + 2 * Math.PI) % (2 * Math.PI)) / (Math.PI / 10)) % 20];
+  if (radius >= 162) return { name: `D${number}`, points: number * 2, isDouble: true };
+  if (radius >= 99 && radius <= 107) return { name: `T${number}`, points: number * 3 };
+  return { name: String(number), points: number };
+}
+/** The way out with so many darts, or nothing. */
+const LAST = [20, 16, 18, 12, 10, 8, 4, 2, 6, 14, 1, 3, 5, 7, 9, 11, 13, 15, 17, 19];
+const FIRST = [...[20, 19, 18, 17, 16, 15, 14, 13, 12, 11, 10, 9, 8, 7].map((n) => [`T${n}`, n * 3]), ['Bull', 50], ['25', 25], ...Array.from({ length: 20 }, (_, n) => [String(20 - n), 20 - n])];
+function wayOut(left, darts) {
+  if (darts < 1 || left < 2 || left > 170) return null;
+  const last = LAST.find((n) => n * 2 === left);
+  if (last) return [`D${last}`];
+  if (left === 50) return ['Bull'];
+  // As few darts as possible, onto a good double, and singles before trebles.
+  if (darts > 1) {
+    for (const [sign, times] of [['', 1], ['T', 3]]) {
+      const double = LAST.find((n) => left > n * 2 && (left - n * 2) % times === 0 && (left - n * 2) / times <= 20);
+      if (double) return [sign + (left - double * 2) / times, `D${double}`];
+    }
+  }
+  for (let more = 1; more < darts; more++) {
+    for (const [name, points] of FIRST) { const rest = wayOut(left - points, more); if (rest) return [name, ...rest]; }
+  }
+  return null;
+}
+let visits = [[]];
+let callerClips = null;
+function standing() {
+  let left = 501, note = null, thrown = 0;
+  const visit = visits.at(-1);
+  for (const one of visits) {
+    const start = left;
+    note = null;
+    for (const [index, dart] of one.entries()) {
+      left -= dart.points;
+      thrown++;
+      if (left === 0 && dart.isDouble) { note = 'won'; break; }
+      if (left < 2) { note = 'bust'; left = start; break; }
+      if (index === 2) note = 'full';
+    }
+  }
+  return { left, note, thrown, visit, points: visit.reduce((sum, dart) => sum + dart.points, 0) };
+}
+function drawGame() {
+  const { left, note, thrown, visit, points } = standing();
+  find('left').textContent = left;
+  [...find('slots').children].forEach((slot, index) => { slot.textContent = visit[index]?.name ?? ''; });
+  const way = wayOut(left, note === null ? 3 - visit.length : 3);
+  const german = lang() === 'de';
+  const said = {
+    won: german ? `Gewonnen, mit ${thrown} Darts!` : `Won with ${thrown} darts!`,
+    bust: german ? 'Überworfen! Der Stand bleibt.' : 'Bust! The score stays.',
+    full: german ? `${points} Punkte.` : `${points} points.`,
+  };
+  const hint = note !== 'won' && way ? (german ? `So geht’s aus: ${way.join(' ')}` : `Checkout: ${way.join(' ')}`) : '';
+  const start = german ? '501, Double Out. Genau wie im Programm.' : '501, double out. Just like in the program.';
+  find('say').textContent = [said[note] ?? '', hint].filter(Boolean).join(' ') || (thrown ? '' : start);
+  board.querySelector('#darts').innerHTML = visit.map(({ x, y }) => `<g transform="translate(${x} ${y})"><g class="dart"><path d="M3 5L22 34" stroke="#0007" stroke-width="7" stroke-linecap="round"/><path d="M0 0L7 11" stroke="#e8ecf5" stroke-width="2.4"/><path d="M7 11L17 27" stroke="#9aa6c4" stroke-width="6" stroke-linecap="round"/><path d="M17 27L25 40" stroke="#1b1c1f" stroke-width="3"/><path d="M21 33L34 36L41 50L30 48L25 58L18 43Z" fill="#dcff3c" stroke="#0a1024" stroke-width="1.4"/></g></g>`).join('');
+}
+function call(key) {
+  if (!callerClips) return;
+  const { index, data, sound } = callerClips;
+  const [from, size] = index[key] ?? [];
+  if (size === undefined) return;
+  URL.revokeObjectURL(sound.src);
+  sound.src = URL.createObjectURL(new Blob([data.slice(from, from + size)], { type: 'audio/mpeg' }));
+  sound.play().catch(() => {});
+}
+function throwAt(x, y) {
+  const before = standing();
+  if (before.note === 'won') visits = [[]];
+  else if (before.note) visits.push([]);
+  visits.at(-1).push({ x, y, ...fieldAt(x, y) });
+  drawGame();
+  const { note, points } = standing();
+  if (note) call(note === 'won' ? 'match' : note === 'bust' ? 'bust' : points ? String(points) : 'zero');
+}
+const aim = { x: 0, y: -103 };
+board.onblur = () => board.classList.remove('keys');
+board.onclick = (event) => {
+  board.classList.remove('keys');
+  const { x, y } = new DOMPoint(event.clientX, event.clientY).matrixTransform(board.getScreenCTM().inverse());
+  if (Math.hypot(x, y) <= 229) throwAt(x, y);
+};
+board.onkeydown = (event) => {
+  const move = { ArrowUp: [0, -4], ArrowDown: [0, 4], ArrowLeft: [-4, 0], ArrowRight: [4, 0] }[event.key];
+  if (move) { aim.x += move[0]; aim.y += move[1]; } else if (event.key === 'Enter' || event.key === ' ') throwAt(aim.x, aim.y); else return;
+  event.preventDefault();
+  board.classList.add('keys');
+  drawAim();
+};
+const drawAim = () => { const ring = find('aim'); ring.setAttribute('cx', aim.x); ring.setAttribute('cy', aim.y); };
+find('undo').onclick = () => {
+  visits.at(-1).pop();
+  if (!visits.at(-1).length && visits.length > 1) visits.pop();
+  drawGame();
+};
+find('again').onclick = () => { visits = [[]]; drawGame(); };
+async function loadCaller() {
+  const name = `ton/zahlen-${lang()}`;
+  const [index, data] = await Promise.all([fetch(`${name}.json`).then((answer) => answer.json()), fetch(`${name}.bin`).then((answer) => answer.arrayBuffer())]);
+  callerClips = { index, data, sound: callerClips?.sound ?? new Audio() };
+}
+find('caller').onclick = async () => {
+  const toggle = find('caller');
+  const isOn = toggle.getAttribute('aria-pressed') !== 'true';
+  toggle.setAttribute('aria-pressed', isOn);
+  if (!isOn) { callerClips = null; return; }
+  await loadCaller().catch(() => toggle.setAttribute('aria-pressed', false));
+};
+
+// -- language -----------------------------------------------------------------------------------
+function speak(language) {
+  document.documentElement.lang = language;
+  for (const one of all('[data-b]')) one.src = `bilder/${language}/${one.dataset.b}.webp`;
+  for (const name of ['alt', 'aria-label']) {
+    for (const one of all(`[data-en-${name}]`)) {
+      if (!one.hasAttribute(`data-de-${name}`)) one.setAttribute(`data-de-${name}`, one.getAttribute(name));
+      one.setAttribute(name, one.getAttribute(`data-${language}-${name}`));
+    }
+  }
+  drawGames(); drawLooks(); drawVoices(); drawGame();
+  if (callerClips) loadCaller().catch(() => {});
+}
+drawBoard(); drawAim();
+speak(navigator.language.startsWith('de') ? 'de' : 'en');
+find('language').onclick = () => speak(lang() === 'de' ? 'en' : 'de');
+
+// -- download -----------------------------------------------------------------------------------
+const RAW = 'https://raw.githubusercontent.com/LenFi19/bullseye-updates/';
+const say = (de, en) => {
+  for (const place of all('.status')) {
+    place.replaceChildren(...[['de', de], ['en', en]].map(([language, text]) => { const one = document.createElement('span'); one.lang = language; one.textContent = text; return one; }));
+  }
+};
 const newest = () => fetch(RAW + 'main/latest.json', { cache: 'no-cache' }).then((answer) => { if (!answer.ok) throw new Error('no version'); return answer.json(); });
 newest().then((release) => {
-  find('version').textContent = `Version ${release.version}, ${Math.round(release.size / 1e6)} MB`;
+  for (const one of all('.version')) one.textContent = `Version ${release.version}, ${Math.round(release.size / 1e6)} MB`;
   find('sum').textContent = release.sha256;
-  for (const link of document.querySelectorAll('.parts')) link.href = `https://github.com/LenFi19/bullseye-updates/tree/v${release.version}`;
+  for (const link of all('.parts')) link.href = `https://github.com/LenFi19/bullseye-updates/tree/v${release.version}`;
 }, () => {});
-
-find('get').onclick = async () => {
-  const button = find('get'), bar = find('bar');
-  button.disabled = true; bar.hidden = false; bar.value = 0;
+async function download() {
+  const set = (isBusy, share = 0) => {
+    for (const one of all('.get')) one.disabled = isBusy;
+    for (const bar of all('.bar')) { bar.hidden = !isBusy; bar.value = share; }
+  };
+  set(true);
   try {
     const release = await newest();
-    const all = new Uint8Array(release.size);
+    const everything = new Uint8Array(release.size);
     let loaded = 0;
     for (let part = 1; part <= release.parts; part++) {
       const answer = await fetch(`${RAW}v${release.version}/Bullseye-Setup.exe.${String(part).padStart(2, '0')}`);
       if (!answer.ok) throw new Error('part is missing');
       const reader = answer.body.getReader();
       for (let step = await reader.read(); !step.done; step = await reader.read()) {
-        all.set(step.value, loaded);
+        everything.set(step.value, loaded);
         loaded += step.value.length;
-        bar.value = loaded / release.size;
-        const percent = Math.round(bar.value * 100);
+        set(true, loaded / release.size);
+        const percent = Math.round(loaded / release.size * 100);
         say(`Wird geladen, ${percent} %`, `Loading, ${percent} %`);
       }
     }
     say('Wird geprüft …', 'Checking …');
-    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', all));
+    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', everything));
     const sum = [...digest].map((byte) => byte.toString(16).padStart(2, '0')).join('');
     if (loaded !== release.size || sum !== release.sha256) throw new Error('damaged');
     const link = document.createElement('a');
-    link.href = URL.createObjectURL(new Blob([all], { type: 'application/octet-stream' }));
+    link.href = URL.createObjectURL(new Blob([everything], { type: 'application/octet-stream' }));
     link.download = 'Dartuvo-Setup.exe';
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
@@ -269,8 +678,9 @@ find('get').onclick = async () => {
   } catch {
     say('Der Download hat nicht geklappt. Prüf dein Internet und versuch es noch einmal.', 'The download did not work. Check your internet and try again.');
   }
-  bar.hidden = true; button.disabled = false;
-};
+  set(false);
+}
+for (const one of all('.get')) one.onclick = download;
 </script>
 </body>
 </html>
