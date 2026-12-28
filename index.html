@@ -222,7 +222,7 @@ footer .wrap { display: grid; gap: .8rem }
     <button class="go big get" type="button"><span lang="de">Für Windows laden</span><span lang="en">Download for Windows</span></button>
     <progress class="bar" max="1" value="0" hidden aria-label="Download" data-en-aria-label="Download"></progress>
     <p class="status" role="status"></p>
-    <p class="note"><span lang="de">Windows 10 oder 11, 64 Bit.</span><span lang="en">Windows 10 or 11, 64 bit.</span> <span class="version"></span></p>
+    <p class="note"><span lang="de">Windows 10 oder 11, 64 Bit. <a href="#installieren">Linux und Raspberry Pi</a>.</span><span lang="en">Windows 10 or 11, 64 bit. <a href="#installieren">Linux and Raspberry Pi</a>.</span> <span class="version"></span></p>
   </div>
   <div class="play">
     <svg id="board" viewBox="-232 -232 464 464" tabindex="0" role="application" aria-label="Dartscheibe zum Ausprobieren. Pfeiltasten zielen, Enter wirft." data-en-aria-label="Dartboard to try out. Arrow keys aim, Enter throws."></svg>
@@ -245,13 +245,13 @@ footer .wrap { display: grid; gap: .8rem }
 
 <section class="band"><div class="wrap">
   <div class="head"><h2><span lang="de">Ein PC am Board, der Rest im Browser</span><span lang="en">One PC at the board, the rest in a browser</span></h2>
-  <p class="intro"><span lang="de">Dartuvo läuft auf einem Windows-PC. Fernseher, Tablets und Handys im selben WLAN zeigen den Stand oder nehmen die Darts entgegen, ohne App.</span><span lang="en">Dartuvo runs on one Windows PC. TVs, tablets and phones in the same Wi-Fi show the score or take the darts, no app needed.</span></p></div>
+  <p class="intro"><span lang="de">Dartuvo läuft auf einem PC mit Windows oder Linux. Fernseher, Tablets und Handys im selben WLAN zeigen den Stand oder nehmen die Darts entgegen, ohne App.</span><span lang="en">Dartuvo runs on one PC with Windows or Linux. TVs, tablets and phones in the same Wi-Fi show the score or take the darts, no app needed.</span></p></div>
   <div class="stage">
     <div class="tv"><img data-b="screen-1" class="shot" width="1280" height="720" loading="lazy" alt="Punktestand auf dem Fernseher" data-en-alt="Score on the TV"></div>
     <div class="phone"><img data-b="handy" width="620" height="1262" loading="lazy" alt="Eingabe der Darts am Handy" data-en-alt="Entering darts on the phone"></div>
   </div>
   <div class="path">
-    <div><h3><span lang="de">PC starten</span><span lang="en">Start the PC</span></h3><p><span lang="de">Dartuvo startet auf Wunsch mit Windows, öffnet alle Fenster auf den richtigen Monitoren und hält den PC wach.</span><span lang="en">If you like, Dartuvo starts with Windows, opens every window on the right monitor and keeps the PC awake.</span></p></div>
+    <div><h3><span lang="de">PC starten</span><span lang="en">Start the PC</span></h3><p><span lang="de">Dartuvo startet auf Wunsch mit dem PC, öffnet alle Fenster auf den richtigen Monitoren und hält den PC wach.</span><span lang="en">If you like, Dartuvo starts with the PC, opens every window on the right monitor and keeps the PC awake.</span></p></div>
     <div><h3><span lang="de">TV dazunehmen</span><span lang="en">Add the TV</span></h3><p><span lang="de">Angeschlossen als zweiter Monitor, oder im Browser des Fernsehers unter <code>http://dart.local</code>.</span><span lang="en">Connected as a second monitor, or in the TV’s browser at <code>http://dart.local</code>.</span></p></div>
     <div><h3><span lang="de">Handy verbinden</span><span lang="en">Connect the phone</span></h3><p><span lang="de">QR-Code scannen, dann tippst du die Darts ein oder korrigierst sie.</span><span lang="en">Scan the QR code, then enter or correct the darts.</span></p></div>
   </div>
@@ -367,7 +367,7 @@ footer .wrap { display: grid; gap: .8rem }
     <div>
       <details><summary><span lang="de">Wo liegen meine Daten?</span><span lang="en">Where is my data?</span></summary><p><span lang="de">Auf deinem PC. Du kannst Spieler, Statistiken und alles, was die Kameras gelernt haben, als Datei sichern und auf einen anderen PC mitnehmen.</span><span lang="en">On your PC. You can save players, statistics and everything the cameras have learned as a file and take it to another PC.</span></p></details>
       <details><summary><span lang="de">Wie kommen Updates?</span><span lang="en">How do updates arrive?</span></summary><p><span lang="de">Im Programm. Auf Wunsch sucht Dartuvo einmal am Tag und lädt sie schon herunter, installiert wird erst, wenn du es sagst. Deine Daten bleiben erhalten.</span><span lang="en">Inside the program. If you like, Dartuvo checks once a day and loads them, but only installs when you say so. Your data stays.</span></p></details>
-      <details><summary><span lang="de">Gibt es das für Linux, Mac oder Raspberry Pi?</span><span lang="en">Is there a version for Linux, Mac or Raspberry Pi?</span></summary><p><span lang="de">Noch nicht, geplant sind alle drei. Als Anzeige oder Fernbedienung gehen diese Geräte schon heute, dafür reicht ihr Browser.</span><span lang="en">Not yet, all three are planned. As a display or remote control these devices already work today, a browser is enough.</span></p></details>
+      <details><summary><span lang="de">Gibt es das für Linux, Mac oder Raspberry Pi?</span><span lang="en">Is there a version for Linux, Mac or Raspberry Pi?</span></summary><p><span lang="de">Für Linux und den Raspberry Pi mit 64 Bit ja, der <a href="#installieren">Befehl steht unten</a>. Auf dem Pi ist es noch neu, drei Kameras hat dort noch niemand ausprobiert. Für den Mac ist es geplant. Als Anzeige oder Fernbedienung reicht auf allen Geräten der Browser.</span><span lang="en">For Linux and the Raspberry Pi with 64 bit yes, the <a href="#installieren">command is below</a>. On the Pi it is still new, nobody has tried three cameras there yet. A Mac version is planned. As a display or remote control a browser is enough on every device.</span></p></details>
       <details><summary><span lang="de">Kann ich Musik und Licht einbinden?</span><span lang="en">Can I add music and light?</span></summary><p><span lang="de">Ja. Dartuvo zeigt und steuert Spotify und macht die Musik leiser, wenn der Caller spricht. Ein LED-Ring mit WLED leuchtet passend zum Spiel.</span><span lang="en">Yes. Dartuvo shows and controls Spotify and turns the music down when the caller speaks. An LED ring with WLED follows the game.</span></p></details>
     </div>
   </div>
@@ -396,10 +396,15 @@ footer .wrap { display: grid; gap: .8rem }
     <progress class="bar" max="1" value="0" hidden aria-label="Download" data-en-aria-label="Download"></progress>
     <p class="status" role="status"></p>
     <p class="note" style="margin-top:.9rem"><span class="version"></span></p>
+    <h3 style="margin-top:1.8rem"><span lang="de">Linux und Raspberry Pi</span><span lang="en">Linux and Raspberry Pi</span></h3>
+    <p class="note" style="margin:.4rem 0 .6rem"><span lang="de">Diese Zeile im Terminal lädt, prüft und installiert Dartuvo:</span><span lang="en">This line in a terminal loads, checks and installs Dartuvo:</span></p>
+    <p><code>curl -fsSL https://lenfi19.github.io/bullseye-updates/install.sh | sh</code></p>
     <table>
       <thead><tr><td></td><th scope="col"><span lang="de">Ohne Kameras</span><span lang="en">Without cameras</span></th><th scope="col"><span lang="de">Mit 3 Kameras</span><span lang="en">With 3 cameras</span></th></tr></thead>
       <tbody>
         <tr><th scope="row">Windows</th><td>10 / 11, 64 Bit</td><td>10 / 11, 64 Bit</td></tr>
+        <tr><th scope="row">Linux</th><td>Debian 12+, Ubuntu 22.04+</td><td>Debian 12+, Ubuntu 22.04+</td></tr>
+        <tr><th scope="row">Raspberry Pi</th><td><span lang="de">4 oder 5, 64 Bit</span><span lang="en">4 or 5, 64 bit</span></td><td><span lang="de">noch nicht getestet</span><span lang="en">not tested yet</span></td></tr>
         <tr><th scope="row"><span lang="de">Arbeitsspeicher</span><span lang="en">Memory</span></th><td>4 GB</td><td>8 GB</td></tr>
         <tr><th scope="row"><span lang="de">Prozessor</span><span lang="en">Processor</span></th><td><span lang="de">aus den letzten 10 Jahren</span><span lang="en">from the last 10 years</span></td><td><span lang="de">4 Kerne</span><span lang="en">4 cores</span></td></tr>
         <tr><th scope="row"><span lang="de">Freier Platz</span><span lang="en">Free space</span></th><td>2 GB</td><td>4 GB</td></tr>

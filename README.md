@@ -12,6 +12,8 @@ Kostenloser Dart-Zähler für PC, TV und Handy. Kein Abo, kein Konto, keine Werb
 
 ### [⬇ Für Windows laden](https://lenfi19.github.io/bullseye-updates/)
 
+Für Linux und den Raspberry Pi steht der Befehl [unten](#installieren).
+
 | Bereich | Was drinsteckt |
 |---|---|
 | **Spiele** | 30 Spiele und 16 Varianten: X01, Cricket, Around the Clock, Killer, Shanghai und mehr |
@@ -45,7 +47,9 @@ Kostenloser Dart-Zähler für PC, TV und Handy. Kein Abo, kein Konto, keine Werb
 
 | | Ohne Kameras | Mit 3 Kameras |
 |---|---|---|
-| System | Windows 10 oder 11, 64 Bit | Windows 10 oder 11, 64 Bit |
+| Windows | 10 oder 11, 64 Bit | 10 oder 11, 64 Bit |
+| Linux | ab Debian 12 oder Ubuntu 22.04, 64 Bit | ab Debian 12 oder Ubuntu 22.04, 64 Bit |
+| Raspberry Pi | 4 oder 5, 64 Bit | noch nicht getestet |
 | Arbeitsspeicher | 4 GB | 8 GB |
 | Prozessor | aus den letzten 10 Jahren | 4 Kerne |
 | Freier Platz | 2 GB | 4 GB |
@@ -60,6 +64,12 @@ Kostenloser Dart-Zähler für PC, TV und Handy. Kein Abo, kein Konto, keine Werb
 
 ```bat
 curl -fsSL https://lenfi19.github.io/bullseye-updates/install.cmd -o "%TEMP%\dartuvo.cmd" && "%TEMP%\dartuvo.cmd"
+```
+
+**Linux oder Raspberry Pi?** Diese Zeile im Terminal lädt, prüft und installiert Dartuvo:
+
+```sh
+curl -fsSL https://lenfi19.github.io/bullseye-updates/install.sh | sh
 ```
 
 **Schon installiert?** Updates kommen im Programm, unter **Einstellungen → System**. Das gilt auch, wenn es bei dir noch Bullseye heißt: So hieß Dartuvo bis Version 0.13, alle Daten bleiben.
@@ -82,6 +92,8 @@ Die Prüfsumme (SHA-256) der fertigen Datei steht in `latest.json`.
 Free darts scorer for PC, TV and phone. No subscription, no account, no adverts. Everything runs at your home.
 
 ### [⬇ Download for Windows](https://lenfi19.github.io/bullseye-updates/)
+
+For Linux and the Raspberry Pi the command is [below](#install).
 
 | Area | What is inside |
 |---|---|
@@ -117,7 +129,9 @@ Free darts scorer for PC, TV and phone. No subscription, no account, no adverts.
 
 | | Without cameras | With 3 cameras |
 |---|---|---|
-| System | Windows 10 or 11, 64 bit | Windows 10 or 11, 64 bit |
+| Windows | 10 or 11, 64 bit | 10 or 11, 64 bit |
+| Linux | from Debian 12 or Ubuntu 22.04, 64 bit | from Debian 12 or Ubuntu 22.04, 64 bit |
+| Raspberry Pi | 4 or 5, 64 bit | not tested yet |
 | Memory | 4 GB | 8 GB |
 | Processor | from the last 10 years | 4 cores |
 | Free space | 2 GB | 4 GB |
@@ -132,6 +146,12 @@ Free darts scorer for PC, TV and phone. No subscription, no account, no adverts.
 
 ```bat
 curl -fsSL https://lenfi19.github.io/bullseye-updates/install.cmd -o "%TEMP%\dartuvo.cmd" && "%TEMP%\dartuvo.cmd"
+```
+
+**Linux or Raspberry Pi?** This line in a terminal loads, checks and installs Dartuvo:
+
+```sh
+curl -fsSL https://lenfi19.github.io/bullseye-updates/install.sh | sh
 ```
 
 **Already installed?** Updates arrive inside the program, under **Settings → System**. That is also true if yours is still called Bullseye: that was the name of Dartuvo up to version 0.13, all data stays.
