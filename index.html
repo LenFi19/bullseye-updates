@@ -51,15 +51,24 @@ nav a:hover { color: #fff }
 #language:hover { background: var(--panel) }
 .go { background: var(--lime); color: var(--night); border: 0; font: 800 1.35rem/1 Head, sans-serif; text-decoration: none; padding: .62rem 1.3rem .55rem 1rem; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%) }
 .go:hover:not(:disabled) { background: #fff }
-.go:disabled { opacity: .7; cursor: default }
-.go.big { font-size: 1.9rem; padding: 1.05rem 2.4rem .95rem 1.6rem }
 
 /* First screen: a board under floodlights */
 .hero { position: relative; overflow: hidden; background: radial-gradient(ellipse 46% 74% at 8% -14%, #5f86ff80, transparent), radial-gradient(ellipse 50% 80% at 92% -14%, #5f86ff80, transparent), var(--night) }
-.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: clamp(1rem, 3vw, 3rem); align-items: center; min-height: min(760px, 100vh - 62px); padding-block: 2.2rem }
-.hero .lead { font-size: 1.25rem; color: var(--soft); margin: 1.4rem 0 1.8rem; max-width: 36ch }
-.hero .note { margin-top: .9rem }
-.play { position: relative; width: min(100% + 6vw, 100vh - 130px); min-width: min(100%, 480px); justify-self: end; margin-right: -6vw }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(1.6rem, 4vw, 3.6rem); align-items: center; min-height: min(660px, 100vh - 62px); padding-block: 2.4rem }
+.hero .stage { margin-right: -3vw }
+.hero h1 { font-size: clamp(3.2rem, 6.2vw, 5.4rem) }
+.hero .lead { font-size: 1.2rem; color: var(--soft); margin: 1.2rem 0 1.7rem; max-width: 44ch }
+.for { font-size: 1.7rem; font-weight: 700 }
+.load { margin-top: .7rem }
+.systems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px }
+.get { background: var(--lime); color: var(--night); border: 0; text-align: left; padding: .95rem .9rem .8rem 1rem; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%) }
+.get b { display: block; font: 800 1.75rem/1 Head, sans-serif; white-space: nowrap }
+.get span { display: block; font-size: .88rem; line-height: 1.25; margin-top: .25rem }
+.get:hover:not(:disabled) { background: #fff }
+.get:disabled { opacity: .55; cursor: default }
+.get.busy { opacity: 1 }
+.hero .note, .box > .note { margin-top: .9rem }
+.try .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(1.6rem, 5vw, 5rem); align-items: center }
 #board { display: block; width: 100%; cursor: crosshair; touch-action: manipulation; filter: drop-shadow(0 26px 40px #000a) }
 #board text { font: 700 27px Head, sans-serif; fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none }
 #aim { fill: none; stroke: var(--lime); stroke-width: 3; opacity: 0; pointer-events: none }
@@ -67,8 +76,7 @@ nav a:hover { color: #fff }
 #board.keys #aim { opacity: 1 }
 .dart { pointer-events: none; animation: stick .18s ease-out }
 @keyframes stick { from { transform: translate(40px, 60px); opacity: 0 } }
-.panel { position: absolute; left: 0; bottom: 4%; width: min(290px, 62%); background: #0a1024f0; border: 1px solid var(--line) }
-.panel h2 { font-size: 1.35rem; background: var(--lime); color: var(--night); padding: .4rem .8rem .3rem; clip-path: polygon(0 0, 100% 0, 94% 100%, 0 100%) }
+.panel { background: var(--panel); margin-top: 1.8rem; max-width: 420px }
 .panel .num { font-size: 5.6rem; font-style: italic; padding: .5rem .9rem .1rem; line-height: .85 }
 .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: .3rem .8rem }
 .slots b { font: 800 1.45rem/1 Head, sans-serif; font-style: italic; text-align: center; background: var(--deep); padding: .5rem 0 .4rem; min-height: 2.35rem; transform: skewX(-7deg) }
@@ -91,11 +99,15 @@ nav a:hover { color: #fff }
 .free p { margin-top: .3rem; line-height: 1.4 }
 
 /* How it works together */
-.stage { position: relative; padding: 0 9% 5% 0 }
+.stage { position: relative; padding: 0 7% 9% 0 }
 .tv { background: #04060d; padding: 1.1%; box-shadow: 0 24px 60px #000a; border-radius: 6px }
-.stage .phone { position: absolute; right: 0; bottom: 0; width: 19%; background: #04060d; padding: .8%; border-radius: 18px; box-shadow: 0 16px 40px #000c }
+.stage .phone { position: absolute; right: 0; bottom: 0; width: 25%; background: #04060d; padding: .9%; border-radius: 18px; box-shadow: 0 16px 40px #000c }
 .stage .phone img { border-radius: 12px }
-.path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4rem; margin-top: 2.6rem }
+.path { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2rem; counter-reset: p }
+.path li { counter-increment: p }
+.path img { aspect-ratio: 16/9; object-fit: cover; object-position: top left }
+.path h3 { margin-top: 1.1rem }
+.path h3::before { content: counter(p); font-style: italic; font-weight: 800; color: var(--lime); margin-right: .5rem }
 .path p { color: var(--soft); margin-top: .4rem }
 code { background: var(--deep); padding: .12rem .4rem; font: .92em ui-monospace, Consolas, monospace; overflow-wrap: anywhere }
 
@@ -134,10 +146,15 @@ figcaption { color: var(--soft); font-size: .95rem; padding-top: .55rem }
 .pair.wide.flip { grid-template-columns: 1fr 1.35fr }
 .rows { display: grid; gap: 1.5rem }
 .rows p { color: var(--soft); margin-top: .25rem }
-.quad { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6rem 2rem }
-.quad h3 { margin-top: 1rem }
-.quad p { color: var(--soft) }
-.quad img { aspect-ratio: 16/10; object-fit: cover; object-position: top left }
+.tour { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); gap: clamp(1.4rem, 3.5vw, 3rem); align-items: start }
+.tour li { border-top: 1px solid var(--line) }
+.tour li button { width: 100%; background: none; border: 0; text-align: left; min-height: 48px; padding: .3rem 0; font: 700 1.6rem/1 Head, sans-serif; color: var(--soft) }
+.tour li button:hover { color: #fff }
+.tour li button[aria-pressed=true] { color: var(--lime) }
+.tour li p { color: var(--soft); padding-bottom: 1rem }
+.tour li p a { white-space: nowrap; color: #fff }
+.tour figure { position: sticky; top: 86px }
+.tour img { aspect-ratio: 1280/818; object-fit: contain; object-position: top; background: none }
 .dim { background: var(--deep) }
 table { border-collapse: collapse; width: 100% }
 th, td { text-align: left; padding: .7rem 1.2rem .7rem 0; border-bottom: 1px solid var(--line); vertical-align: top }
@@ -169,29 +186,32 @@ details p + p { margin-top: -.4rem }
 .steps li { display: grid; grid-template-columns: 3.4rem 1fr; counter-increment: s }
 .steps li::before { content: counter(s); font: italic 800 3.6rem/.85 Head, sans-serif; color: var(--lime) }
 .steps p { color: var(--soft) }
+.install .tabs { margin-top: 1.8rem }
+.install [data-way] > details:first-of-type { margin-top: 2rem }
+.or { margin-top: 2rem }
+.or ~ p { margin-top: .5rem }
 .install details { border-color: var(--line) }
 .install details p { color: var(--soft) }
 .box { background: var(--panel); padding: clamp(1.4rem, 3vw, 2.2rem) }
-.box table { margin-top: 1rem }
+.box table { margin-top: 1.4rem }
 footer { background: var(--deep); padding-block: 2.6rem 3.2rem; color: var(--soft) }
 footer .wrap { display: grid; gap: .8rem }
 
-@media (max-width: 1080px) { nav { display: none } #language { margin-left: auto } }
+@media (max-width: 1140px) { nav { display: none } #language { margin-left: auto } }
 @media (max-width: 860px) {
-  .hero .wrap, .choose, .pair, .pair.wide, .pair.wide.flip, .voices .wrap, .install, .two { grid-template-columns: minmax(0, 1fr) }
+  .hero .wrap, .try .wrap, .tour, .choose, .pair, .pair.wide, .pair.wide.flip, .voices .wrap, .install, .two { grid-template-columns: minmax(0, 1fr) }
   .hero .wrap { min-height: 0; padding-block: 1.8rem 2.2rem }
-  .play { margin-right: 0; width: 100% }
-  .panel { position: static; width: 100%; margin-top: .8rem; display: grid; grid-template-columns: 8.5rem 1fr }
-  .panel h2 { grid-column: 1 / -1 } .panel .num { font-size: 4.4rem; grid-row: span 2; align-self: center } .keys { grid-column: 1 / -1 } .slots { padding-top: .8rem }
-  .free .wrap, .path { grid-template-columns: 1fr 1fr } .path { gap: 1.6rem }
+  .hero .stage { margin-right: 0 } .tour figure { top: 62px; order: -1; background: var(--deep); padding-block: .6rem } .panel { max-width: none }
+  .free .wrap { grid-template-columns: 1fr 1fr } .path { grid-template-columns: 1fr; gap: 2rem }
   #games { grid-template-columns: 1fr 1fr }
   .trio { grid-template-columns: 1fr }
   .pair.flip > :first-child { order: 2 }
 }
 @media (max-width: 560px) {
-  .go:not(.big) { font-size: 1.15rem } .logo { font-size: 1.5rem }
+  .go { font-size: 1.15rem } .logo { font-size: 1.5rem }
   header .wrap { gap: .7rem }
-  .path, #games, .quad { grid-template-columns: 1fr }
+  #games { grid-template-columns: 1fr }
+  .systems { grid-template-columns: 1fr } .get { display: flex; align-items: center; justify-content: space-between; padding: .85rem 1.4rem .75rem 1rem } .get span { margin: 0 }
   .free .wrap { gap: 1.4rem 1rem } .free .num { font-size: 2.1rem }
   .stage { padding-right: 0 } .stage .phone { width: 25%; right: -6px; border-radius: 12px } .stage .phone img { border-radius: 8px }
   table { font-size: 15px } th, td { padding-right: .7rem }
@@ -203,6 +223,8 @@ footer .wrap { display: grid; gap: .8rem }
 <header><div class="wrap">
   <a class="logo" href="#top"><img src="icon.svg" alt="" width="36" height="36">Dartuvo</a>
   <nav aria-label="Bereiche" data-en-aria-label="Sections">
+    <a href="#ablauf"><span lang="de">So geht’s</span><span lang="en">How it works</span></a>
+    <a href="#rundgang"><span lang="de">Rundgang</span><span lang="en">Tour</span></a>
     <a href="#spiele"><span lang="de">Spiele</span><span lang="en">Games</span></a>
     <a href="#live"><span lang="de">Live-Show</span><span lang="en">Live show</span></a>
     <a href="#screens"><span lang="de">Screens</span><span lang="en">Screens</span></a>
@@ -216,23 +238,24 @@ footer .wrap { display: grid; gap: .8rem }
 
 <main id="top">
 <div class="hero"><div class="wrap">
-  <div>
+  <div class="words">
     <h1><span lang="de">Der Dart‑Zähler, der nichts kostet.</span><span lang="en">The darts scorer that costs nothing.</span></h1>
-    <p class="lead"><span lang="de">Für PC, TV und Handy. Ohne Abo, ohne Konto, und alles bleibt bei dir zu Hause.</span><span lang="en">For PC, TV and phone. No subscription, no account, and everything stays at your home.</span></p>
-    <button class="go big get" type="button"><span lang="de">Für Windows laden</span><span lang="en">Download for Windows</span></button>
-    <progress class="bar" max="1" value="0" hidden aria-label="Download" data-en-aria-label="Download"></progress>
-    <p class="status" role="status"></p>
-    <p class="note"><span lang="de">Windows 10 oder 11, 64 Bit. <a href="#installieren">Linux und Raspberry Pi</a>.</span><span lang="en">Windows 10 or 11, 64 bit. <a href="#installieren">Linux and Raspberry Pi</a>.</span> <span class="version"></span></p>
-  </div>
-  <div class="play">
-    <svg id="board" viewBox="-232 -232 464 464" tabindex="0" role="application" aria-label="Dartscheibe zum Ausprobieren. Pfeiltasten zielen, Enter wirft." data-en-aria-label="Dartboard to try out. Arrow keys aim, Enter throws."></svg>
-    <div class="panel">
-      <h2><span lang="de">Tipp auf die Scheibe</span><span lang="en">Tap the board</span></h2>
-      <div class="num" id="left">501</div>
-      <div class="slots" id="slots"><b></b><b></b><b></b></div>
-      <p class="say" id="say" aria-live="polite"></p>
-      <div class="keys"><button type="button" id="undo"><span lang="de">Zurück</span><span lang="en">Undo</span></button><button type="button" id="again"><span lang="de">Neu</span><span lang="en">New</span></button><button type="button" id="caller" aria-pressed="false"><span lang="de">Caller an</span><span lang="en">Caller on</span></button></div>
+    <p class="lead"><span lang="de">Dartuvo läuft auf dem PC am Board und zeigt den Stand auf Fernseher, Monitor und Handy. Du tippst die Darts ein, oder Kameras erkennen sie (Beta).</span><span lang="en">Dartuvo runs on the PC at your board and shows the score on TV, monitor and phone. You tap the darts in, or cameras detect them (beta).</span></p>
+    <h2 class="for"><span lang="de">Kostenlos laden für</span><span lang="en">Free download for</span></h2>
+    <div class="load">
+      <div class="systems">
+        <button class="get" type="button" data-system="windows"><b>Windows</b><span><span lang="de">10 oder 11</span><span lang="en">10 or 11</span></span></button>
+      <button class="get" type="button" data-system="amd64"><b>Linux</b><span><span lang="de">Debian, Ubuntu</span><span lang="en">Debian, Ubuntu</span></span></button>
+      <button class="get" type="button" data-system="arm64"><b>Raspberry Pi</b><span><span lang="de">4 oder 5, 64 Bit</span><span lang="en">4 or 5, 64 bit</span></span></button>
+      </div>
+      <progress class="bar" max="1" value="0" hidden aria-label="Download" data-en-aria-label="Download"></progress>
+      <p class="status" role="status"></p>
     </div>
+    <p class="note"><span class="version"></span> <a href="#installieren"><span lang="de">So wird es installiert</span><span lang="en">How to install it</span></a></p>
+  </div>
+  <div class="stage">
+    <div class="tv"><img data-b="screen-1" class="shot" width="1280" height="720" alt="Punktestand auf dem Fernseher" data-en-alt="Score on the TV"></div>
+    <div class="phone"><img data-b="handy" width="620" height="1262" alt="Eingabe der Darts am Handy" data-en-alt="Entering darts on the phone"></div>
   </div>
 </div></div>
 
@@ -243,18 +266,36 @@ footer .wrap { display: grid; gap: .8rem }
   <div><div class="num"><span lang="de">Keine Werbung</span><span lang="en">No adverts</span></div><p><span lang="de">Auf dem Bildschirm steht dein Spiel.</span><span lang="en">The screen shows your game.</span></p></div>
 </div></div>
 
-<section class="band"><div class="wrap">
-  <div class="head"><h2><span lang="de">Ein PC am Board, der Rest im Browser</span><span lang="en">One PC at the board, the rest in a browser</span></h2>
-  <p class="intro"><span lang="de">Dartuvo läuft auf einem PC mit Windows oder Linux. Fernseher, Tablets und Handys im selben WLAN zeigen den Stand oder nehmen die Darts entgegen, ohne App.</span><span lang="en">Dartuvo runs on one PC with Windows or Linux. TVs, tablets and phones in the same Wi-Fi show the score or take the darts, no app needed.</span></p></div>
-  <div class="stage">
-    <div class="tv"><img data-b="screen-1" class="shot" width="1280" height="720" loading="lazy" alt="Punktestand auf dem Fernseher" data-en-alt="Score on the TV"></div>
-    <div class="phone"><img data-b="handy" width="620" height="1262" loading="lazy" alt="Eingabe der Darts am Handy" data-en-alt="Entering darts on the phone"></div>
+<section class="band" id="ablauf"><div class="wrap">
+  <div class="head"><h2><span lang="de">So läuft ein Abend mit Dartuvo</span><span lang="en">How an evening with Dartuvo goes</span></h2>
+  <p class="intro"><span lang="de">Ein PC mit Windows oder Linux steht am Board. Fernseher, Tablets und Handys im selben WLAN machen im Browser mit, ganz ohne App.</span><span lang="en">One PC with Windows or Linux stands at the board. TVs, tablets and phones in the same Wi-Fi join in their browser, no app needed.</span></p></div>
+  <ol class="path">
+    <li><img data-b="neu" class="shot" width="1280" height="818" loading="lazy" alt="Spiel und Spieler wählen" data-en-alt="Choosing the game and the players"><h3><span lang="de">Spiel wählen</span><span lang="en">Choose a game</span></h3><p><span lang="de">Spiel anklicken, Namen antippen, los. Gegen Freunde, in Teams oder gegen einen Bot in neun Stärken.</span><span lang="en">Click a game, tap the names, go. Against friends, in teams or against a bot of nine strengths.</span></p></li>
+    <li><img data-b="screen-5" class="shot" width="1280" height="720" loading="lazy" alt="Darts auf der Scheibe eintippen" data-en-alt="Entering darts on the board"><h3><span lang="de">Werfen und eintragen</span><span lang="en">Throw and enter</span></h3><p><span lang="de">Du tippst jeden Dart am Handy, am PC oder am Touch-Monitor ein. Mit Kameras trägt Dartuvo ihn selbst ein. Vertippt? Jeder Wurf lässt sich korrigieren.</span><span lang="en">Tap every dart in on the phone, the PC or a touch monitor. With cameras Dartuvo enters it by itself. Slipped? Every throw can be corrected.</span></p></li>
+    <li><img data-b="screen-2" class="shot" width="1280" height="720" loading="lazy" alt="Anzeige wie im Fernsehen" data-en-alt="Display like on TV"><h3><span lang="de">Alle sehen mit</span><span lang="en">Everyone sees it</span></h3><p><span lang="de">Der Caller ruft die Punkte, jeder Bildschirm zählt sofort mit. TV per Kabel oder im Browser unter <code>http://dart.local</code>, das Handy per QR-Code.</span><span lang="en">The caller calls the points, every screen follows at once. The TV by cable or in its browser at <code>http://dart.local</code>, the phone by QR code.</span></p></li>
+  </ol>
+</div></section>
+
+<section class="band dim" id="rundgang"><div class="wrap">
+  <div class="head"><h2><span lang="de">Das alles steckt drin</span><span lang="en">All of this is inside</span></h2></div>
+  <div class="tour">
+    <ul id="stops"></ul>
+    <figure><img id="view" class="shot" width="1280" height="818" loading="lazy" alt=""></figure>
   </div>
-  <div class="path">
-    <div><h3><span lang="de">PC starten</span><span lang="en">Start the PC</span></h3><p><span lang="de">Dartuvo startet auf Wunsch mit dem PC, öffnet alle Fenster auf den richtigen Monitoren und hält den PC wach.</span><span lang="en">If you like, Dartuvo starts with the PC, opens every window on the right monitor and keeps the PC awake.</span></p></div>
-    <div><h3><span lang="de">TV dazunehmen</span><span lang="en">Add the TV</span></h3><p><span lang="de">Angeschlossen als zweiter Monitor, oder im Browser des Fernsehers unter <code>http://dart.local</code>.</span><span lang="en">Connected as a second monitor, or in the TV’s browser at <code>http://dart.local</code>.</span></p></div>
-    <div><h3><span lang="de">Handy verbinden</span><span lang="en">Connect the phone</span></h3><p><span lang="de">QR-Code scannen, dann tippst du die Darts ein oder korrigierst sie.</span><span lang="en">Scan the QR code, then enter or correct the darts.</span></p></div>
+</div></section>
+
+<section class="band try" id="probieren"><div class="wrap">
+  <div>
+    <h2><span lang="de">Probier es gleich hier</span><span lang="en">Try it right here</span></h2>
+    <p class="intro"><span lang="de">Tipp auf die Scheibe und spiel 501 herunter. Gezählt wird genau wie im Programm, mit Vorschlägen für das Finish und auf Wunsch mit Caller.</span><span lang="en">Tap the board and play 501 down. It counts just like the program, with suggestions for the checkout and, if you like, with a caller.</span></p>
+    <div class="panel">
+      <div class="num" id="left">501</div>
+      <div class="slots" id="slots"><b></b><b></b><b></b></div>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="keys"><button type="button" id="undo"><span lang="de">Zurück</span><span lang="en">Undo</span></button><button type="button" id="again"><span lang="de">Neu</span><span lang="en">New</span></button><button type="button" id="caller" aria-pressed="false"><span lang="de">Caller an</span><span lang="en">Caller on</span></button></div>
+    </div>
   </div>
+  <svg id="board" viewBox="-232 -232 464 464" tabindex="0" role="application" aria-label="Dartscheibe zum Ausprobieren. Pfeiltasten zielen, Enter wirft." data-en-aria-label="Dartboard to try out. Arrow keys aim, Enter throws."></svg>
 </div></section>
 
 <section class="band light" id="spiele"><div class="wrap">
@@ -332,16 +373,6 @@ footer .wrap { display: grid; gap: .8rem }
   <ul id="voices"></ul>
 </div></section>
 
-<section class="band"><div class="wrap">
-  <div class="head"><h2><span lang="de">Besser werden, Meister werden</span><span lang="en">Get better, become champion</span></h2></div>
-  <div class="quad">
-    <article><img data-b="statistik" class="shot" width="1280" height="818" loading="lazy" alt="Statistik mit Trefferbild" data-en-alt="Statistics with a hit map"><h3><span lang="de">Statistik für jeden</span><span lang="en">Statistics for everyone</span></h3><p><span lang="de">Average, Trefferbild, Doppelquote, Zielgenauigkeit und Spielzeit. Ein Coach sagt, was du als Nächstes üben solltest.</span><span lang="en">Average, hit map, doubles, accuracy and playing time. A coach tells you what to practise next.</span></p></article>
-    <article><img data-b="karriere" class="shot" width="1280" height="818" loading="lazy" alt="Karriere mit dem ersten Gegner" data-en-alt="Career with the first opponent"><h3><span lang="de">Karriere</span><span lang="en">Career</span></h3><p><span lang="de">21 Gegner, von der Kneipe bis zur Weltmeisterschaft. Dazu jeden Tag eine neue kurze Aufgabe.</span><span lang="en">21 opponents, from the pub to the world championship. Plus a new short task every day.</span></p></article>
-    <article><img data-b="turnier" class="shot" width="1280" height="818" loading="lazy" alt="Turnierbaum" data-en-alt="Tournament bracket"><h3><span lang="de">Turniere und Ligen</span><span lang="en">Tournaments and leagues</span></h3><p><span lang="de">K. o., Gruppen oder jeder gegen jeden, mit bis zu 32 Teilnehmern. Auf Wunsch bestätigt ein Schiedsrichter jede Aufnahme.</span><span lang="en">Knockout, groups or everyone against everyone, with up to 32 entries. If you like, a referee confirms every visit.</span></p></article>
-    <article><img data-b="clubs" class="shot" width="1280" height="818" loading="lazy" alt="Club mit Wappen und Rangliste" data-en-alt="Club with crest and ranking"><h3><span lang="de">Clubs</span><span lang="en">Clubs</span></h3><p><span lang="de">Mannschaften mit eigenem Wappen, Club gegen Club und eine gemeinsame Rangliste.</span><span lang="en">Teams with their own crest, club against club and a shared ranking.</span></p></article>
-  </div>
-</div></section>
-
 <section class="band dim" id="streams"><div class="wrap">
   <div class="head"><h2><span lang="de">Für Streams, Discord und Freunde</span><span lang="en">For streams, Discord and friends</span></h2></div>
   <div class="pair wide">
@@ -366,8 +397,8 @@ footer .wrap { display: grid; gap: .8rem }
     </div>
     <div>
       <details><summary><span lang="de">Wo liegen meine Daten?</span><span lang="en">Where is my data?</span></summary><p><span lang="de">Auf deinem PC. Du kannst Spieler, Statistiken und alles, was die Kameras gelernt haben, als Datei sichern und auf einen anderen PC mitnehmen.</span><span lang="en">On your PC. You can save players, statistics and everything the cameras have learned as a file and take it to another PC.</span></p></details>
-      <details><summary><span lang="de">Wie kommen Updates?</span><span lang="en">How do updates arrive?</span></summary><p><span lang="de">Im Programm. Auf Wunsch sucht Dartuvo einmal am Tag und lädt sie schon herunter, installiert wird erst, wenn du es sagst. Deine Daten bleiben erhalten.</span><span lang="en">Inside the program. If you like, Dartuvo checks once a day and loads them, but only installs when you say so. Your data stays.</span></p></details>
-      <details><summary><span lang="de">Gibt es das für Linux, Mac oder Raspberry Pi?</span><span lang="en">Is there a version for Linux, Mac or Raspberry Pi?</span></summary><p><span lang="de">Für Linux und den Raspberry Pi mit 64 Bit ja, der <a href="#installieren">Befehl steht unten</a>. Auf dem Pi ist es noch neu, drei Kameras hat dort noch niemand ausprobiert. Für den Mac ist es geplant. Als Anzeige oder Fernbedienung reicht auf allen Geräten der Browser.</span><span lang="en">For Linux and the Raspberry Pi with 64 bit yes, the <a href="#installieren">command is below</a>. On the Pi it is still new, nobody has tried three cameras there yet. A Mac version is planned. As a display or remote control a browser is enough on every device.</span></p></details>
+      <details><summary><span lang="de">Wie kommen Updates?</span><span lang="en">How do updates arrive?</span></summary><p><span lang="de">Im Programm. Dartuvo sucht einmal am Tag und lädt sie schon herunter, das lässt sich abschalten. Installiert wird erst, wenn du es sagst, oder von selbst, wenn du das einschaltest. Deine Daten bleiben erhalten.</span><span lang="en">Inside the program. Dartuvo checks once a day and loads them, which you can switch off. It installs when you say so, or by itself if you switch that on. Your data stays.</span></p></details>
+      <details><summary><span lang="de">Gibt es das für Linux, Mac oder Raspberry Pi?</span><span lang="en">Is there a version for Linux, Mac or Raspberry Pi?</span></summary><p><span lang="de">Für Linux und den Raspberry Pi mit 64 Bit ja, die Knöpfe stehen <a href="#top">ganz oben</a>. Auf dem Pi ist es noch neu, drei Kameras hat dort noch niemand ausprobiert. Für den Mac ist es geplant. Als Anzeige oder Fernbedienung reicht auf allen Geräten der Browser.</span><span lang="en">For Linux and the Raspberry Pi with 64 bit yes, the buttons are <a href="#top">at the top</a>. On the Pi it is still new, nobody has tried three cameras there yet. A Mac version is planned. As a display or remote control a browser is enough on every device.</span></p></details>
       <details><summary><span lang="de">Kann ich Musik und Licht einbinden?</span><span lang="en">Can I add music and light?</span></summary><p><span lang="de">Ja. Dartuvo zeigt und steuert Spotify und macht die Musik leiser, wenn der Caller spricht. Ein LED-Ring mit WLED leuchtet passend zum Spiel.</span><span lang="en">Yes. Dartuvo shows and controls Spotify and turns the music down when the caller speaks. An LED ring with WLED follows the game.</span></p></details>
     </div>
   </div>
@@ -376,40 +407,56 @@ footer .wrap { display: grid; gap: .8rem }
 <section class="band" id="installieren"><div class="wrap install">
   <div>
     <h2><span lang="de">In drei Schritten am Board</span><span lang="en">At the board in three steps</span></h2>
-    <ol class="steps" style="margin-top:2rem">
-      <li><div><h3><span lang="de">Laden</span><span lang="en">Download</span></h3><p><span lang="de">Auf den Knopf klicken und warten, bis der Browser <code>Dartuvo-Setup.exe</code> speichert. Hält er sie für ungewöhnlich: „Behalten“.</span><span lang="en">Click the button and wait until the browser saves <code>Dartuvo-Setup.exe</code>. If it finds the file unusual: “Keep”.</span></p></div></li>
+    <div class="tabs dark" id="ways"></div>
+    <div data-way="windows"><ol class="steps">
+      <li><div><h3><span lang="de">Laden</span><span lang="en">Download</span></h3><p><span lang="de">Oben oder rechts auf „Windows“ klicken und warten, bis der Browser <code>Dartuvo-Setup.exe</code> speichert. Hält er sie für ungewöhnlich: „Behalten“.</span><span lang="en">Click “Windows” above or on the right and wait until the browser saves <code>Dartuvo-Setup.exe</code>. If it finds the file unusual: “Keep”.</span></p></div></li>
       <li><div><h3><span lang="de">Installieren</span><span lang="en">Install</span></h3><p><span lang="de">Datei starten. Warnt Windows vor einer unbekannten App: „Weitere Informationen“, dann „Trotzdem ausführen“.</span><span lang="en">Start the file. If Windows warns about an unknown app: “More info”, then “Run anyway”.</span></p></div></li>
       <li><div><h3><span lang="de">Werfen</span><span lang="en">Throw</span></h3><p><span lang="de">Eine kurze Tour zeigt das Wichtigste, dann tippst du den ersten Namen ein.</span><span lang="en">A short tour shows the essentials, then you type in the first name.</span></p></div></li>
     </ol>
-    <div style="margin-top:2.2rem">
       <details><summary><span lang="de">Mit der Eingabeaufforderung (CMD) installieren</span><span lang="en">Install from the command prompt (CMD)</span></summary>
         <p><span lang="de">Diese Zeile lädt Dartuvo, prüft die Datei und startet den Installer:</span><span lang="en">This line loads Dartuvo, checks the file and starts the installer:</span></p>
         <p><code>curl -fsSL https://lenfi19.github.io/bullseye-updates/install.cmd -o &quot;%TEMP%\dartuvo.cmd&quot; &amp;&amp; &quot;%TEMP%\dartuvo.cmd&quot;</code></p></details>
       <details><summary><span lang="de">Der Download klappt nicht?</span><span lang="en">The download does not work?</span></summary>
         <p><span lang="de">Lade alle Teile aus dem <a class="parts" href="https://github.com/LenFi19/bullseye-updates">Ordner der neuesten Version</a> in einen leeren Ordner, öffne dort die Eingabeaufforderung und setze sie zusammen:</span><span lang="en">Load all parts from the <a class="parts" href="https://github.com/LenFi19/bullseye-updates">folder of the newest version</a> into an empty folder, open a command prompt there and join them:</span></p>
         <p><code>copy /b Bullseye-Setup.exe.* Dartuvo-Setup.exe</code></p>
-        <p><span lang="de">Prüfsumme (SHA-256) der fertigen Datei:</span><span lang="en">Checksum (SHA-256) of the finished file:</span> <code id="sum">–</code></p></details>
+        <p><span lang="de">Prüfsumme (SHA-256) der fertigen Datei:</span><span lang="en">Checksum (SHA-256) of the finished file:</span> <code id="sum">–</code></p></details>    </div>
+    <div data-way="amd64"><ol class="steps">
+      <li><div><h3><span lang="de">Laden</span><span lang="en">Download</span></h3><p><span lang="de">Auf „Linux“ klicken und warten, bis der Browser <code>Dartuvo-amd64.deb</code> speichert.</span><span lang="en">Click “Linux” and wait until the browser saves <code>Dartuvo-amd64.deb</code>.</span></p></div></li>
+      <li><div><h3><span lang="de">Installieren</span><span lang="en">Install</span></h3><p><span lang="de">Datei per Doppelklick öffnen und installieren. Linux fragt dabei nach deinem Passwort.</span><span lang="en">Open the file with a double click and install it. Linux asks for your password.</span></p></div></li>
+      <li><div><h3><span lang="de">Werfen</span><span lang="en">Throw</span></h3><p><span lang="de">Eine kurze Tour zeigt das Wichtigste, dann tippst du den ersten Namen ein.</span><span lang="en">A short tour shows the essentials, then you type in the first name.</span></p></div></li>
+    </ol>
+      <h3 class="or"><span lang="de">Oder alles mit einer Zeile</span><span lang="en">Or everything with one line</span></h3>
+      <p class="note"><span lang="de">Im Terminal einfügen. Sie lädt, prüft und installiert Dartuvo:</span><span lang="en">Paste it into a terminal. It loads, checks and installs Dartuvo:</span></p>
+      <p><code>curl -fsSL https://lenfi19.github.io/bullseye-updates/install.sh | sh</code></p>
+    </div>
+    <div data-way="arm64"><ol class="steps">
+      <li><div><h3><span lang="de">System prüfen</span><span lang="en">Check the system</span></h3><p><span lang="de">Du brauchst einen Pi 4 oder 5 mit Raspberry Pi OS ab 12 in der 64-Bit-Ausgabe.</span><span lang="en">You need a Pi 4 or 5 with Raspberry Pi OS from 12 in the 64-bit edition.</span></p></div></li>
+      <li><div><h3><span lang="de">Installieren</span><span lang="en">Install</span></h3><p><span lang="de">Die geladene Datei per Doppelklick öffnen. Oder ohne Download: Terminal öffnen und diese Zeile einfügen: <code>curl -fsSL https://lenfi19.github.io/bullseye-updates/install.sh &#124; sh</code></span><span lang="en">Open the downloaded file with a double click. Or without a download: open a terminal and paste this line: <code>curl -fsSL https://lenfi19.github.io/bullseye-updates/install.sh &#124; sh</code></span></p></div></li>
+      <li><div><h3><span lang="de">Werfen</span><span lang="en">Throw</span></h3><p><span lang="de">Eine kurze Tour zeigt das Wichtigste, dann tippst du den ersten Namen ein.</span><span lang="en">A short tour shows the essentials, then you type in the first name.</span></p></div></li>
+    </ol>
+      <h3 class="or"><span lang="de">Pi ohne Bildschirm</span><span lang="en">Pi without a screen</span></h3>
+      <p class="note"><span lang="de">Dieser Befehl startet Dartuvo jetzt und bei jedem Einschalten. Bedient wird es am Handy unter <code>http://dartuvo.local</code>.</span><span lang="en">This command starts Dartuvo now and every time the Pi is switched on. Use it on your phone at <code>http://dartuvo.local</code>.</span></p>
+      <p><code>sudo systemctl enable --now dartuvo@$USER</code></p>
+      <p class="note"><span lang="de">Auf einem echten Pi ist Dartuvo noch nicht erprobt, bisher nur in einer Emulation.</span><span lang="en">Dartuvo has not been tried on a real Pi yet, only in an emulation.</span></p>
     </div>
   </div>
   <div class="box">
-    <button class="go big get" type="button"><span lang="de">Für Windows laden</span><span lang="en">Download for Windows</span></button>
-    <progress class="bar" max="1" value="0" hidden aria-label="Download" data-en-aria-label="Download"></progress>
-    <p class="status" role="status"></p>
-    <p class="note" style="margin-top:.9rem"><span class="version"></span></p>
-    <h3 style="margin-top:1.8rem"><span lang="de">Linux und Raspberry Pi</span><span lang="en">Linux and Raspberry Pi</span></h3>
-    <p style="display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.7rem">
-      <button class="go get" type="button" data-system="amd64"><span lang="de">Für Linux laden</span><span lang="en">Download for Linux</span></button>
-      <button class="go get" type="button" data-system="arm64"><span lang="de">Für Raspberry Pi laden</span><span lang="en">Download for Raspberry Pi</span></button>
-    </p>
-    <progress class="bar" max="1" value="0" hidden aria-label="Download" data-en-aria-label="Download"></progress>
-    <p class="status" role="status"></p>
-    <p class="note" style="margin:.8rem 0 .6rem"><span lang="de">Die Datei per Doppelklick öffnen und installieren. Oder alles in einem Schritt, mit dieser Zeile im Terminal:</span><span lang="en">Open the file with a double click and install it. Or do everything in one step with this line in a terminal:</span></p>
-    <p><code>curl -fsSL https://lenfi19.github.io/bullseye-updates/install.sh | sh</code></p>
+    <h3><span lang="de">Kostenlos laden für</span><span lang="en">Free download for</span></h3>
+    <div class="load">
+      <div class="systems">
+        <button class="get" type="button" data-system="windows"><b>Windows</b><span><span lang="de">10 oder 11</span><span lang="en">10 or 11</span></span></button>
+      <button class="get" type="button" data-system="amd64"><b>Linux</b><span><span lang="de">Debian, Ubuntu</span><span lang="en">Debian, Ubuntu</span></span></button>
+      <button class="get" type="button" data-system="arm64"><b>Raspberry Pi</b><span><span lang="de">4 oder 5, 64 Bit</span><span lang="en">4 or 5, 64 bit</span></span></button>
+      </div>
+      <progress class="bar" max="1" value="0" hidden aria-label="Download" data-en-aria-label="Download"></progress>
+      <p class="status" role="status"></p>
+    </div>
+    <p class="note"><span class="version"></span></p>
     <table>
       <thead><tr><td></td><th scope="col"><span lang="de">Ohne Kameras</span><span lang="en">Without cameras</span></th><th scope="col"><span lang="de">Mit 3 Kameras</span><span lang="en">With 3 cameras</span></th></tr></thead>
       <tbody>
-        <tr><th scope="row">Windows</th><td>10 / 11, 64 Bit</td><td>10 / 11, 64 Bit</td></tr>
-        <tr><th scope="row">Linux</th><td>Debian 12+, Ubuntu 22.04+</td><td>Debian 12+, Ubuntu 22.04+</td></tr>
+        <tr><th scope="row">Windows</th><td colspan="2"><span lang="de">10 oder 11, 64 Bit</span><span lang="en">10 or 11, 64 bit</span></td></tr>
+        <tr><th scope="row">Linux</th><td colspan="2"><span lang="de">ab Debian 12, Ubuntu 22.04 oder Mint 21, 64 Bit</span><span lang="en">from Debian 12, Ubuntu 22.04 or Mint 21, 64 bit</span></td></tr>
         <tr><th scope="row">Raspberry Pi</th><td><span lang="de">4 oder 5, 64 Bit</span><span lang="en">4 or 5, 64 bit</span></td><td><span lang="de">noch nicht getestet</span><span lang="en">not tested yet</span></td></tr>
         <tr><th scope="row"><span lang="de">Arbeitsspeicher</span><span lang="en">Memory</span></th><td>4 GB</td><td>8 GB</td></tr>
         <tr><th scope="row"><span lang="de">Prozessor</span><span lang="en">Processor</span></th><td><span lang="de">aus den letzten 10 Jahren</span><span lang="en">from the last 10 years</span></td><td><span lang="de">4 Kerne</span><span lang="en">4 cores</span></td></tr>
@@ -467,6 +514,42 @@ function drawLooks() {
   find('look').alt = t(name);
   find('about').textContent = `${t(name)}: ${t(text)}`;
   find('looks').replaceChildren(...looks.map(([, name], index) => item(button(t(name), index === chosen[kind], () => { chosen[kind] = index; drawLooks(); }))));
+}
+
+// -- the tour -----------------------------------------------------------------------------------
+const TOUR = [
+  ['live', ['Live-Show', 'Live show'], ['Ein Bildschirm wie im Fernsehen: Kommentator Bruno Bull, Nahaufnahmen und Abstimmungen per Handy.', 'A screen like on TV: Bruno Bull commentating, close-ups and votes by phone.'], 'live'],
+  ['kamera-gitter', ['Kameras (Beta)', 'Cameras (beta)'], ['Eine bis acht Kameras erkennen die Darts, fragen im Zweifel nach und lernen aus deinen Antworten.', 'One to eight cameras detect the darts, ask if in doubt and learn from your answers.'], 'kameras'],
+  ['statistik', ['Statistik und Coach', 'Statistics and coach'], ['Average, Trefferbild, Doppelquote, Zielgenauigkeit und Spielzeit für jeden Spieler. Der Coach sagt, was du als Nächstes üben solltest.', 'Average, hit map, doubles, accuracy and playing time for every player. The coach tells you what to practise next.']],
+  ['karriere', ['Karriere', 'Career'], ['21 Gegner, von der Kneipe bis zur Weltmeisterschaft.', '21 opponents, from the pub to the world championship.']],
+  ['aufgabe', ['Tagesaufgabe', 'Task of the day'], ['Jeden Tag eine neue kurze Aufgabe, für alle dieselbe.', 'A new short task every day, the same for everyone.']],
+  ['turnier', ['Turniere und Ligen', 'Tournaments and leagues'], ['K. o., Gruppen oder jeder gegen jeden, mit bis zu 32 Teilnehmern. Auf Wunsch bestätigt ein Schiedsrichter jede Aufnahme.', 'Knockout, groups or everyone against everyone, with up to 32 entries. If you like, a referee confirms every visit.']],
+  ['clubs', ['Clubs', 'Clubs'], ['Mannschaften mit eigenem Wappen, Club gegen Club und eine gemeinsame Rangliste.', 'Teams with their own crest, club against club and a shared ranking.']],
+  ['editor', ['Eigene Screens', 'Your own screens'], ['Kacheln ziehen, größer machen, fertig. Für Anzeigen, Bedienung und Streams.', 'Drag tiles, resize them, done. For displays, controls and streams.'], 'screens'],
+  ['stream', ['Streams und Discord', 'Streams and Discord'], ['Einblendungen für OBS und TikTok, der Twitch-Chat spielt mit, Ergebnisse landen bei Discord.', 'Overlays for OBS and TikTok, the Twitch chat joins in, results appear at Discord.'], 'streams'],
+];
+let stop = 0;
+function drawTour() {
+  find('view').src = `bilder/${lang()}/${TOUR[stop][0]}.webp`;
+  find('view').alt = t(TOUR[stop][1]);
+  find('stops').replaceChildren(...TOUR.map(([, name, text, more], index) => {
+    const one = item(button(t(name), index === stop, () => { stop = index; drawTour(); find('stops').children[index].firstChild.focus({ preventScroll: true }); }));
+    if (index === stop) {
+      const about = document.createElement('p');
+      about.textContent = `${t(text)} `;
+      if (more) { const link = document.createElement('a'); link.href = `#${more}`; link.textContent = t(['Mehr dazu', 'More about it']); about.append(link); }
+      one.append(about);
+    }
+    return one;
+  }));
+}
+
+// -- installing ---------------------------------------------------------------------------------
+const SYSTEMS = { windows: 'Windows', amd64: 'Linux', arm64: 'Raspberry Pi' };
+let way = /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent) ? 'amd64' : 'windows';
+function drawWays() {
+  find('ways').replaceChildren(...Object.entries(SYSTEMS).map(([key, name]) => button(name, key === way, () => { way = key; drawWays(); })));
+  for (const one of all('[data-way]')) one.hidden = one.dataset.way !== way;
 }
 
 // -- voices -------------------------------------------------------------------------------------
@@ -634,7 +717,7 @@ function speak(language) {
       one.setAttribute(name, one.getAttribute(`data-${language}-${name}`));
     }
   }
-  drawGames(); drawLooks(); drawVoices(); drawGame();
+  drawTour(); drawWays(); drawGames(); drawLooks(); drawVoices(); drawGame();
   if (callerClips) loadCaller().catch(() => {});
 }
 drawBoard(); drawAim();
@@ -643,60 +726,66 @@ find('language').onclick = () => speak(lang() === 'de' ? 'en' : 'de');
 
 // -- download -----------------------------------------------------------------------------------
 const RAW = 'https://raw.githubusercontent.com/LenFi19/bullseye-updates/';
-// The Windows button exists twice, Linux has a bar and a line of its own.
-const isLinux = (one) => one.closest('.box') && one.matches('[data-system] ~ *, p:has([data-system]) ~ *');
-const places = (kind, system) => [...all(kind)].filter((one) => Boolean(isLinux(one)) === Boolean(system));
-const say = (system, de, en) => {
-  for (const place of places('.status', system)) {
-    place.replaceChildren(...[['de', de], ['en', en]].map(([language, text]) => { const one = document.createElement('span'); one.lang = language; one.textContent = text; return one; }));
-  }
-};
 const newest = () => fetch(RAW + 'main/latest.json', { cache: 'no-cache' }).then((answer) => { if (!answer.ok) throw new Error('no version'); return answer.json(); });
 newest().then((release) => {
-  for (const one of all('.version')) one.textContent = `Version ${release.version}, ${Math.round(release.size / 1e6)} MB`;
+  for (const one of all('.version')) one.textContent = `Version ${release.version}, ${Math.round(release.size / 1e6)} MB (Windows).`;
   find('sum').textContent = release.sha256;
   for (const link of all('.parts')) link.href = `https://github.com/LenFi19/bullseye-updates/tree/v${release.version}`;
 }, () => {});
-async function download(system) {
+async function download(pressed) {
+  const { system } = pressed.dataset, place = pressed.closest('.load');
+  const bar = place.querySelector('.bar'), line = place.querySelector('.status');
+  const say = (de, en, isDone) => line.replaceChildren(...[['de', de, 'So geht es weiter'], ['en', en, 'What to do next']].map(([language, text, next]) => {
+    const one = document.createElement('span');
+    one.lang = language;
+    one.textContent = `${text} `;
+    if (isDone) { const link = document.createElement('a'); link.href = '#installieren'; link.textContent = next; one.append(link); }
+    return one;
+  }));
   const set = (isBusy, share = 0) => {
     for (const one of all('.get')) one.disabled = isBusy;
-    for (const bar of places('.bar', system)) { bar.hidden = !isBusy; bar.value = share; }
+    pressed.classList.toggle('busy', isBusy);
+    bar.hidden = !isBusy;
+    bar.value = share;
   };
+  way = system;
+  drawWays();
   set(true);
   try {
-    const newestRelease = await newest();
-    const release = { ...newestRelease, ...(system ? newestRelease.linux[system] : {}) };
-    const name = system ? `Dartuvo-${system}.deb` : 'Dartuvo-Setup.exe';
-    const everything = new Uint8Array(release.size);
+    const latest = await newest();
+    const isWindows = system === 'windows';
+    const { size, parts, sha256 } = isWindows ? latest : latest.linux[system];
+    const name = isWindows ? 'Dartuvo-Setup.exe' : `Dartuvo-${system}.deb`;
+    const everything = new Uint8Array(size);
     let loaded = 0;
-    for (let part = 1; part <= release.parts; part++) {
-      const answer = await fetch(`${RAW}v${release.version}/${system ? name : 'Bullseye-Setup.exe'}.${String(part).padStart(2, '0')}`);
+    for (let part = 1; part <= parts; part++) {
+      const answer = await fetch(`${RAW}v${latest.version}/${isWindows ? 'Bullseye-Setup.exe' : name}.${String(part).padStart(2, '0')}`);
       if (!answer.ok) throw new Error('part is missing');
       const reader = answer.body.getReader();
       for (let step = await reader.read(); !step.done; step = await reader.read()) {
         everything.set(step.value, loaded);
         loaded += step.value.length;
-        set(true, loaded / release.size);
-        const percent = Math.round(loaded / release.size * 100);
-        say(system, `Wird geladen, ${percent} %`, `Loading, ${percent} %`);
+        set(true, loaded / size);
+        const percent = Math.round(loaded / size * 100);
+        say(`${SYSTEMS[system]} wird geladen, ${percent} %`, `Loading ${SYSTEMS[system]}, ${percent} %`);
       }
     }
-    say(system, 'Wird geprüft …', 'Checking …');
+    say('Wird geprüft …', 'Checking …');
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', everything));
     const sum = [...digest].map((byte) => byte.toString(16).padStart(2, '0')).join('');
-    if (loaded !== release.size || sum !== release.sha256) throw new Error('damaged');
+    if (loaded !== size || sum !== sha256) throw new Error('damaged');
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([everything], { type: 'application/octet-stream' }));
     link.download = name;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-    say(system, 'Fertig und geprüft. Die Datei liegt bei deinen Downloads.', 'Done and checked. The file is in your downloads.');
+    say('Fertig und geprüft. Die Datei liegt bei deinen Downloads.', 'Done and checked. The file is in your downloads.', true);
   } catch {
-    say(system, 'Der Download hat nicht geklappt. Prüf dein Internet und versuch es noch einmal.', 'The download did not work. Check your internet and try again.');
+    say('Der Download hat nicht geklappt. Prüf dein Internet und versuch es noch einmal.', 'The download did not work. Check your internet and try again.');
   }
   set(false);
 }
-for (const one of all('.get')) one.onclick = () => download(one.dataset.system);
+for (const one of all('.get')) one.onclick = () => download(one);
 </script>
 </body>
 </html>
