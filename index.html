@@ -397,7 +397,13 @@ footer .wrap { display: grid; gap: .8rem }
     <p class="status" role="status"></p>
     <p class="note" style="margin-top:.9rem"><span class="version"></span></p>
     <h3 style="margin-top:1.8rem"><span lang="de">Linux und Raspberry Pi</span><span lang="en">Linux and Raspberry Pi</span></h3>
-    <p class="note" style="margin:.4rem 0 .6rem"><span lang="de">Diese Zeile im Terminal lädt, prüft und installiert Dartuvo:</span><span lang="en">This line in a terminal loads, checks and installs Dartuvo:</span></p>
+    <p style="display:flex;flex-wrap:wrap;gap:.7rem;margin-top:.7rem">
+      <button class="go get" type="button" data-system="amd64"><span lang="de">Für Linux laden</span><span lang="en">Download for Linux</span></button>
+      <button class="go get" type="button" data-system="arm64"><span lang="de">Für Raspberry Pi laden</span><span lang="en">Download for Raspberry Pi</span></button>
+    </p>
+    <progress class="bar" max="1" value="0" hidden aria-label="Download" data-en-aria-label="Download"></progress>
+    <p class="status" role="status"></p>
+    <p class="note" style="margin:.8rem 0 .6rem"><span lang="de">Die Datei per Doppelklick öffnen und installieren. Oder alles in einem Schritt, mit dieser Zeile im Terminal:</span><span lang="en">Open the file with a double click and install it. Or do everything in one step with this line in a terminal:</span></p>
     <p><code>curl -fsSL https://lenfi19.github.io/bullseye-updates/install.sh | sh</code></p>
     <table>
       <thead><tr><td></td><th scope="col"><span lang="de">Ohne Kameras</span><span lang="en">Without cameras</span></th><th scope="col"><span lang="de">Mit 3 Kameras</span><span lang="en">With 3 cameras</span></th></tr></thead>
@@ -637,8 +643,11 @@ find('language').onclick = () => speak(lang() === 'de' ? 'en' : 'de');
 
 // -- download -----------------------------------------------------------------------------------
 const RAW = 'https://raw.githubusercontent.com/LenFi19/bullseye-updates/';
-const say = (de, en) => {
-  for (const place of all('.status')) {
+// The Windows button exists twice, Linux has a bar and a line of its own.
+const isLinux = (one) => one.closest('.box') && one.matches('[data-system] ~ *, p:has([data-system]) ~ *');
+const places = (kind, system) => [...all(kind)].filter((one) => Boolean(isLinux(one)) === Boolean(system));
+const say = (system, de, en) => {
+  for (const place of places('.status', system)) {
     place.replaceChildren(...[['de', de], ['en', en]].map(([language, text]) => { const one = document.createElement('span'); one.lang = language; one.textContent = text; return one; }));
   }
 };
@@ -648,18 +657,20 @@ newest().then((release) => {
   find('sum').textContent = release.sha256;
   for (const link of all('.parts')) link.href = `https://github.com/LenFi19/bullseye-updates/tree/v${release.version}`;
 }, () => {});
-async function download() {
+async function download(system) {
   const set = (isBusy, share = 0) => {
     for (const one of all('.get')) one.disabled = isBusy;
-    for (const bar of all('.bar')) { bar.hidden = !isBusy; bar.value = share; }
+    for (const bar of places('.bar', system)) { bar.hidden = !isBusy; bar.value = share; }
   };
   set(true);
   try {
-    const release = await newest();
+    const newestRelease = await newest();
+    const release = { ...newestRelease, ...(system ? newestRelease.linux[system] : {}) };
+    const name = system ? `Dartuvo-${system}.deb` : 'Dartuvo-Setup.exe';
     const everything = new Uint8Array(release.size);
     let loaded = 0;
     for (let part = 1; part <= release.parts; part++) {
-      const answer = await fetch(`${RAW}v${release.version}/Bullseye-Setup.exe.${String(part).padStart(2, '0')}`);
+      const answer = await fetch(`${RAW}v${release.version}/${system ? name : 'Bullseye-Setup.exe'}.${String(part).padStart(2, '0')}`);
       if (!answer.ok) throw new Error('part is missing');
       const reader = answer.body.getReader();
       for (let step = await reader.read(); !step.done; step = await reader.read()) {
@@ -667,25 +678,25 @@ async function download() {
         loaded += step.value.length;
         set(true, loaded / release.size);
         const percent = Math.round(loaded / release.size * 100);
-        say(`Wird geladen, ${percent} %`, `Loading, ${percent} %`);
+        say(system, `Wird geladen, ${percent} %`, `Loading, ${percent} %`);
       }
     }
-    say('Wird geprüft …', 'Checking …');
+    say(system, 'Wird geprüft …', 'Checking …');
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', everything));
     const sum = [...digest].map((byte) => byte.toString(16).padStart(2, '0')).join('');
     if (loaded !== release.size || sum !== release.sha256) throw new Error('damaged');
     const link = document.createElement('a');
     link.href = URL.createObjectURL(new Blob([everything], { type: 'application/octet-stream' }));
-    link.download = 'Dartuvo-Setup.exe';
+    link.download = name;
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
-    say('Fertig und geprüft. Die Datei liegt bei deinen Downloads.', 'Done and checked. The file is in your downloads.');
+    say(system, 'Fertig und geprüft. Die Datei liegt bei deinen Downloads.', 'Done and checked. The file is in your downloads.');
   } catch {
-    say('Der Download hat nicht geklappt. Prüf dein Internet und versuch es noch einmal.', 'The download did not work. Check your internet and try again.');
+    say(system, 'Der Download hat nicht geklappt. Prüf dein Internet und versuch es noch einmal.', 'The download did not work. Check your internet and try again.');
   }
   set(false);
 }
-for (const one of all('.get')) one.onclick = download;
+for (const one of all('.get')) one.onclick = () => download(one.dataset.system);
 </script>
 </body>
 </html>
