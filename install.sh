@@ -4,7 +4,7 @@
 set -eu
 
 main() {
-    version="0.15.2"
+    version="0.15.3"
     files="https://raw.githubusercontent.com/LenFi19/bullseye-updates/v$version"
 
     say() { printf '%s\n' "$*"; }
@@ -14,8 +14,8 @@ main() {
         fail "Dartuvo braucht Debian, Ubuntu, Mint oder Raspberry Pi OS. / Dartuvo needs Debian, Ubuntu, Mint or Raspberry Pi OS."
     system=$(dpkg --print-architecture)
     case "$system" in
-        amd64) sum="d8062c80509e958394f1d1e951898e6f01c22d3b6be6568e65c5ba9a5c5aefb7" parts="5" ;;
-        arm64) sum="2af5546648677ca50d53c3ff8dac62e04d86d4ed541447b6c1712475cce0e107" parts="5" ;;
+        amd64) sum="6abbfa3502e99c2c5952d2ce2107dbfb193be5af9a87beb56d14f9d47e5c1bd6" parts="6" ;;
+        arm64) sum="d0f42b69f0efbad3d4e8e48cf2a9a56c7b999ba4dd42c8e8a135db0ba35614ab" parts="6" ;;
         *) fail "Dartuvo braucht ein System mit 64 Bit, dieses hier ist $system. / Dartuvo needs a 64-bit system, this one is $system." ;;
     esac
     command -v curl >/dev/null || fail "Es fehlt curl / curl is missing: sudo apt install curl"

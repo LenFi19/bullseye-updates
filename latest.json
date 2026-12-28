@@ -1,19 +1,19 @@
 {
-  "version": "0.15.2",
-  "notes": "Darts sind viel schneller eingetragen, schnelle Würfe zählen einzeln und Abpraller als daneben. Das Gitter misst die echten Ringe deines Boards aus: Drück dafür einmal bei jeder Kamera „An die Drähte ziehen“. Neu als Beta: „Mehrfach hinschauen“. Neue Versionen lädt Dartuvo jetzt von selbst, automatisches Installieren kannst du einschalten. Dartuvo gibt es jetzt auch für Linux und den Raspberry Pi.",
-  "size": 192959969,
-  "sha256": "8ef81e2bfa2f23ff036d81183a1b0aab6a0c2d2d1501c9a1d63e01f5d25e9ecf",
-  "parts": 5,
+  "version": "0.15.3",
+  "notes": "Kamera 1 bleibt Kamera 1, auch an einem anderen USB-Anschluss. Kein falsches „nicht zuordnen“ mehr durch Lampen weit weg vom Board. Neu sind die Punktejagd, bei der du endlos Punkte sammelst, und vier natürliche deutsche Stimmen.",
+  "size": 226595238,
+  "sha256": "86f01a86b94b06c9eeee765c4644275fb57e50a744cafe44b4e3d776ee1b0f45",
+  "parts": 6,
   "linux": {
     "amd64": {
-      "size": 221819964,
-      "sha256": "d8062c80509e958394f1d1e951898e6f01c22d3b6be6568e65c5ba9a5c5aefb7",
-      "parts": 5
+      "size": 255644112,
+      "sha256": "6abbfa3502e99c2c5952d2ce2107dbfb193be5af9a87beb56d14f9d47e5c1bd6",
+      "parts": 6
     },
     "arm64": {
-      "size": 195612708,
-      "sha256": "2af5546648677ca50d53c3ff8dac62e04d86d4ed541447b6c1712475cce0e107",
-      "parts": 5
+      "size": 229527292,
+      "sha256": "d0f42b69f0efbad3d4e8e48cf2a9a56c7b999ba4dd42c8e8a135db0ba35614ab",
+      "parts": 6
     }
   }
 }
